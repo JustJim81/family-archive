@@ -116,6 +116,117 @@ function jfa_private_storage_strategy() {
 
 
 /**
+ * Beskrivning av aktiv lagringsstrategi.
+ *
+ * Används i adminstatus och onboarding.
+ */
+function jfa_private_storage_description() {
+
+    switch (
+        jfa_private_storage_strategy()
+    ) {
+
+        case 'protected_uploads':
+            return __(
+                'Protected WordPress uploads',
+                'family-archive'
+            );
+
+        default:
+            return __(
+                'Unknown private storage strategy',
+                'family-archive'
+            );
+    }
+}
+
+
+/**
+ * Kräver strategin att webbservern blockerar direktåtkomst?
+ *
+ * En framtida outside_webroot-strategi behöver inte detta.
+ */
+function jfa_private_storage_requires_http_protection() {
+
+    return (
+        jfa_private_storage_strategy()
+        === 'protected_uploads'
+    );
+}
+
+
+/**
+ * Kontrollera om aktuell strategi har verifierat
+ * blockering av direkt webbåtkomst.
+ */
+function jfa_private_storage_has_direct_access_block() {
+
+    if (
+        ! function_exists(
+            'jfa_get_private_upload_protection_status'
+        )
+    ) {
+        return null;
+    }
+
+    $status =
+        jfa_get_private_upload_protection_status();
+
+    if (
+        empty(
+            $status['status']
+        )
+    ) {
+        return null;
+    }
+
+    if (
+        $status['status'] === 'protected'
+    ) {
+        return true;
+    }
+
+    if (
+        $status['status'] === 'exposed'
+    ) {
+        return false;
+    }
+
+    return null;
+}
+
+
+/**
+ * Samlad information om privat lagring.
+ *
+ * Detta är det framtida API:t för adminstatus,
+ * onboarding och diagnostik.
+ */
+function jfa_private_storage_capabilities() {
+
+    return array(
+        'strategy' =>
+            jfa_private_storage_strategy(),
+
+        'description' =>
+            jfa_private_storage_description(),
+
+        'root' =>
+            jfa_private_storage_root(),
+
+        'writable' =>
+            jfa_private_storage_is_writable(),
+
+        'requires_http_protection' =>
+            jfa_private_storage_requires_http_protection(),
+
+        'direct_access_blocked' =>
+            jfa_private_storage_has_direct_access_block(),
+    );
+}
+
+
+/**
  * Kan WordPress-processen skriva till den privata lagringsroten?
  */
 function jfa_private_storage_is_writable() {
