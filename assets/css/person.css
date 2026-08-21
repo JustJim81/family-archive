@@ -1,0 +1,612 @@
+/*
+ * =========================================================
+ * JFA – PERSONSIDA
+ * =========================================================
+ */
+
+.jfa-person-page {
+    max-width: 1080px;
+}
+
+.jfa-person {
+    display: grid;
+    gap: 18px;
+}
+
+
+/*
+ * Tillbaka.
+ */
+.jfa-profile-toolbar {
+    margin-bottom: -2px;
+}
+
+.jfa-profile-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--jfa-purple);
+    font-size: 0.92rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.jfa-profile-back:hover span {
+    transform: translateX(-3px);
+}
+
+.jfa-profile-back span {
+    transition: transform 150ms ease;
+}
+
+
+/*
+ * Hero.
+ */
+.jfa-hero {
+    display: grid;
+    grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
+    gap: clamp(22px, 4vw, 40px);
+    align-items: stretch;
+
+    overflow: hidden;
+
+    padding: clamp(18px, 3vw, 28px);
+
+    border: 1px solid var(--jfa-border);
+    border-radius: var(--jfa-radius-lg);
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            color-mix(in srgb, var(--jfa-pink) 10%, transparent),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 78% 88%,
+            color-mix(in srgb, var(--jfa-teal) 9%, transparent),
+            transparent 36%
+        ),
+        var(--jfa-surface);
+    box-shadow: var(--jfa-shadow-sm);
+}
+
+.jfa-hero-no-portrait {
+    grid-template-columns: 1fr;
+}
+
+.jfa-portrait {
+    min-width: 0;
+}
+
+.jfa-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 390px;
+    object-fit: cover;
+
+    border-radius: calc(var(--jfa-radius-lg) - 8px);
+    background: var(--jfa-surface-soft);
+}
+
+.jfa-hero-info {
+    align-self: center;
+    min-width: 0;
+}
+
+.jfa-profile-kicker {
+    margin: 0 0 10px;
+    color: var(--jfa-pink-dark);
+    font-size: 0.78rem;
+    font-weight: 850;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+}
+
+.jfa-hero h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 6vw, 4.8rem);
+    line-height: 0.96;
+}
+
+.jfa-lifespan {
+    margin: 14px 0 0;
+    color: var(--jfa-purple);
+    font-size: clamp(1.05rem, 2.3vw, 1.3rem);
+    font-weight: 700;
+}
+
+.jfa-person-facts {
+    display: grid;
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.jfa-person-fact {
+    min-width: 0;
+    padding: 12px 14px;
+
+    border: 1px solid
+        color-mix(
+            in srgb,
+            var(--jfa-border) 78%,
+            transparent
+        );
+    border-radius: var(--jfa-radius-sm);
+    background:
+        color-mix(
+            in srgb,
+            var(--jfa-surface-soft) 55%,
+            white
+        );
+
+    line-height: 1.45;
+}
+
+.jfa-person-fact-label {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--jfa-muted);
+    font-size: 0.72rem;
+    font-weight: 850;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+
+/*
+ * Innehållskort.
+ */
+.jfa-person > .jfa-card {
+    padding: clamp(20px, 3vw, 28px);
+
+    border: 1px solid var(--jfa-border);
+    border-radius: var(--jfa-radius);
+    background: var(--jfa-surface);
+    box-shadow: var(--jfa-shadow-sm);
+}
+
+.jfa-person > .jfa-card h2 {
+    margin: 0 0 16px;
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+.jfa-person > .jfa-card p {
+    margin-top: 0;
+}
+
+.jfa-person > .jfa-card p:last-child,
+.jfa-person > .jfa-card ul:last-child {
+    margin-bottom: 0;
+}
+
+
+/*
+ * Relationer.
+ */
+.jfa-relations-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.jfa-relations-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0 auto 0 0;
+
+    width: 4px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            var(--jfa-pink),
+            var(--jfa-purple),
+            var(--jfa-teal)
+        );
+}
+
+.jfa-relations-card p {
+    margin: 10px 0;
+}
+
+.jfa-relations-card p strong {
+    display: inline-block;
+    min-width: 72px;
+    color: var(--jfa-muted);
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
+}
+
+.jfa-relations-card p a,
+.jfa-relations-card li a {
+    font-weight: 750;
+}
+
+.jfa-relations-card ul {
+    display: grid;
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(200px, 1fr)
+        );
+    gap: 8px 18px;
+
+    margin: 10px 0 0;
+    padding-left: 20px;
+}
+
+
+/*
+ * Tidslinje.
+ */
+.jfa-person-timeline .jfa-timeline {
+    display: grid;
+    gap: 0;
+    margin-top: 1rem;
+    padding-left: 1.35rem;
+    border-left: 2px solid var(--jfa-border);
+}
+
+.jfa-timeline-item {
+    position: relative;
+    padding: 0 0 1.4rem;
+}
+
+.jfa-timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.jfa-timeline-item::before {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    left: calc(-1.35rem - 6px);
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--jfa-surface);
+    border-radius: 50%;
+    background: var(--jfa-purple);
+}
+
+.jfa-timeline-date {
+    margin: 0 0 0.25rem;
+    color: var(--jfa-muted);
+    font-size: 0.86rem;
+    line-height: 1.4;
+}
+
+.jfa-timeline-item h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.35;
+}
+
+.jfa-timeline-item > p:last-child {
+    margin: 0.3rem 0 0;
+    color: var(--jfa-muted);
+    font-size: 0.92rem;
+}
+
+
+/*
+ * Berättelse.
+ */
+.jfa-biography {
+    max-width: 780px;
+}
+
+.jfa-biography > *:first-child {
+    margin-top: 0;
+}
+
+.jfa-biography > *:last-child {
+    margin-bottom: 0;
+}
+
+.jfa-biography p {
+    font-size: 1.02rem;
+}
+
+
+/*
+ * Fotografier på personsidan.
+ */
+.jfa-photo-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(190px, 1fr)
+        );
+    gap: 16px;
+    align-items: start;
+}
+
+.jfa-photo-card {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+}
+
+.jfa-photo-card-image {
+    display: block;
+    overflow: hidden;
+
+    border-radius: var(--jfa-radius-sm);
+    background: var(--jfa-surface-soft);
+}
+
+.jfa-photo-card-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+
+    transition: transform 220ms ease;
+}
+
+.jfa-photo-card-image:hover img {
+    transform: scale(1.025);
+}
+
+.jfa-photo-card-info {
+    padding-top: 9px;
+}
+
+.jfa-photo-card-info h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.3;
+}
+
+.jfa-photo-card-info h3 a {
+    text-decoration: none;
+}
+
+.jfa-photo-card-info p {
+    margin: 4px 0 0;
+    color: var(--jfa-muted);
+    font-size: 0.86rem;
+    line-height: 1.45;
+}
+
+
+/*
+ * Släktträdlänk.
+ */
+.jfa-tree-link-card {
+    background:
+        linear-gradient(
+            110deg,
+            color-mix(in srgb, var(--jfa-teal) 6%, white),
+            color-mix(in srgb, var(--jfa-purple) 5%, white)
+        ) !important;
+}
+
+.jfa-tree-link-card .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/*
+ * Mobil.
+ */
+@media (max-width: 700px) {
+
+    .jfa-person {
+        gap: 14px;
+    }
+
+    .jfa-hero {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    .jfa-portrait {
+        width: min(62vw, 220px);
+    }
+
+    .jfa-portrait img {
+        max-height: none;
+        aspect-ratio: 4 / 5;
+    }
+
+    .jfa-hero h1 {
+        font-size: clamp(2.25rem, 12vw, 3.5rem);
+    }
+
+    .jfa-person-facts {
+        grid-template-columns: 1fr;
+        margin-top: 16px;
+    }
+
+    .jfa-person > .jfa-card {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .jfa-relations-card p strong {
+        display: block;
+        min-width: 0;
+        margin-bottom: 2px;
+    }
+
+    .jfa-relations-card ul {
+        grid-template-columns: 1fr;
+    }
+
+    .jfa-photo-grid {
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+        gap: 11px;
+    }
+
+    .jfa-photo-card-info h3 {
+        font-size: 0.9rem;
+    }
+
+    .jfa-photo-card-info p {
+        font-size: 0.8rem;
+    }
+}
+
+
+@media (max-width: 390px) {
+
+    .jfa-photo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/*
+ * =========================================================
+ * 8C.1 – KNAPPKONTRAST
+ * =========================================================
+ *
+ * Den generella länklänksfärgen är lila och har högre
+ * specificitet än grundknappens vita text. På personsidan
+ * ska länkar som samtidigt är knappar alltid ha vit text.
+ */
+
+body.jfa-page .jfa-person a.button,
+body.jfa-page .jfa-person a.button:visited {
+    color: #fff;
+    text-decoration: none;
+}
+
+body.jfa-page .jfa-person a.button:hover,
+body.jfa-page .jfa-person a.button:focus {
+    color: #fff;
+}
+
+
+/*
+ * 8C.1 – säker knappkontrast oavsett body-klasser.
+ */
+.jfa-person a.button,
+.jfa-person a.button:visited,
+.jfa-person a.button:hover,
+.jfa-person a.button:focus {
+    color: #fff;
+    text-decoration: none;
+}
+
+
+/*
+ * =========================================================
+ * 8C.2 – ARKIVMATERIAL PÅ PERSONSIDAN
+ * =========================================================
+ */
+
+.jfa-person-archive {
+    margin-top: 2rem;
+}
+
+.jfa-person-archive > h2 {
+    margin: 0 0 1rem;
+}
+
+.jfa-person-archive-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.jfa-person-archive-item {
+    position: relative;
+    min-width: 0;
+    padding: 1.25rem 1.25rem 1.2rem;
+    background: #fff;
+    border: 1px solid #ded8cf;
+    border-radius: 18px;
+    box-shadow: 0 5px 16px rgb(15 30 55 / 0.06);
+}
+
+.jfa-person-archive-item::before {
+    content: "ARKIVPOST";
+    display: block;
+    margin-bottom: 0.65rem;
+    color: #c82d72;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.jfa-person-archive-item h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.3;
+}
+
+.jfa-person-archive-item h3 a {
+    display: inline;
+    font-weight: 700;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+}
+
+.jfa-person-archive-item h3 a::after {
+    content: " →";
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.jfa-person-archive-meta {
+    margin: 0.75rem 0 0;
+    color: #6f7888;
+    font-size: 0.94rem;
+    line-height: 1.55;
+}
+
+
+/*
+ * Surfplatta.
+ */
+@media (max-width: 850px) {
+
+    .jfa-person-archive-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/*
+ * Mobil.
+ */
+@media (max-width: 620px) {
+
+    .jfa-person-archive {
+        margin-top: 1.5rem;
+    }
+
+    .jfa-person-archive-list {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+
+    .jfa-person-archive-item {
+        padding: 1.15rem;
+        border-radius: 16px;
+    }
+
+    .jfa-person-archive-item h3 {
+        font-size: 1.05rem;
+    }
+}

@@ -1,0 +1,25 @@
+# Editor/temp
+*~
+*.swp
+*.swo
+.DS_Store
+
+# Lokala backuper
+*.bak
+*.bak-*
+*.backup
+*.backup-*
+*.old
+*.orig
+backups/
+
+# Lokala miljöfiler
+.env
+.env.*
+!.env.example
+
+# Dependencies/build artifacts
+vendor/
+node_modules/
+dist/
+build/

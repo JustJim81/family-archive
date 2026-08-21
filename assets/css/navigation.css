@@ -1,0 +1,470 @@
+/*
+ * =========================================================
+ * FAMILY ARCHIVE – NAVIGATION + STARTSIDA
+ * =========================================================
+ */
+
+.jfa-private-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    border-bottom: 1px solid var(--jfa-border);
+    background: rgba(251, 248, 241, 0.96);
+    backdrop-filter: blur(12px);
+}
+
+
+body.admin-bar .jfa-private-nav {
+    top: 32px;
+}
+
+.jfa-public-brand {
+    width: min(calc(100% - 32px), 1200px);
+    margin: 0 auto;
+    padding-top: 22px;
+}
+
+.jfa-public-brand .jfa-private-nav-brand {
+    width: fit-content;
+}
+
+.jfa-private-nav-inner {
+    width: min(calc(100% - 24px), 1280px);
+    margin: 0 auto;
+    padding: 10px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+}
+
+.jfa-private-nav-brand {
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--jfa-navy);
+    text-decoration: none;
+}
+
+.jfa-private-nav-brand:hover {
+    color: var(--jfa-navy);
+}
+
+.jfa-private-nav-mark {
+    flex: 0 0 auto;
+    width: 31px;
+    height: 36px;
+    overflow: visible;
+}
+
+.jfa-private-nav-mark path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.jfa-brand-helix-pink {
+    stroke: var(--jfa-pink);
+    stroke-width: 11;
+}
+
+.jfa-brand-helix-teal {
+    stroke: var(--jfa-teal);
+    stroke-width: 11;
+}
+
+.jfa-brand-helix-rung {
+    stroke: var(--jfa-purple);
+    stroke-width: 6;
+}
+
+.jfa-private-nav-wordmark {
+    overflow: hidden;
+    color: var(--jfa-navy);
+    font-size: 1.22rem;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    text-overflow: ellipsis;
+}
+
+.jfa-private-nav-toggle {
+    min-width: 88px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 8px 13px;
+    border: 1px solid var(--jfa-border);
+    border-radius: 999px;
+    background: var(--jfa-surface);
+    color: var(--jfa-navy);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.jfa-private-nav-toggle-icon {
+    width: 18px;
+    display: grid;
+    gap: 4px;
+}
+
+.jfa-private-nav-toggle-icon span {
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.jfa-private-nav.is-open .jfa-private-nav-toggle-icon span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.jfa-private-nav.is-open .jfa-private-nav-toggle-icon span:nth-child(2) {
+    opacity: 0;
+}
+
+.jfa-private-nav.is-open .jfa-private-nav-toggle-icon span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+.jfa-private-nav-panel {
+    grid-column: 1 / -1;
+    padding: 8px 0 5px;
+}
+
+.jfa-nav-enhanced .jfa-private-nav-panel {
+    display: none;
+}
+
+.jfa-nav-enhanced.is-open .jfa-private-nav-panel {
+    display: block;
+}
+
+.jfa-private-nav-links {
+    display: grid;
+    gap: 4px;
+}
+
+.jfa-private-nav-links a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 9px 11px;
+    border-radius: 11px;
+    color: var(--jfa-navy);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.jfa-private-nav-links a:hover {
+    background: var(--jfa-surface-soft);
+    color: var(--jfa-navy);
+}
+
+.jfa-private-nav-links a[aria-current="page"] {
+    background: color-mix(in srgb, var(--jfa-pink) 11%, white);
+    color: var(--jfa-pink-dark);
+}
+
+.jfa-private-nav-user {
+    margin-top: 8px;
+    padding: 14px 10px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-top: 1px solid var(--jfa-border);
+    color: var(--jfa-muted);
+    font-size: 0.9rem;
+}
+
+.jfa-private-nav-user-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.jfa-private-nav-logout {
+    flex: 0 0 auto;
+    color: var(--jfa-purple);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+@media (max-width: 860px) {
+    body.admin-bar .jfa-private-nav {
+        top: 46px;
+    }
+
+    .jfa-private-nav-inner {
+        position: relative;
+    }
+
+    .jfa-nav-enhanced.is-open .jfa-private-nav-panel {
+        position: absolute;
+        top: calc(100% + 1px);
+        left: -12px;
+        right: -12px;
+        max-height: calc(100dvh - 82px);
+        overflow-y: auto;
+        padding: 12px;
+        border: 1px solid var(--jfa-border);
+        border-top: 0;
+        border-radius: 0 0 var(--jfa-radius) var(--jfa-radius);
+        background: rgba(251, 248, 241, 0.99);
+        box-shadow: 0 16px 34px rgba(20, 33, 61, 0.14);
+        overscroll-behavior: contain;
+    }
+
+    .jfa-private-nav-links {
+        gap: 2px;
+    }
+
+    .jfa-private-nav-links a {
+        min-height: 48px;
+        padding: 8px 12px;
+        box-sizing: border-box;
+    }
+
+    .jfa-private-nav-user {
+        padding-bottom: 6px;
+    }
+}
+
+/* =========================================================
+ * STARTSIDA
+ * ========================================================= */
+
+body.jfa-page .jfa-family-archive {
+    max-width: 1200px;
+}
+
+body.jfa-page .jfa-family-archive-header {
+    max-width: 760px;
+    margin-bottom: clamp(28px, 5vw, 48px);
+}
+
+body.jfa-page .jfa-family-archive-header h1 {
+    margin: 0 0 18px;
+}
+
+body.jfa-page .jfa-family-archive-header p {
+    max-width: 680px;
+    margin: 0;
+    color: var(--jfa-muted);
+    font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+    line-height: 1.6;
+}
+
+.jfa-family-archive-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.jfa-family-archive-card {
+    position: relative;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    row-gap: 4px;
+    align-items: start;
+    overflow: hidden;
+    padding: 20px;
+    border: 1px solid var(--jfa-border);
+    border-radius: var(--jfa-radius);
+    background: var(--jfa-surface);
+    box-shadow: var(--jfa-shadow-sm);
+    color: var(--jfa-text);
+    text-decoration: none;
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease,
+        border-color 160ms ease;
+}
+
+.jfa-family-archive-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background: var(--jfa-pink);
+}
+
+.jfa-family-archive-card:nth-child(3n + 2)::before {
+    background: var(--jfa-purple);
+}
+
+.jfa-family-archive-card:nth-child(3n)::before {
+    background: var(--jfa-teal);
+}
+
+.jfa-family-archive-card .dashicons {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+    border-radius: 13px;
+    background: color-mix(in srgb, var(--jfa-pink) 11%, white);
+    color: var(--jfa-pink);
+    font-size: 24px;
+}
+
+.jfa-family-archive-card:nth-child(3n + 2) .dashicons {
+    background: color-mix(in srgb, var(--jfa-purple) 11%, white);
+    color: var(--jfa-purple);
+}
+
+.jfa-family-archive-card:nth-child(3n) .dashicons {
+    background: color-mix(in srgb, var(--jfa-teal) 11%, white);
+    color: var(--jfa-teal-dark);
+}
+
+.jfa-family-archive-card h2 {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    margin: 0;
+    color: var(--jfa-navy);
+    font-size: 1.35rem;
+}
+
+.jfa-family-archive-card p {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    color: var(--jfa-muted);
+}
+
+.jfa-family-archive-card-disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .jfa-family-archive-card:not(.jfa-family-archive-card-disabled):hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb, var(--jfa-purple) 35%, var(--jfa-border));
+        box-shadow: var(--jfa-shadow-hover);
+        color: var(--jfa-text);
+    }
+}
+
+@media (min-width: 620px) {
+    .jfa-family-archive-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .jfa-family-archive-card {
+        display: block;
+        padding: 24px;
+    }
+
+    .jfa-family-archive-card .dashicons {
+        margin-bottom: 18px;
+    }
+}
+
+@media (min-width: 861px) {
+    .jfa-private-nav-inner {
+        width: min(calc(100% - 40px), 1280px);
+        min-height: 68px;
+        padding: 8px 0;
+        display: flex;
+        gap: 22px;
+    }
+
+    .jfa-private-nav-brand {
+        flex: 0 0 auto;
+    }
+
+    .jfa-private-nav-mark {
+        width: 34px;
+        height: 40px;
+    }
+
+    .jfa-private-nav-wordmark {
+        font-size: 1.32rem;
+    }
+
+    .jfa-private-nav-toggle {
+        display: none;
+    }
+
+    .jfa-private-nav-panel,
+    .jfa-nav-enhanced .jfa-private-nav-panel,
+    .jfa-nav-enhanced.is-open .jfa-private-nav-panel {
+        min-width: 0;
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 0;
+    }
+
+    .jfa-private-nav-links {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 1px;
+    }
+
+    .jfa-private-nav-links a {
+        min-height: 40px;
+        padding: 8px 9px;
+        font-size: 0.91rem;
+        white-space: nowrap;
+    }
+
+    .jfa-private-nav-user {
+        flex: 0 1 auto;
+        margin: 0;
+        padding: 0;
+        justify-content: flex-end;
+        border-top: 0;
+    }
+
+    .jfa-private-nav-user-name {
+        max-width: 120px;
+    }
+
+    .jfa-family-archive-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .jfa-family-archive-card {
+        min-height: 230px;
+        padding: 28px;
+    }
+}
+
+@media (min-width: 1180px) {
+    .jfa-private-nav-links {
+        gap: 5px;
+    }
+
+    .jfa-private-nav-links a {
+        padding-inline: 11px;
+        font-size: 0.94rem;
+    }
+
+    .jfa-private-nav-user-name {
+        max-width: 160px;
+    }
+}

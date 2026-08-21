@@ -1,0 +1,261 @@
+/*
+ * =========================================================
+ * JFA – FOTOALBUM ADMIN
+ * 8D.3
+ * =========================================================
+ */
+
+#jfa-album-image-list {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.jfa-album-image-item {
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #c3c4c7;
+    border-radius: 8px;
+    background: #fff;
+    transition:
+        border-color .15s ease,
+        box-shadow .15s ease;
+}
+
+.jfa-album-image-item.is-bulk-selected {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+.jfa-album-image-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.jfa-album-image-preview {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 9px;
+    background: #f0f0f1;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.jfa-album-image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.jfa-album-image-handle {
+    position: absolute;
+    top: 11px;
+    right: 11px;
+    z-index: 2;
+    cursor: grab;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.jfa-album-image-handle:active {
+    cursor: grabbing;
+}
+
+.jfa-album-image-number {
+    padding-right: 36px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.jfa-album-image-name {
+    min-height: 2.6em;
+    margin-bottom: 8px;
+    font-size: 12px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.jfa-album-sort-placeholder {
+    min-height: 300px;
+    border: 2px dashed #8c8f94;
+    border-radius: 8px;
+    background: #f6f7f7;
+}
+
+.jfa-album-selected-people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 8px 0;
+}
+
+.jfa-album-person-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f3e8ff;
+    color: #5b2b82;
+    font-size: 11px;
+    line-height: 1.25;
+}
+
+.jfa-album-no-people {
+    color: #646970;
+    font-size: 11px;
+    font-style: italic;
+}
+
+.jfa-album-image-people {
+    margin: 9px 0 11px;
+    border-top: 1px solid #dcdcde;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.jfa-album-image-people summary {
+    cursor: pointer;
+    padding: 8px 0;
+    font-weight: 600;
+}
+
+.jfa-album-people-count {
+    color: #646970;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.jfa-album-person-editor {
+    padding-bottom: 9px;
+}
+
+.jfa-album-person-search-label {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.jfa-album-person-search-label > span {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.jfa-album-person-search {
+    width: 100%;
+}
+
+.jfa-album-image-people-list {
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 6px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    background: #f6f7f7;
+}
+
+.jfa-album-person-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 5px 4px;
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.jfa-album-person-option:hover {
+    background: #fff;
+}
+
+.jfa-album-person-option input {
+    margin-top: 1px;
+}
+
+.jfa-album-bulk-tools {
+    box-sizing: border-box;
+    margin: 16px 0 6px;
+    padding: 14px;
+    border: 1px solid #c3c4c7;
+    border-left: 4px solid #2271b1;
+    border-radius: 6px;
+    background: #f6f7f7;
+}
+
+.jfa-album-bulk-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+#jfa-album-bulk-count {
+    color: #646970;
+    font-size: 12px;
+}
+
+.jfa-album-bulk-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 9px;
+}
+
+.jfa-album-bulk-person {
+    display: grid;
+    grid-template-columns:
+        minmax(160px, 1fr)
+        minmax(180px, 1fr);
+    gap: 5px 10px;
+    margin-top: 11px;
+}
+
+.jfa-album-bulk-person label {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.jfa-album-bulk-person input,
+.jfa-album-bulk-person select {
+    width: 100%;
+}
+
+.jfa-album-bulk-tools .description {
+    margin-bottom: 0;
+}
+
+@media (max-width: 782px) {
+
+    #jfa-album-image-list {
+        grid-template-columns:
+            repeat(auto-fill, minmax(180px, 1fr));
+    }
+
+    .jfa-album-bulk-person {
+        grid-template-columns: 1fr;
+    }
+
+    .jfa-album-bulk-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+    }
+}

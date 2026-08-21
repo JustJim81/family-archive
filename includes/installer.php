@@ -1,0 +1,780 @@
+<?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+
+/**
+ * =========================================================
+ * INSTALLATION OCH UPPGRADERING
+ * =========================================================
+ */
+
+
+/**
+ * Installera grundläggande plugin-data.
+ *
+ * Funktionen är medvetet icke-destruktiv.
+ * Befintliga inställningar skrivs inte över.
+ */
+function jfa_install_plugin_data() {
+
+    jfa_install_roles_and_capabilities();
+
+    jfa_install_person_names_table();
+
+    jfa_install_native_relation_tables();
+
+    jfa_install_genealogy_import_tables();
+
+
+    if (
+        get_option(
+            'jfa_settings',
+            null
+        ) === null
+    ) {
+        add_option(
+            'jfa_settings',
+            jfa_default_settings(),
+            '',
+            false
+        );
+    }
+
+
+    update_option(
+        'jfa_db_version',
+        JFA_DB_VERSION,
+        false
+    );
+
+    update_option(
+        'jfa_plugin_version',
+        JFA_VERSION,
+        false
+    );
+
+
+    /*
+     * Rewrite-regler flushas först efter att WordPress
+     * har registrerat pluginets regler på init.
+     */
+    update_option(
+        'jfa_rewrite_flush_needed',
+        1,
+        false
+    );
+}
+
+
+/**
+ * Körs vid pluginaktivering.
+ */
+function jfa_activate_plugin() {
+
+    /*
+     * Läs installerad dataversion INNAN grundinstallationen
+     * uppdaterar versionsinformationen.
+     *
+     * Det gör att en uppgradering som sker medan pluginet
+     * är avaktiverat inte kan hoppa över datamigreringar
+     * vid nästa aktivering.
+     */
+    $installed_db_version =
+        (string) get_option(
+            'jfa_db_version',
+            '0'
+        );
+
+
+    jfa_install_plugin_data();
+
+
+    if (
+        version_compare(
+            $installed_db_version,
+            JFA_DB_VERSION,
+            '<'
+        )
+    ) {
+
+        $upgrade_result =
+            jfa_run_upgrades(
+                $installed_db_version
+            );
+
+
+        /*
+         * Grundinstallationen ovan skriver den aktuella
+         * dataversionen innan migreringarna körs.
+         *
+         * Om en migrering misslyckas måste därför den
+         * tidigare versionen återställas. Annars skulle
+         * nästa plugin-load felaktigt tro att uppgraderingen
+         * redan är färdig.
+         */
+        if (
+            is_wp_error(
+                $upgrade_result
+            )
+        ) {
+
+            update_option(
+                'jfa_db_version',
+                $installed_db_version,
+                false
+            );
+        }
+    }
+}
+
+register_activation_hook(
+    JFA_PLUGIN_FILE,
+    'jfa_activate_plugin'
+);
+
+
+/**
+ * Upgrade till dataversion 1.
+ *
+ * Första versionen skapar bara generell settings-baslinje
+ * och markerar rewrite-regler för uppdatering.
+ */
+function jfa_upgrade_to_db_version_1() {
+
+    if (
+        get_option(
+            'jfa_settings',
+            null
+        ) === null
+    ) {
+        add_option(
+            'jfa_settings',
+            jfa_default_settings(),
+            '',
+            false
+        );
+    }
+
+
+    update_option(
+        'jfa_rewrite_flush_needed',
+        1,
+        false
+    );
+}
+
+
+/**
+ * Upgrade till dataversion 2.
+ *
+ * Introducerar JFA:s egna roller och capabilities.
+ */
+function jfa_upgrade_to_db_version_2() {
+
+    jfa_install_roles_and_capabilities();
+}
+
+
+/**
+ * Upgrade till dataversion 3.
+ *
+ * Lägger till generell åtkomst till JFA:s adminområde.
+ */
+function jfa_upgrade_to_db_version_3() {
+
+    jfa_install_roles_and_capabilities();
+}
+
+
+/**
+ * Upgrade till dataversion 4.
+ *
+ * Introducerar konfigurerbara permalink-baser för
+ * enskilda personer, fotografier, album och dokument.
+ */
+function jfa_upgrade_to_db_version_4() {
+
+    $settings = get_option(
+        'jfa_settings',
+        array()
+    );
+
+    if ( ! is_array( $settings ) ) {
+        $settings = array();
+    }
+
+    if (
+        ! isset( $settings['content_slugs'] )
+        || ! is_array(
+            $settings['content_slugs']
+        )
+    ) {
+
+        $defaults = jfa_default_settings();
+
+        $settings['content_slugs'] =
+            $defaults['content_slugs'];
+
+        update_option(
+            'jfa_settings',
+            $settings,
+            false
+        );
+    }
+
+    update_option(
+        'jfa_rewrite_flush_needed',
+        1,
+        false
+    );
+}
+
+
+/**
+ * Upgrade till dataversion 5.
+ *
+ * Reserverad historisk dataversion.
+ */
+function jfa_upgrade_to_db_version_5() {
+
+    return true;
+}
+
+
+/**
+ * Upgrade till dataversion 6.
+ *
+ * Ger varje JFA-person en intern stabil identitet som
+ * inte beror på GEDCOM, external provider eller annan importkälla.
+ *
+ * Själva genealogiska fälten fylls av den normala
+ * providersynken och inte av databasuppgraderingen.
+ */
+function jfa_upgrade_to_db_version_6() {
+
+    $profiles =
+        get_posts(
+            array(
+                'post_type' =>
+                    'jfa_person',
+
+                'post_status' =>
+                    'any',
+
+                'posts_per_page' =>
+                    -1,
+
+                'fields' =>
+                    'ids',
+            )
+        );
+
+    foreach ( $profiles as $post_id ) {
+
+        $post_id =
+            absint( $post_id );
+
+        if ( ! $post_id ) {
+            continue;
+        }
+
+        $native_id =
+            trim(
+                (string) get_post_meta(
+                    $post_id,
+                    '_jfa_native_id',
+                    true
+                )
+            );
+
+        if ( $native_id !== '' ) {
+            continue;
+        }
+
+        update_post_meta(
+            $post_id,
+            '_jfa_native_id',
+            wp_generate_uuid4()
+        );
+    }
+}
+
+
+/**
+ * Upgrade till dataversion 7.
+ *
+ * Introducerar JFA:s strukturerade namnmodell.
+ *
+ * Uppgraderingen skapar endast den egna tabellen.
+ * Importerade namn fylls vid nästa providersynk så att
+ * uppgraderingen inte är beroende av external provider eller annan
+ * extern genealogisk backend.
+ */
+function jfa_upgrade_to_db_version_7() {
+
+    jfa_install_person_names_table();
+}
+
+
+/**
+ * Upgrade till dataversion 8.
+ *
+ * Introducerar JFA:s provideroberoende familje- och
+ * relationsmodell.
+ *
+ * Uppgraderingen skapar endast JFA:s egna tabeller.
+ * Ingen data läses från external provider eller annan provider här.
+ * Import/migrering sker separat.
+ */
+function jfa_upgrade_to_db_version_8() {
+
+    jfa_install_native_relation_tables();
+}
+
+
+/**
+ * Upgrade till dataversion 9.
+ *
+ * Introducerar JFA:s provideroberoende importhistorik
+ * och stabila kopplingar mellan käll-ID:n och JFA-personer.
+ *
+ * Inga GEDCOM-filer läses och ingen befintlig genealogisk
+ * data ändras under databasuppgraderingen.
+ */
+function jfa_upgrade_to_db_version_9() {
+
+    jfa_install_genealogy_import_tables();
+}
+
+
+/**
+ * Upgrade till dataversion 10.
+ *
+ * Introducerar source-bundna import exclusions.
+ *
+ * En exclusion är en persistent tombstone som gör att en
+ * uttryckligen bortvald source-person inte automatiskt
+ * återskapas vid framtida återimporter.
+ *
+ * Uppgraderingen är additiv och ändrar ingen befintlig
+ * person-, namn- eller relationsdata.
+ */
+function jfa_upgrade_to_db_version_10() {
+
+    jfa_install_genealogy_import_tables();
+}
+
+
+/**
+ * Upgrade till dataversion 11.
+ *
+ * Reserverad historisk dataversion.
+ */
+function jfa_upgrade_to_db_version_11() {
+
+    return true;
+}
+
+
+/**
+ * Upgrade till dataversion 12.
+ *
+ * Reserverad historisk dataversion.
+ */
+function jfa_upgrade_to_db_version_12() {
+
+    return true;
+}
+
+
+/**
+ * Upgrade till dataversion 13.
+ *
+ * Reserverad historisk dataversion.
+ */
+function jfa_upgrade_to_db_version_13() {
+
+    return true;
+}
+
+
+/**
+ * Upgrade till dataversion 14.
+ *
+ * Sedan DB13 använder Family Archive alltid native
+ * genealogy runtime. Den gamla sparade providerinställningen
+ * har därför ingen produktfunktion längre och tas bort.
+ */
+function jfa_upgrade_to_db_version_14() {
+
+    $settings =
+        get_option(
+            'jfa_settings',
+            array()
+        );
+
+
+    if ( ! is_array( $settings ) ) {
+        $settings = array();
+    }
+
+
+    if (
+        array_key_exists(
+            'genealogy_provider',
+            $settings
+        )
+    ) {
+
+        unset(
+            $settings[
+                'genealogy_provider'
+            ]
+        );
+
+
+        update_option(
+            'jfa_settings',
+            $settings,
+            false
+        );
+    }
+
+
+    $saved =
+        get_option(
+            'jfa_settings',
+            array()
+        );
+
+
+    if (
+        is_array( $saved )
+        && array_key_exists(
+            'genealogy_provider',
+            $saved
+        )
+    ) {
+
+        return new WP_Error(
+            'jfa_db14_provider_setting_retirement_failed',
+            __(
+                'The legacy genealogy provider setting could not be removed.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    return true;
+}
+
+
+/**
+ * Kör nödvändiga datamigreringar.
+ */
+function jfa_run_upgrades(
+    $installed_version
+) {
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '1',
+            '<'
+        )
+    ) {
+        jfa_upgrade_to_db_version_1();
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '2',
+            '<'
+        )
+    ) {
+        jfa_upgrade_to_db_version_2();
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '3',
+            '<'
+        )
+    ) {
+        jfa_upgrade_to_db_version_3();
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '4',
+            '<'
+        )
+    ) {
+        jfa_upgrade_to_db_version_4();
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '5',
+            '<'
+        )
+    ) {
+        jfa_upgrade_to_db_version_5();
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '6',
+            '<'
+        )
+    ) {
+        jfa_upgrade_to_db_version_6();
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '7',
+            '<'
+        )
+    ) {
+        jfa_upgrade_to_db_version_7();
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '8',
+            '<'
+        )
+    ) {
+        jfa_upgrade_to_db_version_8();
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '9',
+            '<'
+        )
+    ) {
+        jfa_upgrade_to_db_version_9();
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '10',
+            '<'
+        )
+    ) {
+        jfa_upgrade_to_db_version_10();
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '11',
+            '<'
+        )
+    ) {
+
+        $upgrade_result =
+            jfa_upgrade_to_db_version_11();
+
+
+        if (
+            is_wp_error(
+                $upgrade_result
+            )
+        ) {
+            return $upgrade_result;
+        }
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '12',
+            '<'
+        )
+    ) {
+
+        $upgrade_result =
+            jfa_upgrade_to_db_version_12();
+
+
+        if (
+            is_wp_error(
+                $upgrade_result
+            )
+        ) {
+            return $upgrade_result;
+        }
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '13',
+            '<'
+        )
+    ) {
+
+        $upgrade_result =
+            jfa_upgrade_to_db_version_13();
+
+
+        if (
+            is_wp_error(
+                $upgrade_result
+            )
+        ) {
+            return $upgrade_result;
+        }
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '14',
+            '<'
+        )
+    ) {
+
+        $upgrade_result =
+            jfa_upgrade_to_db_version_14();
+
+
+        if (
+            is_wp_error(
+                $upgrade_result
+            )
+        ) {
+            return $upgrade_result;
+        }
+    }
+
+
+    update_option(
+        'jfa_db_version',
+        JFA_DB_VERSION,
+        false
+    );
+
+    update_option(
+        'jfa_plugin_version',
+        JFA_VERSION,
+        false
+    );
+}
+
+
+/**
+ * Kontrollera om pluginets datamodell behöver uppgraderas.
+ */
+function jfa_maybe_upgrade() {
+
+    $installed_db_version =
+        (string) get_option(
+            'jfa_db_version',
+            '0'
+        );
+
+
+    if (
+        version_compare(
+            $installed_db_version,
+            JFA_DB_VERSION,
+            '<'
+        )
+    ) {
+
+        return jfa_run_upgrades(
+            $installed_db_version
+        );
+    }
+
+
+    /*
+     * Pluginversionen är informativ och kan ändras även
+     * när ingen datamigrering behövs.
+     */
+    $installed_plugin_version =
+        (string) get_option(
+            'jfa_plugin_version',
+            ''
+        );
+
+    if (
+        $installed_plugin_version
+        !== JFA_VERSION
+    ) {
+        update_option(
+            'jfa_plugin_version',
+            JFA_VERSION,
+            false
+        );
+    }
+}
+
+add_action(
+    'plugins_loaded',
+    'jfa_maybe_upgrade',
+    20
+);
+
+
+/**
+ * Flush rewrite-regler först när samtliga vanliga
+ * init-hooks hunnit registrera sina regler.
+ */
+function jfa_maybe_flush_rewrite_rules() {
+
+    if (
+        ! get_option(
+            'jfa_rewrite_flush_needed',
+            0
+        )
+    ) {
+        return;
+    }
+
+
+    flush_rewrite_rules(
+        false
+    );
+
+
+    delete_option(
+        'jfa_rewrite_flush_needed'
+    );
+}
+
+add_action(
+    'init',
+    'jfa_maybe_flush_rewrite_rules',
+    999
+);

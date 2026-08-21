@@ -1,0 +1,1581 @@
+/*
+ * =========================================================
+ * JFA – SLÄKTTRÄD
+ * Punkt 8F
+ * =========================================================
+ */
+
+.jfa-tree-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-bottom: 44px;
+}
+
+.jfa-tree-header {
+    max-width: 820px;
+    margin-bottom: 28px;
+}
+
+.jfa-tree-kicker {
+    margin: 0 0 10px;
+    color: #d92f79;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.jfa-tree-header h1 {
+    margin: 0;
+    color: #10284b;
+    font-size: clamp(2.7rem, 6vw, 4.2rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+}
+
+.jfa-tree-header p {
+    max-width: 760px;
+    margin: 18px 0 0;
+    color: #667487;
+    font-size: 1.08rem;
+    line-height: 1.6;
+}
+
+
+/*
+ * =========================================================
+ * STARTPERSON-VÄLJARE
+ * =========================================================
+ */
+
+.jfa-tree-selector {
+    display: grid;
+    grid-template-columns:
+        auto minmax(220px, 430px) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    margin-bottom: 30px;
+    border: 1px solid #ded8cf;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 12px 30px rgba(18, 40, 75, 0.045);
+    box-sizing: border-box;
+}
+
+.jfa-tree-selector label {
+    color: #10284b;
+    font-weight: 800;
+}
+
+.jfa-tree-selector select {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 12px;
+    border: 1px solid #ddd6cc;
+    border-radius: 12px;
+    background: #fff;
+    color: #10284b;
+    box-sizing: border-box;
+}
+
+.jfa-tree-selector select:focus {
+    border-color: #7250c9;
+    box-shadow: 0 0 0 2px rgba(114, 80, 201, 0.13);
+    outline: 0;
+}
+
+.jfa-tree-selector .button {
+    min-height: 44px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 999px;
+    background: #ea3c8b;
+    color: #fff;
+    font-weight: 800;
+}
+
+.jfa-tree-selector .button:hover,
+.jfa-tree-selector .button:focus {
+    background: #d92f79;
+    color: #fff;
+}
+
+
+/*
+ * =========================================================
+ * HUVUDLAYOUT
+ * =========================================================
+ */
+
+.jfa-tree-chart {
+    display: grid;
+    grid-template-columns:
+        138px minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: center;
+    min-width: 0;
+}
+
+.jfa-tree-generation-label {
+    align-self: center;
+    padding: 10px 0;
+}
+
+.jfa-tree-generation-label strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #10284b;
+    font-size: 0.98rem;
+    line-height: 1.25;
+}
+
+.jfa-tree-generation-label span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 25px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f1ecfb;
+    color: #6845c5;
+    font-size: 0.74rem;
+    font-weight: 750;
+}
+
+.jfa-tree-generation {
+    position: relative;
+    min-width: 0;
+    padding: 16px 0 38px;
+}
+
+
+/*
+ * =========================================================
+ * PERSONKORT
+ * =========================================================
+ */
+
+.jfa-tree-person {
+    position: relative;
+    width: 190px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #ded8cf;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(18, 40, 75, 0.045);
+    box-sizing: border-box;
+}
+
+.jfa-tree-person-focus {
+    border: 2px solid #7250c9;
+    box-shadow:
+        0 0 0 3px rgba(114, 80, 201, 0.10),
+        0 10px 24px rgba(18, 40, 75, 0.07);
+}
+
+.jfa-tree-person-profile {
+    display: grid;
+    grid-template-columns:
+        62px minmax(0, 1fr);
+    min-height: 96px;
+    flex: 1 1 auto;
+    color: inherit;
+    text-decoration: none;
+}
+
+.jfa-tree-person-profile:hover,
+.jfa-tree-person-profile:focus {
+    background: #fbfaf8;
+}
+
+.jfa-tree-person-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 96px;
+    overflow: hidden;
+    background:
+        linear-gradient(135deg, #f4f1f6 0%, #eef6f6 100%);
+}
+
+.jfa-tree-person-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 96px;
+    object-fit: cover;
+}
+
+.jfa-tree-person-photo .dashicons {
+    width: 32px;
+    height: 32px;
+    color: #94a0ad;
+    font-size: 32px;
+}
+
+.jfa-tree-person-info {
+    min-width: 0;
+    padding: 10px 11px;
+}
+
+.jfa-tree-relation {
+    margin-bottom: 4px;
+    color: #5f6d7f;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.jfa-tree-person-name {
+    display: block;
+    color: #6845c5;
+    font-size: 0.93rem;
+    font-weight: 700;
+    line-height: 1.18;
+
+    /*
+     * Bryt i första hand mellan ord.
+     * Ett enskilt extremt långt ord får brytas först
+     * när det annars inte ryms i kortet.
+     */
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+.jfa-tree-dates {
+    margin-top: 5px;
+    color: #7b8798;
+    font-size: 0.76rem;
+    line-height: 1.25;
+}
+
+.jfa-tree-set-start {
+    display: block;
+    flex: 0 0 auto;
+    margin-top: auto;
+    padding: 7px 8px;
+    border-top: 1px solid #eee9e1;
+    color: #6f49c8;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.jfa-tree-set-start:hover,
+.jfa-tree-set-start:focus {
+    background: #f6f1fb;
+    color: #5637ad;
+}
+
+.jfa-tree-person-empty {
+    visibility: hidden;
+}
+
+
+/*
+ * =========================================================
+ * MOR- OCH FARFÖRÄLDRAR
+ * =========================================================
+ */
+
+.jfa-tree-grandparents {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+    gap: 26px;
+}
+
+.jfa-tree-grandparent-branch {
+    position: relative;
+}
+
+.jfa-tree-couple {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.jfa-tree-couple::after {
+    content: "";
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    bottom: -15px;
+    border-bottom: 2px solid #d2c7dc;
+}
+
+.jfa-tree-grandparent-branch::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -38px;
+    height: 23px;
+    border-left: 2px solid #d2c7dc;
+}
+
+
+/*
+ * =========================================================
+ * BIOLOGISKA / PRIMÄRA FÖRÄLDRAR
+ * =========================================================
+ */
+
+.jfa-tree-parents {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+    gap: 26px;
+}
+
+.jfa-tree-parent-slot {
+    display: flex;
+    justify-content: center;
+}
+
+.jfa-tree-parents::before {
+    content: "";
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    bottom: 21px;
+    border-bottom: 2px solid #d2c7dc;
+}
+
+.jfa-tree-parents::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    height: 21px;
+    border-left: 2px solid #d2c7dc;
+}
+
+
+/*
+ * =========================================================
+ * YTTERLIGARE FÖRÄLDRARELATIONER
+ *
+ * Foster-, adoptiv- och styvföräldrar visas separat.
+ * De kopplas inte in i den biologiska anlinjen.
+ * =========================================================
+ */
+
+.jfa-tree-additional-label span {
+    background: #fff1f7;
+    color: #c72f72;
+}
+
+.jfa-tree-additional-parents {
+    display: grid;
+    gap: 12px;
+    padding-bottom: 28px;
+}
+
+.jfa-tree-additional-group {
+    padding: 14px;
+    border: 1px dashed #c7b7dc;
+    border-radius: 17px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(250, 246, 253, 0.96),
+            rgba(255, 250, 252, 0.96)
+        );
+}
+
+.jfa-tree-additional-heading {
+    margin-bottom: 10px;
+    color: #8b3d78;
+    font-size: 0.79rem;
+    font-weight: 850;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.jfa-tree-additional-people {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+
+/*
+ * =========================================================
+ * STARTPERSON + PARTNER
+ * =========================================================
+ */
+
+.jfa-tree-focus-generation {
+    display: flex;
+    justify-content: center;
+    padding-top: 15px;
+}
+
+.jfa-tree-focus-family {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.jfa-tree-focus-person {
+    display: flex;
+}
+
+.jfa-tree-partners {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.jfa-tree-partner-pair {
+    display: flex;
+    align-items: center;
+}
+
+.jfa-tree-couple-symbol {
+    display: inline-block;
+    width: 34px;
+    color: #b4a8bc;
+    text-align: center;
+}
+
+.jfa-tree-focus-generation::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    height: 25px;
+    border-left: 2px solid #d2c7dc;
+}
+
+
+/*
+ * =========================================================
+ * BARN
+ * =========================================================
+ */
+
+.jfa-tree-children {
+    padding-top: 20px;
+}
+
+.jfa-tree-child-family {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.jfa-tree-child-family-label {
+    display: table;
+    margin: 0 auto 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #f1ecfb;
+    color: #6845c5;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.jfa-tree-children-row {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+.jfa-tree-children-row::before {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: 10%;
+    right: 10%;
+    border-top: 2px solid #d2c7dc;
+}
+
+.jfa-tree-children-row > .jfa-tree-person::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -13px;
+    height: 13px;
+    border-left: 2px solid #d2c7dc;
+}
+
+
+/*
+ * =========================================================
+ * HJÄLP
+ * =========================================================
+ */
+
+.jfa-tree-help {
+    margin-top: 24px;
+    padding: 20px 22px;
+    border: 1px solid #ded8cf;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(18, 40, 75, 0.04);
+    color: #536277;
+}
+
+.jfa-tree-help strong {
+    color: #10284b;
+}
+
+.jfa-tree-help p {
+    margin: 7px 0 0;
+    line-height: 1.55;
+}
+
+
+/*
+ * =========================================================
+ * TABLET
+ * =========================================================
+ */
+
+@media (max-width: 1050px) {
+
+    .jfa-tree-chart {
+        grid-template-columns:
+            118px minmax(0, 1fr);
+        column-gap: 10px;
+    }
+
+    .jfa-tree-person {
+        width: 172px;
+    }
+
+    .jfa-tree-grandparents,
+    .jfa-tree-parents {
+        gap: 16px;
+    }
+
+    .jfa-tree-couple {
+        gap: 7px;
+    }
+}
+
+
+/*
+ * =========================================================
+ * MOBIL
+ * =========================================================
+ */
+
+@media (max-width: 760px) {
+
+    .jfa-tree-page {
+        padding-bottom: 32px;
+    }
+
+    .jfa-tree-header {
+        margin-bottom: 22px;
+    }
+
+    .jfa-tree-header h1 {
+        font-size: clamp(2.65rem, 13vw, 3.5rem);
+    }
+
+    .jfa-tree-header p {
+        margin-top: 14px;
+        font-size: 1rem;
+        line-height: 1.55;
+    }
+
+    .jfa-tree-selector {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 18px;
+        margin-bottom: 24px;
+        border-radius: 20px;
+    }
+
+    .jfa-tree-selector .button {
+        width: 100%;
+    }
+
+    .jfa-tree-chart {
+        display: block;
+    }
+
+    .jfa-tree-generation-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 20px 0 10px;
+        padding: 0;
+        border: 0;
+    }
+
+    .jfa-tree-generation-label strong {
+        margin: 0;
+        font-size: 1.15rem;
+    }
+
+    .jfa-tree-generation-label span {
+        flex: 0 0 auto;
+    }
+
+    .jfa-tree-generation {
+        padding: 0 0 18px;
+    }
+
+    .jfa-tree-grandparents,
+    .jfa-tree-parents {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .jfa-tree-couple {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .jfa-tree-grandparent-branch {
+        display: contents;
+    }
+
+    .jfa-tree-grandparent-branch::after,
+    .jfa-tree-couple::after,
+    .jfa-tree-parents::before,
+    .jfa-tree-parents::after,
+    .jfa-tree-focus-generation::after,
+    .jfa-tree-children-row::before,
+    .jfa-tree-children-row > .jfa-tree-person::before {
+        display: none;
+    }
+
+    .jfa-tree-parent-slot {
+        display: block;
+    }
+
+    .jfa-tree-person {
+        width: 100%;
+        max-width: none;
+        border-radius: 15px;
+    }
+
+    .jfa-tree-person-profile {
+        grid-template-columns:
+            68px minmax(0, 1fr);
+        min-height: 90px;
+    }
+
+    .jfa-tree-person-photo,
+    .jfa-tree-person-photo img {
+        min-height: 90px;
+    }
+
+    .jfa-tree-person-info {
+        padding: 11px 13px;
+    }
+
+    .jfa-tree-person-name {
+        font-size: 1rem;
+        line-height: 1.2;
+    }
+
+    .jfa-tree-relation {
+        font-size: 0.72rem;
+    }
+
+    .jfa-tree-dates {
+        font-size: 0.8rem;
+    }
+
+    .jfa-tree-set-start {
+        padding: 9px 10px;
+        font-size: 0.8rem;
+    }
+
+    .jfa-tree-additional-parents {
+        gap: 10px;
+        padding-bottom: 14px;
+    }
+
+    .jfa-tree-additional-group {
+        padding: 12px;
+        border-radius: 15px;
+    }
+
+    .jfa-tree-additional-people {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .jfa-tree-focus-family,
+    .jfa-tree-partners,
+    .jfa-tree-partner-pair {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .jfa-tree-focus-person {
+        width: 100%;
+    }
+
+    .jfa-tree-couple-symbol {
+        width: auto;
+        padding: 6px 0;
+        transform: rotate(90deg);
+    }
+
+    .jfa-tree-children-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .jfa-tree-child-family {
+        margin-bottom: 10px;
+    }
+
+    .jfa-tree-help {
+        margin-top: 18px;
+        padding: 18px;
+        border-radius: 17px;
+    }
+}
+
+/*
+ * 8F – Diskretare extra föräldrarelationer.
+ * Själva personkortets relationsetikett, t.ex. "Fostermor",
+ * räcker för att beskriva relationen.
+ */
+
+.jfa-tree-additional-label {
+    min-height: 0;
+    padding: 0;
+}
+
+.jfa-tree-additional-parents {
+    display: flex;
+    justify-content: center;
+    padding: 4px 0 26px;
+}
+
+.jfa-tree-additional-group {
+    display: inline-block;
+    width: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.jfa-tree-additional-people {
+    justify-content: center;
+}
+
+@media (max-width: 760px) {
+
+    .jfa-tree-additional-label {
+        display: none;
+    }
+
+    .jfa-tree-additional-parents {
+        padding: 2px 0 16px;
+    }
+
+    .jfa-tree-additional-group {
+        width: 100%;
+    }
+}
+
+/*
+ * =========================================================
+ * 8F – FÖRÄLDRAFAMILJER
+ *
+ * Varje parent-family är ett eget par:
+ * Far + Mor
+ * Fosterfar + Fostermor
+ * Adoptivfar + Adoptivmor
+ * osv.
+ * =========================================================
+ */
+
+.jfa-tree-parent-families {
+    position: relative;
+    display: grid;
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(350px, 1fr)
+        );
+    gap: 28px;
+    min-width: 0;
+    padding: 16px 0 46px;
+}
+
+.jfa-tree-parent-family {
+    position: relative;
+    min-width: 0;
+    padding-bottom: 34px;
+}
+
+.jfa-tree-parent-pair {
+    display: grid;
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0, 190px)
+        );
+    justify-content: center;
+    gap: 10px;
+}
+
+.jfa-tree-parent-families
+.jfa-tree-parent-slot {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+
+/*
+ * Kort -> gemensam linje för föräldraparet.
+ */
+.jfa-tree-parent-families
+.jfa-tree-parent-slot::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -12px;
+    height: 12px;
+    border-left: 2px solid #d2c7dc;
+}
+
+
+/*
+ * Linjen mellan de två föräldrarna.
+ */
+.jfa-tree-parent-family::before {
+    content: "";
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    bottom: 22px;
+    border-top: 2px solid #d2c7dc;
+}
+
+
+/*
+ * Familjens gemensamma stam nedåt.
+ */
+.jfa-tree-parent-family::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    height: 22px;
+    border-left: 2px solid #d2c7dc;
+}
+
+
+/*
+ * Om flera föräldrafamiljer finns kopplas
+ * familjernas stammar till en gemensam linje
+ * ned mot startpersonen.
+ */
+.jfa-tree-parent-families.has-multiple-parent-families::before {
+    content: "";
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    bottom: 0;
+    border-top: 2px solid #d2c7dc;
+}
+
+.jfa-tree-parent-families::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -25px;
+    height: 25px;
+    border-left: 2px solid #d2c7dc;
+}
+
+
+/*
+ * Fortsätt linjen in mot startpersonen.
+ */
+.jfa-tree-focus-generation::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -25px;
+    height: 25px;
+    border-left: 2px solid #d2c7dc;
+}
+
+
+/*
+ * När ytterligare föräldrafamiljer finns skulle
+ * de gamla lodräta grandparent-stammarna peka
+ * mot fel position. Dölj bara de stammarna då.
+ */
+.jfa-tree-grandparents-with-additional
+.jfa-tree-grandparent-branch::after {
+    display: none;
+}
+
+
+/*
+ * Okänd förälder:
+ * behåller platsen i paret men kan inte klickas.
+ */
+.jfa-tree-person-unknown {
+    border-style: dashed;
+    background: rgba(255, 255, 255, 0.68);
+    box-shadow: none;
+}
+
+.jfa-tree-person-unknown
+.jfa-tree-person-photo {
+    background: #faf8f6;
+}
+
+.jfa-tree-person-unknown
+.jfa-tree-person-photo .dashicons {
+    opacity: 0.42;
+}
+
+.jfa-tree-person-unknown
+.jfa-tree-person-name {
+    color: #8a8790;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.jfa-tree-person-profile-static {
+    cursor: default;
+}
+
+.jfa-tree-set-start-placeholder {
+    visibility: hidden;
+}
+
+
+/*
+ * Foster/adoptiv/styv får en lite mjukare
+ * relationslinje, men själva korten är samma typ.
+ */
+.jfa-tree-parent-family-additional::before,
+.jfa-tree-parent-family-additional::after,
+.jfa-tree-parent-family-additional
+.jfa-tree-parent-slot::after {
+    border-color: #c7b7dc;
+}
+
+
+/*
+ * Mobil:
+ * familjerna staplas men varje familj behålls
+ * fortfarande som två platser bredvid varandra.
+ */
+@media (max-width: 760px) {
+
+    .jfa-tree-parent-families {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 4px 0 18px;
+    }
+
+    .jfa-tree-parent-family {
+        padding-bottom: 0;
+    }
+
+    .jfa-tree-parent-pair {
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+        gap: 8px;
+    }
+
+    .jfa-tree-parent-pair
+    .jfa-tree-person-profile {
+        grid-template-columns:
+            46px minmax(0, 1fr);
+        min-height: 84px;
+    }
+
+    .jfa-tree-parent-pair
+    .jfa-tree-person-photo,
+    .jfa-tree-parent-pair
+    .jfa-tree-person-photo img {
+        min-height: 84px;
+    }
+
+    .jfa-tree-parent-pair
+    .jfa-tree-person-info {
+        padding: 9px 8px;
+    }
+
+    .jfa-tree-parent-pair
+    .jfa-tree-person-name {
+        font-size: 0.88rem;
+    }
+
+    .jfa-tree-parent-pair
+    .jfa-tree-set-start {
+        padding: 8px 4px;
+        font-size: 0.72rem;
+    }
+
+    /*
+     * På mobil är familjegrupperingen viktigare
+     * än exakta diagramlinjer.
+     */
+    .jfa-tree-parent-family::before,
+    .jfa-tree-parent-family::after,
+    .jfa-tree-parent-families::before,
+    .jfa-tree-parent-families::after,
+    .jfa-tree-parent-families
+    .jfa-tree-parent-slot::after,
+    .jfa-tree-focus-generation::before {
+        display: none;
+    }
+}
+
+/*
+ * =========================================================
+ * 8F – GENERALISERAT FÖRÄLDRATRÄD
+ * =========================================================
+ *
+ * Varje känd förälder i generation -1 får en egen
+ * vertikal gren upp till sina egna föräldrar.
+ *
+ * Inga artificiella "Okänd"-kort används.
+ */
+
+.jfa-tree-lineage-grandparents,
+.jfa-tree-lineage-parents {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            var(--parent-branch-count),
+            minmax(0, 1fr)
+        );
+
+    gap: 8px;
+
+    min-width: 0;
+}
+
+
+.jfa-tree-lineage-family {
+    grid-column:
+        span var(--family-span);
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            var(--family-span),
+            minmax(0, 1fr)
+        );
+
+    gap: 8px;
+
+    min-width: 0;
+}
+
+
+/*
+ * =========================================================
+ * GENERATION -2
+ * =========================================================
+ */
+
+.jfa-tree-lineage-grandparents {
+    padding: 14px 0 30px;
+}
+
+
+.jfa-tree-ancestor-branch {
+    position: relative;
+
+    min-width: 0;
+
+    display: flex;
+    justify-content: center;
+
+    padding-bottom: 28px;
+}
+
+
+.jfa-tree-ancestor-pair {
+    display: flex;
+
+    justify-content: center;
+    align-items: stretch;
+
+    gap: 8px;
+}
+
+
+.jfa-tree-ancestor-slot {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+}
+
+
+.jfa-tree-lineage-grandparents
+.jfa-tree-person {
+    width: 148px;
+}
+
+
+/*
+ * Ett känt ankort:
+ * lodrät linje direkt nedåt.
+ */
+.jfa-tree-ancestor-branch.has-1-ancestors
+.jfa-tree-ancestor-slot::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: -28px;
+
+    height: 28px;
+
+    border-left:
+        2px solid #d2c7dc;
+}
+
+
+/*
+ * Två kända anor:
+ * kort -> horisontell parlinje -> nedåt.
+ */
+.jfa-tree-ancestor-branch.has-2-ancestors
+.jfa-tree-ancestor-slot::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: -10px;
+
+    height: 10px;
+
+    border-left:
+        2px solid #d2c7dc;
+}
+
+
+.jfa-tree-ancestor-branch.has-2-ancestors::before {
+    content: "";
+
+    position: absolute;
+
+    left: 24%;
+    right: 24%;
+    bottom: 18px;
+
+    border-top:
+        2px solid #d2c7dc;
+}
+
+
+.jfa-tree-ancestor-branch.has-2-ancestors::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 0;
+
+    height: 18px;
+
+    border-left:
+        2px solid #d2c7dc;
+}
+
+
+/*
+ * =========================================================
+ * GENERATION -1
+ * =========================================================
+ */
+
+.jfa-tree-lineage-parents {
+    padding: 20px 0 30px;
+}
+
+
+.jfa-tree-lineage-parent-family {
+    position: relative;
+
+    align-items: start;
+
+    padding-bottom: 34px;
+}
+
+
+.jfa-tree-lineage-parent-branch {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding-bottom: 34px;
+}
+
+
+.jfa-tree-lineage-parents
+.jfa-tree-person {
+    width: 172px;
+}
+
+
+/*
+ * Linje från generation -2 till rätt förälder.
+ */
+.jfa-tree-lineage-parent-branch.has-ancestors::before {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: -20px;
+
+    height: 20px;
+
+    border-left:
+        2px solid #d2c7dc;
+}
+
+
+/*
+ * Förälder ned mot sin familjegren.
+ */
+.jfa-tree-lineage-parent-branch::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 22px;
+
+    height: 12px;
+
+    border-left:
+        2px solid #d2c7dc;
+}
+
+
+/*
+ * Två kända föräldrar i samma familj.
+ */
+.jfa-tree-lineage-parent-family.has-2-parents::before {
+    content: "";
+
+    position: absolute;
+
+    left: 25%;
+    right: 25%;
+    bottom: 22px;
+
+    border-top:
+        2px solid #d2c7dc;
+}
+
+
+/*
+ * Gemensam stam för varje föräldrafamilj.
+ */
+.jfa-tree-lineage-parent-family::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: -14px;
+
+    height: 36px;
+
+    border-left:
+        2px solid #d2c7dc;
+}
+
+
+/*
+ * Om startpersonen har flera föräldrafamiljer:
+ * bind ihop familjestammarna.
+ */
+.jfa-tree-lineage-parents.has-multiple-parent-families::before {
+    content: "";
+
+    position: absolute;
+
+    left: 8%;
+    right: 8%;
+    bottom: 14px;
+
+    border-top:
+        2px solid #d2c7dc;
+}
+
+
+/*
+ * Sista stammen ned mot startpersonen.
+ */
+.jfa-tree-lineage-parents::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 0;
+
+    height: 14px;
+
+    border-left:
+        2px solid #d2c7dc;
+}
+
+
+/*
+ * =========================================================
+ * MOBIL
+ * =========================================================
+ */
+
+@media (max-width: 760px) {
+
+    .jfa-tree-lineage-grandparents,
+    .jfa-tree-lineage-parents {
+        display: block;
+
+        padding:
+            4px 0 16px;
+    }
+
+
+    .jfa-tree-lineage-family {
+        display: grid;
+
+        grid-template-columns:
+            repeat(
+                var(--family-span),
+                minmax(0, 1fr)
+            );
+
+        gap: 8px;
+
+        margin-bottom: 12px;
+    }
+
+
+    .jfa-tree-ancestor-branch {
+        padding-bottom: 0;
+    }
+
+
+    .jfa-tree-ancestor-pair {
+        display: grid;
+
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+
+        width: 100%;
+
+        gap: 7px;
+    }
+
+
+    .jfa-tree-ancestor-pair:has(
+        .jfa-tree-ancestor-slot:only-child
+    ) {
+        grid-template-columns: 1fr;
+    }
+
+
+    .jfa-tree-lineage-grandparents
+    .jfa-tree-person,
+    .jfa-tree-lineage-parents
+    .jfa-tree-person {
+        width: 100%;
+    }
+
+
+    .jfa-tree-lineage-parent-family,
+    .jfa-tree-lineage-parent-branch {
+        padding-bottom: 0;
+    }
+
+
+    /*
+     * Mobilvyn prioriterar relationernas grupperingar
+     * framför exakt diagramgeometri.
+     */
+    .jfa-tree-ancestor-branch::before,
+    .jfa-tree-ancestor-branch::after,
+    .jfa-tree-ancestor-slot::after,
+    .jfa-tree-lineage-parent-branch::before,
+    .jfa-tree-lineage-parent-branch::after,
+    .jfa-tree-lineage-parent-family::before,
+    .jfa-tree-lineage-parent-family::after,
+    .jfa-tree-lineage-parents::before,
+    .jfa-tree-lineage-parents::after {
+        display: none;
+    }
+}
+
+/*
+ * =========================================================
+ * 8F – MOBILKORRIGERING FÖR FÖRÄLDRAGRENAR
+ * =========================================================
+ *
+ * Generation -2:
+ * Varje förälders anor får en egen rad.
+ * Maximalt två personer visas bredvid varandra.
+ *
+ * Generation -1:
+ * Behåll föräldrapar bredvid varandra men ge
+ * texten mer utrymme.
+ */
+
+@media (max-width: 760px) {
+
+    /*
+     * -----------------------------------------------------
+     * GENERATION -2
+     * -----------------------------------------------------
+     */
+
+    .jfa-tree-lineage-grandparents
+    .jfa-tree-lineage-family {
+        display: block;
+        width: 100%;
+        margin-bottom: 14px;
+    }
+
+    .jfa-tree-lineage-grandparents
+    .jfa-tree-ancestor-branch {
+        display: block;
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    /*
+     * Två kända föräldrar = 50/50.
+     * Bara en känd förälder = hela bredden.
+     */
+    .jfa-tree-lineage-grandparents
+    .jfa-tree-ancestor-pair {
+        display: flex;
+        width: 100%;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .jfa-tree-lineage-grandparents
+    .jfa-tree-ancestor-slot {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .jfa-tree-lineage-grandparents
+    .jfa-tree-person {
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+    }
+
+    .jfa-tree-lineage-grandparents
+    .jfa-tree-person-profile {
+        grid-template-columns:
+            52px minmax(0, 1fr);
+        min-height: 96px;
+    }
+
+    .jfa-tree-lineage-grandparents
+    .jfa-tree-person-photo,
+    .jfa-tree-lineage-grandparents
+    .jfa-tree-person-photo img {
+        min-height: 96px;
+    }
+
+    .jfa-tree-lineage-grandparents
+    .jfa-tree-person-info {
+        padding: 10px 9px;
+    }
+
+    .jfa-tree-lineage-grandparents
+    .jfa-tree-person-name {
+        font-size: 0.9rem;
+        line-height: 1.18;
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
+
+    .jfa-tree-lineage-grandparents
+    .jfa-tree-set-start {
+        padding: 9px 5px;
+        font-size: 0.76rem;
+        white-space: nowrap;
+    }
+
+
+    /*
+     * -----------------------------------------------------
+     * GENERATION -1
+     * -----------------------------------------------------
+     */
+
+    .jfa-tree-lineage-parents
+    .jfa-tree-person-profile {
+        grid-template-columns:
+            44px minmax(0, 1fr);
+    }
+
+    .jfa-tree-lineage-parents
+    .jfa-tree-person-info {
+        padding: 10px 8px;
+    }
+
+    .jfa-tree-lineage-parents
+    .jfa-tree-person-name {
+        font-size: 0.9rem;
+        line-height: 1.18;
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
+
+    .jfa-tree-lineage-parents
+    .jfa-tree-set-start {
+        padding: 9px 4px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }
+}

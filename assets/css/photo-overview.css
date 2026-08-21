@@ -1,0 +1,306 @@
+.jfa-photo-overview {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.jfa-photo-overview .jfa-overview-header {
+    max-width: 760px;
+    margin-bottom: 2rem;
+}
+
+.jfa-section-kicker {
+    margin: 0 0 .55rem;
+    color: #c82d72;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.jfa-photo-overview .jfa-overview-header h1 {
+    margin: 0;
+}
+
+.jfa-overview-intro {
+    max-width: 680px;
+    margin: .8rem 0 0;
+    color: #768094;
+    font-size: 1.08rem;
+    line-height: 1.65;
+}
+
+
+/*
+ * Filter.
+ */
+.jfa-photo-filters {
+    display: grid;
+    grid-template-columns:
+        minmax(220px, 1.5fr)
+        minmax(190px, 1fr)
+        minmax(170px, 1fr)
+        minmax(170px, 1fr);
+    gap: 1rem;
+
+    padding: 1.25rem;
+    margin-bottom: 1.35rem;
+
+    border: 1px solid #ded8cf;
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, .96),
+            rgba(246, 250, 251, .96)
+        );
+    box-shadow: 0 7px 22px rgb(15 30 55 / .045);
+}
+
+.jfa-filter-field {
+    min-width: 0;
+}
+
+.jfa-filter-field label {
+    display: block;
+    margin-bottom: .42rem;
+    color: #10264a;
+    font-weight: 750;
+}
+
+.jfa-filter-field input,
+.jfa-filter-field select {
+    width: 100%;
+    min-height: 46px;
+    padding: .65rem .78rem;
+    border: 1px solid #ddd6cb;
+    border-radius: 12px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.jfa-filter-field input:focus,
+.jfa-filter-field select:focus {
+    outline: 3px solid rgb(10 167 165 / .18);
+    outline-offset: 1px;
+    border-color: #0aa7a5;
+}
+
+.jfa-filter-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: .1rem;
+}
+
+.jfa-photo-filters .button {
+    min-height: 44px;
+    padding: .7rem 1.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: #ec3888;
+    color: #fff;
+    font-weight: 750;
+}
+
+.jfa-filter-reset {
+    color: #6842c2;
+    font-weight: 650;
+    text-underline-offset: .18em;
+}
+
+
+/*
+ * Resultat.
+ */
+.jfa-overview-result-count {
+    margin: 0 0 1rem;
+    color: #5f6877;
+    font-weight: 700;
+}
+
+
+/*
+ * Fotogalleri.
+ */
+.jfa-photo-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+}
+
+.jfa-photo-overview-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #ded8cf;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 7px 20px rgb(15 30 55 / .06);
+}
+
+.jfa-photo-overview-image {
+    display: flex;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #f1eee7;
+}
+
+.jfa-photo-overview-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform .22s ease;
+}
+
+.jfa-photo-overview-card:hover .jfa-photo-overview-image img {
+    transform: scale(1.015);
+}
+
+.jfa-photo-overview-image .dashicons {
+    width: 58px;
+    height: 58px;
+    font-size: 58px;
+    color: #8c94a2;
+}
+
+.jfa-photo-overview-body {
+    padding: 1rem 1.05rem 1.1rem;
+}
+
+.jfa-photo-overview-body h2 {
+    margin: 0 0 .48rem;
+    font-size: 1.16rem;
+    line-height: 1.28;
+}
+
+.jfa-photo-overview-body h2 a {
+    color: #6842c2;
+    text-decoration: none;
+}
+
+.jfa-photo-overview-body h2 a:hover,
+.jfa-photo-overview-body h2 a:focus {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
+.jfa-photo-overview-meta {
+    margin: .4rem 0;
+    color: #707a8c;
+    font-size: .95rem;
+    line-height: 1.5;
+}
+
+.jfa-photo-overview-people {
+    margin-top: .8rem;
+}
+
+.jfa-photo-overview-people strong {
+    display: block;
+    margin-bottom: .45rem;
+    color: #596579;
+    font-size: .76rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.jfa-photo-overview-people ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .38rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.jfa-photo-overview-people li {
+    margin: 0;
+}
+
+.jfa-photo-overview-people a {
+    display: inline-block;
+    padding: .28rem .55rem;
+    border-radius: 999px;
+    background: #f2edf9;
+    color: #6842c2;
+    font-size: .82rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.jfa-photo-overview-source {
+    margin: .85rem 0 0;
+    padding-top: .7rem;
+    border-top: 1px solid #eee8df;
+    color: #81899a;
+    font-size: .84rem;
+    line-height: 1.45;
+}
+
+
+/*
+ * Tomt resultat.
+ */
+.jfa-overview-empty {
+    padding: 2rem;
+    border: 1px solid #ded8cf;
+    border-radius: 18px;
+    background: #fff;
+    text-align: center;
+}
+
+
+/*
+ * Tablet.
+ */
+@media (max-width: 960px) {
+    .jfa-photo-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .jfa-photo-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/*
+ * Mobil.
+ */
+@media (max-width: 620px) {
+    .jfa-photo-overview .jfa-overview-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .jfa-overview-intro {
+        font-size: 1rem;
+    }
+
+    .jfa-photo-filters {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        border-radius: 18px;
+    }
+
+    .jfa-filter-actions {
+        grid-column: 1;
+    }
+
+    .jfa-photo-overview-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .jfa-photo-overview-image {
+        aspect-ratio: 16 / 11;
+        max-height: 320px;
+    }
+
+    .jfa-photo-overview-body {
+        padding: .95rem 1rem 1.05rem;
+    }
+}

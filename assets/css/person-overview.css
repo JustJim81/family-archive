@@ -1,0 +1,373 @@
+/*
+ * =========================================================
+ * JFA – PERSONÖVERSIKT
+ * =========================================================
+ * Scanvänlig på desktop, kompakt och tydlig på mobil.
+ */
+
+.jfa-person-overview {
+    max-width: 1180px;
+}
+
+.jfa-person-overview-header {
+    max-width: 760px;
+    margin-bottom: clamp(24px, 5vw, 40px);
+}
+
+.jfa-section-kicker {
+    margin: 0 0 10px;
+    color: var(--jfa-pink-dark);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+}
+
+.jfa-person-overview-header h1 {
+    margin: 0 0 14px;
+}
+
+.jfa-overview-intro {
+    max-width: 720px;
+    margin: 0;
+    color: var(--jfa-muted);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+}
+
+
+/*
+ * Sökning.
+ */
+.jfa-person-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: end;
+
+    margin: 0 0 18px;
+    padding: 18px;
+
+    border: 1px solid var(--jfa-border);
+    border-radius: var(--jfa-radius);
+    background: color-mix(
+        in srgb,
+        var(--jfa-surface-soft) 72%,
+        white
+    );
+}
+
+.jfa-person-search-field {
+    min-width: 0;
+}
+
+.jfa-person-search-field label {
+    display: block;
+    margin: 0 0 7px;
+    color: var(--jfa-navy);
+    font-weight: 750;
+}
+
+.jfa-person-search-field input {
+    width: 100%;
+    min-height: 50px;
+}
+
+.jfa-person-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.jfa-person-filter-actions .button {
+    min-width: 84px;
+}
+
+.jfa-person-result-bar {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    margin-bottom: 14px;
+}
+
+.jfa-overview-result-count {
+    margin: 0;
+    color: var(--jfa-muted);
+    font-weight: 650;
+}
+
+.jfa-search-context {
+    font-weight: 400;
+}
+
+
+/*
+ * Personkort.
+ */
+.jfa-person-overview-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(310px, 1fr)
+        );
+    gap: 16px;
+}
+
+.jfa-person-overview-card {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    min-height: 154px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--jfa-border);
+    border-radius: var(--jfa-radius);
+    background: var(--jfa-surface);
+    box-shadow: var(--jfa-shadow-sm);
+
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease,
+        border-color 160ms ease;
+}
+
+.jfa-person-overview-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(
+        in srgb,
+        var(--jfa-purple) 30%,
+        var(--jfa-border)
+    );
+    box-shadow: var(--jfa-shadow-hover);
+}
+
+.jfa-person-overview-card.no-portrait {
+    grid-template-columns: 70px minmax(0, 1fr);
+}
+
+.jfa-person-overview-portrait {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 154px;
+
+    overflow: hidden;
+    background:
+        linear-gradient(
+            145deg,
+            color-mix(in srgb, var(--jfa-purple) 8%, white),
+            color-mix(in srgb, var(--jfa-teal) 7%, white)
+        );
+
+    text-decoration: none;
+}
+
+.jfa-person-overview-card.has-portrait
+.jfa-person-overview-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 154px;
+    object-fit: cover;
+}
+
+.jfa-person-overview-card.no-portrait
+.jfa-person-overview-portrait {
+    min-height: 100%;
+    background: transparent;
+}
+
+.jfa-person-overview-card.no-portrait
+.jfa-person-overview-portrait .dashicons {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+    background: color-mix(
+        in srgb,
+        var(--jfa-purple) 10%,
+        white
+    );
+
+    color: var(--jfa-purple);
+    font-size: 24px;
+    line-height: 44px;
+}
+
+.jfa-person-overview-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 16px 17px 14px;
+}
+
+.jfa-person-overview-body h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.18;
+}
+
+.jfa-person-overview-body h2 a {
+    color: var(--jfa-navy);
+    text-decoration: none;
+}
+
+.jfa-person-overview-body h2 a:hover {
+    color: var(--jfa-pink-dark);
+}
+
+.jfa-person-overview-lifespan {
+    margin: 7px 0 0;
+    color: var(--jfa-purple);
+    font-size: 0.94rem;
+    font-weight: 750;
+    letter-spacing: 0.01em;
+}
+
+.jfa-person-overview-place {
+    margin: 9px 0 0;
+    color: var(--jfa-text);
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+.jfa-person-meta-label {
+    display: block;
+    margin-bottom: 1px;
+    color: var(--jfa-muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.jfa-person-overview-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-top: auto;
+    padding-top: 12px;
+
+    color: var(--jfa-purple);
+    font-size: 0.82rem;
+    font-weight: 750;
+}
+
+.jfa-person-overview-cta span {
+    transition: transform 150ms ease;
+}
+
+.jfa-person-overview-card:hover
+.jfa-person-overview-cta span {
+    transform: translateX(3px);
+}
+
+
+/*
+ * Tom sökning.
+ */
+.jfa-overview-empty {
+    padding: 32px;
+    border: 1px solid var(--jfa-border);
+    border-radius: var(--jfa-radius);
+    background: var(--jfa-surface);
+    text-align: center;
+}
+
+
+/*
+ * Tablet.
+ */
+@media (max-width: 900px) {
+
+    .jfa-person-overview-grid {
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+    }
+}
+
+
+/*
+ * Mobil.
+ */
+@media (max-width: 700px) {
+
+    .jfa-person-overview-header {
+        margin-bottom: 26px;
+    }
+
+    .jfa-person-filters {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .jfa-person-filter-actions {
+        justify-content: flex-start;
+    }
+
+    .jfa-person-overview-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .jfa-person-overview-card {
+        grid-template-columns: 88px minmax(0, 1fr);
+        min-height: 128px;
+        border-radius: 15px;
+    }
+
+    .jfa-person-overview-card.no-portrait {
+        grid-template-columns: 62px minmax(0, 1fr);
+    }
+
+    .jfa-person-overview-portrait,
+    .jfa-person-overview-card.has-portrait
+    .jfa-person-overview-portrait img {
+        min-height: 128px;
+    }
+
+    .jfa-person-overview-body {
+        padding: 14px 15px 12px;
+    }
+
+    .jfa-person-overview-body h2 {
+        font-size: 1.08rem;
+    }
+
+    .jfa-person-overview-place {
+        font-size: 0.88rem;
+    }
+
+    .jfa-person-overview-cta {
+        padding-top: 9px;
+    }
+}
+
+
+@media (max-width: 420px) {
+
+    .jfa-person-overview-card {
+        grid-template-columns: 78px minmax(0, 1fr);
+    }
+
+    .jfa-person-overview-card.no-portrait {
+        grid-template-columns: 56px minmax(0, 1fr);
+    }
+
+    .jfa-person-overview-body {
+        padding-right: 13px;
+    }
+
+    .jfa-person-overview-place {
+        overflow-wrap: anywhere;
+    }
+}

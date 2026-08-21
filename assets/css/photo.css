@@ -1,0 +1,219 @@
+.jfa-photo-page {
+    max-width: 1100px;
+}
+
+.jfa-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    margin: 0 0 1rem;
+    color: #6842c2;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.jfa-back-link:hover,
+.jfa-back-link:focus {
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+
+.jfa-section-kicker {
+    margin: 0 0 .45rem;
+    color: #c82d72;
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.jfa-photo-single {
+    display: grid;
+    gap: 1rem;
+}
+
+.jfa-photo-header {
+    padding: 1.45rem 1.55rem;
+    border: 1px solid #ded8cf;
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            135deg,
+            #fff 0%,
+            #fff8fb 58%,
+            #f4fbfb 100%
+        );
+    box-shadow: 0 7px 20px rgb(15 30 55 / .045);
+}
+
+.jfa-photo-header h1 {
+    margin: 0;
+    color: #10264a;
+    line-height: 1.08;
+}
+
+.jfa-photo-meta {
+    margin: .7rem 0 0;
+    color: #6842c2;
+    font-weight: 700;
+    line-height: 1.55;
+}
+
+.jfa-photo-main-image {
+    padding: 1rem;
+    border: 1px solid #ded8cf;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 7px 20px rgb(15 30 55 / .06);
+    text-align: center;
+}
+
+.jfa-photo-main-image > a {
+    display: flex;
+    min-height: 320px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #f0ede6;
+}
+
+.jfa-photo-main-image img {
+    display: block;
+    max-width: 100%;
+    max-height: 76vh;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+}
+
+.jfa-photo-download {
+    margin: .9rem 0 .1rem;
+}
+
+.jfa-photo-download .button,
+.jfa-photo-download .button:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: .7rem 1.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: #ec3888;
+    color: #fff;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.jfa-photo-single > .jfa-card {
+    padding: 1.35rem 1.45rem;
+    border: 1px solid #ded8cf;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgb(15 30 55 / .045);
+}
+
+.jfa-photo-single > .jfa-card h2 {
+    margin-top: 0;
+}
+
+.jfa-photo-description > *:first-child {
+    margin-top: 0;
+}
+
+.jfa-photo-description > *:last-child {
+    margin-bottom: 0;
+}
+
+.jfa-photo-single > .jfa-card ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    margin: .6rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.jfa-photo-single > .jfa-card li {
+    margin: 0;
+}
+
+.jfa-photo-single > .jfa-card li a {
+    display: inline-block;
+    padding: .42rem .7rem;
+    border-radius: 999px;
+    background: #f2edf9;
+    color: #6842c2;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+/*
+ * Formulär som läggs in av fotofunktionerna.
+ */
+.jfa-photo-single form {
+    max-width: 100%;
+}
+
+.jfa-photo-single input[type="text"],
+.jfa-photo-single input[type="email"],
+.jfa-photo-single select,
+.jfa-photo-single textarea {
+    max-width: 100%;
+}
+
+
+/*
+ * Mobil.
+ */
+@media (max-width: 620px) {
+    .jfa-photo-header {
+        padding: 1.15rem;
+        border-radius: 18px;
+    }
+
+    .jfa-photo-header h1 {
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    .jfa-photo-main-image {
+        padding: .65rem;
+        border-radius: 18px;
+    }
+
+    .jfa-photo-main-image > a {
+        min-height: 0;
+        border-radius: 12px;
+    }
+
+    .jfa-photo-main-image img {
+        max-height: none;
+    }
+
+    .jfa-photo-download .button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .jfa-photo-single > .jfa-card {
+        padding: 1.15rem;
+        border-radius: 16px;
+    }
+}
+
+
+/*
+ * =========================================================
+ * 8D.2a – KNAPPKONTRAST
+ * =========================================================
+ */
+
+.jfa-photo-page .jfa-photo-download a.button,
+.jfa-photo-page .jfa-photo-download a.button:visited,
+.jfa-photo-page .jfa-photo-download a.button:hover,
+.jfa-photo-page .jfa-photo-download a.button:focus {
+    color: #fff;
+    text-decoration: none;
+}

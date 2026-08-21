@@ -1,0 +1,2825 @@
+# Copyright (C) 2026 Jimmi
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Family Archive 0.4.0-rc1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/family-archive\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-20T05:42:17+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: family-archive\n"
+
+#. Plugin Name of the plugin
+#: family-archive.php
+#: family-archive.php:79
+#: family-archive.php:83
+#: family-archive.php:244
+#: includes/navigation.php:259
+msgid "Family Archive"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: family-archive.php
+msgid "https://codeberg.org/Jimmi/family-archive"
+msgstr ""
+
+#. Description of the plugin
+#: family-archive.php
+msgid "Private family archive with genealogy, photos, documents, stories, and contributions."
+msgstr ""
+
+#. Author of the plugin
+#: family-archive.php
+msgid "Jimmi"
+msgstr ""
+
+#. Author URI of the plugin
+#: family-archive.php
+msgid "https://codeberg.org/Jimmi"
+msgstr ""
+
+#: family-archive.php:152
+msgid "Synchronization could not be started."
+msgstr ""
+
+#: family-archive.php:157
+msgid "The selected genealogy provider is not available."
+msgstr ""
+
+#: family-archive.php:172
+msgid "Synchronization complete."
+msgstr ""
+
+#. translators: %d: number of active people.
+#: family-archive.php:179
+#, php-format
+msgid "%d active people."
+msgstr ""
+
+#. translators: %d: number of newly created profiles.
+#: family-archive.php:188
+#, php-format
+msgid "%d new profiles were created."
+msgstr ""
+
+#. translators: %d: number of updated existing profiles.
+#: family-archive.php:197
+#, php-format
+msgid "%d existing profiles were updated."
+msgstr ""
+
+#. translators: %d: number of reactivated profiles.
+#: family-archive.php:206
+#, php-format
+msgid "%d profiles were reactivated."
+msgstr ""
+
+#. translators: %d: number of profiles hidden because their person is hidden or missing.
+#: family-archive.php:215
+#, php-format
+msgid "%d profiles were hidden because the person is hidden or missing from the provider."
+msgstr ""
+
+#. translators: %d: number of errors.
+#: family-archive.php:224
+#, php-format
+msgid "%d errors."
+msgstr ""
+
+#: family-archive.php:231
+msgid "No profiles, photos, archive items, or stories were deleted."
+msgstr ""
+
+#: family-archive.php:260
+msgid "Genealogy provider:"
+msgstr ""
+
+#: family-archive.php:273
+msgid "Available"
+msgstr ""
+
+#: family-archive.php:282
+#: includes/photo-identifications.php:340
+msgid "Not available"
+msgstr ""
+
+#: family-archive.php:295
+msgid "No genealogy provider is configured."
+msgstr ""
+
+#: family-archive.php:315
+msgid "Synchronize people"
+msgstr ""
+
+#. translators: 1: current image number, 2: total number of images.
+#: family-archive.php:635
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: family-archive.php:641
+#: templates/photo-overview.php:423
+msgid "People:"
+msgstr ""
+
+#: includes/access.php:157
+msgid "This person is no longer part of the active family tree."
+msgstr ""
+
+#: includes/access.php:161
+msgid "Person unavailable"
+msgstr ""
+
+#: includes/access.php:245
+msgid "You do not have permission to list users."
+msgstr ""
+
+#: includes/access.php:274
+msgid "You must be logged in to access the family archive."
+msgstr ""
+
+#: includes/access.php:572
+msgid "The page does not exist."
+msgstr ""
+
+#: includes/access.php:576
+msgid "Page not found"
+msgstr ""
+
+#: includes/access.php:658
+msgid "Too many failed login attempts. Please try again in about 15 minutes."
+msgstr ""
+
+#: includes/admin-navigation.php:26
+#: includes/admin-navigation.php:30
+msgid "Overview"
+msgstr ""
+
+#: includes/admin-navigation.php:42
+#: includes/admin-navigation.php:46
+#: includes/admin-navigation.php:292
+#: includes/review-admin.php:339
+msgid "Material"
+msgstr ""
+
+#: includes/admin-navigation.php:58
+#: includes/admin-navigation.php:62
+#: includes/admin-navigation.php:367
+msgid "People & Genealogy"
+msgstr ""
+
+#: includes/admin-navigation.php:74
+#: includes/admin-navigation.php:78
+#: includes/admin-navigation.php:451
+msgid "Contributions & Review"
+msgstr ""
+
+#: includes/admin-navigation.php:204
+msgid "Open"
+msgstr ""
+
+#: includes/admin-navigation.php:296
+msgid "Manage the photos, albums, and documents in the family archive."
+msgstr ""
+
+#: includes/admin-navigation.php:304
+#: includes/navigation.php:273
+#: includes/person-photos.php:115
+#: includes/photo-overview.php:94
+#: includes/photos.php:14
+#: includes/photos.php:16
+#: includes/settings.php:625
+#: templates/family-archive.php:751
+#: templates/photo-overview.php:48
+msgid "Photos"
+msgstr ""
+
+#: includes/admin-navigation.php:308
+msgid "Manage individual photographs and their metadata."
+msgstr ""
+
+#: includes/admin-navigation.php:319
+#: includes/albums.php:26
+#: includes/albums.php:28
+#: includes/navigation.php:280
+#: templates/album-overview.php:38
+#: templates/family-archive.php:768
+msgid "Photo albums"
+msgstr ""
+
+#: includes/admin-navigation.php:323
+msgid "Manage albums and the photographs they contain."
+msgstr ""
+
+#: includes/admin-navigation.php:334
+#: includes/settings.php:637
+msgid "Documents"
+msgstr ""
+
+#: includes/admin-navigation.php:338
+msgid "Manage documents and other archive material."
+msgstr ""
+
+#: includes/admin-navigation.php:371
+msgid "Manage people, relationships, and genealogical data."
+msgstr ""
+
+#: includes/admin-navigation.php:379
+#: includes/contributions-admin.php:1031
+#: includes/navigation.php:266
+#: includes/persons.php:14
+#: includes/settings.php:619
+#: templates/family-archive.php:734
+#: templates/person-overview.php:59
+msgid "People"
+msgstr ""
+
+#: includes/admin-navigation.php:383
+msgid "Manage the people represented in the family archive."
+msgstr ""
+
+#: includes/admin-navigation.php:395
+#: includes/parent-relations.php:277
+#: includes/parent-relations.php:281
+#: includes/parent-relations.php:612
+msgid "Parent relationships"
+msgstr ""
+
+#: includes/admin-navigation.php:399
+msgid "Review and classify parent relationships."
+msgstr ""
+
+#: includes/admin-navigation.php:411
+#: includes/hidden-people-admin.php:15
+#: includes/hidden-people-admin.php:19
+#: includes/hidden-people-admin.php:289
+msgid "Hidden people"
+msgstr ""
+
+#: includes/admin-navigation.php:415
+msgid "Review people hidden from the active archive."
+msgstr ""
+
+#: includes/admin-navigation.php:455
+msgid "Review material and suggestions submitted by family members."
+msgstr ""
+
+#: includes/admin-navigation.php:463
+#: includes/contributions-admin.php:18
+#: includes/contributions-admin.php:22
+#: includes/contributions-admin.php:126
+#: includes/contributions.php:26
+#: includes/contributions.php:34
+#: includes/contributions.php:38
+msgid "Submitted material"
+msgstr ""
+
+#: includes/admin-navigation.php:467
+msgid "Review material submitted to the archive."
+msgstr ""
+
+#: includes/admin-navigation.php:479
+#: includes/photo-identifications-admin.php:18
+#: includes/photo-identifications-admin.php:22
+#: includes/photo-identifications-admin.php:158
+msgid "Photo identification suggestions"
+msgstr ""
+
+#: includes/admin-navigation.php:483
+msgid "Review suggestions about people shown in photographs."
+msgstr ""
+
+#: includes/admin-navigation.php:495
+#: includes/stories-admin.php:18
+#: includes/stories-admin.php:22
+#: includes/stories-admin.php:374
+msgid "Story submissions"
+msgstr ""
+
+#: includes/admin-navigation.php:499
+msgid "Review stories suggested by family members."
+msgstr ""
+
+#: includes/admin-navigation.php:511
+#: includes/review-admin.php:15
+#: includes/review-admin.php:19
+#: includes/review-admin.php:260
+msgid "Review requests"
+msgstr ""
+
+#: includes/admin-navigation.php:515
+msgid "Review archive items awaiting editorial review."
+msgstr ""
+
+#: includes/admin-navigation.php:527
+#: includes/users-admin.php:18
+#: includes/users-admin.php:22
+#: includes/users-admin.php:740
+msgid "Family accounts"
+msgstr ""
+
+#: includes/admin-navigation.php:531
+msgid "Manage accounts and access for family members."
+msgstr ""
+
+#: includes/albums.php:27
+#: includes/albums.php:29
+#: templates/album.php:109
+msgid "Photo album"
+msgstr ""
+
+#: includes/albums.php:30
+msgid "Add album"
+msgstr ""
+
+#: includes/albums.php:31
+msgid "Add photo album"
+msgstr ""
+
+#: includes/albums.php:32
+msgid "New photo album"
+msgstr ""
+
+#: includes/albums.php:33
+msgid "Edit photo album"
+msgstr ""
+
+#: includes/albums.php:34
+msgid "View photo album"
+msgstr ""
+
+#: includes/albums.php:35
+msgid "All photo albums"
+msgstr ""
+
+#: includes/albums.php:36
+msgid "Search photo albums"
+msgstr ""
+
+#: includes/albums.php:37
+msgid "No photo albums found"
+msgstr ""
+
+#: includes/albums.php:38
+msgid "No photo albums found in Trash"
+msgstr ""
+
+#: includes/albums.php:85
+msgid "Album information"
+msgstr ""
+
+#: includes/albums.php:134
+#: includes/archive.php:174
+#: includes/photos.php:130
+msgid "Date / time period"
+msgstr ""
+
+#: includes/albums.php:155
+msgid "Example: summer 1965"
+msgstr ""
+
+#: includes/albums.php:169
+#: includes/archive.php:197
+#: includes/contributions-admin.php:345
+#: includes/contributions-admin.php:914
+#: includes/photos.php:153
+#: templates/archive-overview.php:233
+#: templates/archive.php:200
+#: templates/contribution.php:248
+#: templates/photo-overview.php:144
+msgid "Place"
+msgstr ""
+
+#: includes/albums.php:186
+msgid "Example: Vienna, Austria"
+msgstr ""
+
+#: includes/albums.php:201
+#: includes/archive.php:220
+#: includes/contributions-admin.php:938
+#: includes/photos.php:176
+msgid "Source / provenance"
+msgstr ""
+
+#: includes/albums.php:222
+msgid "Example: Slide box from Anna-Karin Borg"
+msgstr ""
+
+#: includes/albums.php:331
+msgid "Album contents"
+msgstr ""
+
+#. translators: %d: attachment ID.
+#: includes/albums.php:388
+#: includes/albums.php:1027
+#, php-format
+msgid "Image #%d"
+msgstr ""
+
+#: includes/albums.php:447
+#: includes/albums.php:1033
+#: includes/archive.php:393
+#: includes/archive.php:884
+msgid "Drag to reorder"
+msgstr ""
+
+#: includes/albums.php:509
+#: includes/albums.php:959
+msgid "Manage people"
+msgstr ""
+
+#: includes/albums.php:591
+#: includes/albums.php:1039
+msgid "Remove from album"
+msgstr ""
+
+#: includes/albums.php:648
+msgid "Add images"
+msgstr ""
+
+#: includes/albums.php:660
+msgid "You can select multiple images at once. Drag the images to change their order. Removing an image here only removes it from the album; the original file is not deleted."
+msgstr ""
+
+#: includes/albums.php:965
+msgid "· 0 selected"
+msgstr ""
+
+#: includes/albums.php:971
+msgid "· 1 selected"
+msgstr ""
+
+#. translators: %d: number of selected people.
+#: includes/albums.php:978
+#, php-format
+msgid "· %d selected"
+msgstr ""
+
+#: includes/albums.php:984
+msgid "Search person"
+msgstr ""
+
+#: includes/albums.php:990
+msgid "Enter a name…"
+msgstr ""
+
+#: includes/albums.php:996
+msgid "1 image selected"
+msgstr ""
+
+#. translators: %d: number of selected images.
+#: includes/albums.php:1003
+#, php-format
+msgid "%d images selected"
+msgstr ""
+
+#: includes/albums.php:1009
+msgid "No people tagged"
+msgstr ""
+
+#: includes/albums.php:1015
+msgid "Select"
+msgstr ""
+
+#: includes/albums.php:1021
+msgid "Image"
+msgstr ""
+
+#: includes/albums.php:1045
+msgid "Bulk actions"
+msgstr ""
+
+#: includes/albums.php:1051
+msgid "Select all"
+msgstr ""
+
+#: includes/albums.php:1057
+msgid "Deselect all"
+msgstr ""
+
+#: includes/albums.php:1063
+msgid "Example: Karin"
+msgstr ""
+
+#: includes/albums.php:1069
+#: includes/persons.php:18
+#: includes/settings.php:658
+#: includes/stories-admin.php:613
+#: templates/archive-overview.php:171
+#: templates/photo-overview.php:97
+msgid "Person"
+msgstr ""
+
+#: includes/albums.php:1075
+msgid "Select person…"
+msgstr ""
+
+#: includes/albums.php:1081
+msgid "No person matches"
+msgstr ""
+
+#: includes/albums.php:1087
+msgid "Add to selected"
+msgstr ""
+
+#: includes/albums.php:1093
+msgid "Remove from selected"
+msgstr ""
+
+#: includes/albums.php:1099
+msgid "Changes are saved when you click Update for the album."
+msgstr ""
+
+#: includes/albums.php:1105
+msgid "Add images to album"
+msgstr ""
+
+#: includes/albums.php:1111
+msgid "Add selected images"
+msgstr ""
+
+#: includes/archive-download.php:91
+msgid "You do not have permission to download this document."
+msgstr ""
+
+#: includes/archive-download.php:106
+#: includes/archive-download.php:133
+msgid "The archive item could not be found."
+msgstr ""
+
+#: includes/archive-download.php:154
+msgid "The archive item does not contain any files."
+msgstr ""
+
+#: includes/archive-download.php:166
+msgid "ZIP support is not available on the server."
+msgstr ""
+
+#: includes/archive-download.php:185
+msgid "Could not create a temporary ZIP file."
+msgstr ""
+
+#: includes/archive-download.php:207
+msgid "Could not create the ZIP file."
+msgstr ""
+
+#: includes/archive-download.php:303
+msgid "No available files could be added to the ZIP archive."
+msgstr ""
+
+#: includes/archive.php:14
+msgid "Archive items"
+msgstr ""
+
+#: includes/archive.php:15
+#: includes/archive.php:17
+#: templates/archive.php:123
+msgid "Archive item"
+msgstr ""
+
+#: includes/archive.php:16
+#: includes/navigation.php:287
+#: templates/archive-overview.php:61
+#: templates/family-archive.php:785
+msgid "Archive"
+msgstr ""
+
+#: includes/archive.php:18
+#: includes/archive.php:19
+msgid "Add archive item"
+msgstr ""
+
+#: includes/archive.php:20
+msgid "New archive item"
+msgstr ""
+
+#: includes/archive.php:21
+msgid "Edit archive item"
+msgstr ""
+
+#: includes/archive.php:22
+msgid "View archive item"
+msgstr ""
+
+#: includes/archive.php:23
+msgid "All archive items"
+msgstr ""
+
+#: includes/archive.php:24
+msgid "Search archive items"
+msgstr ""
+
+#: includes/archive.php:25
+#: templates/archive-overview.php:683
+msgid "No archive items found"
+msgstr ""
+
+#: includes/archive.php:26
+msgid "No archive items found in Trash"
+msgstr ""
+
+#: includes/archive.php:67
+#: includes/archive.php:75
+msgid "Document types"
+msgstr ""
+
+#: includes/archive.php:68
+#: includes/settings.php:682
+#: templates/archive-overview.php:114
+msgid "Document type"
+msgstr ""
+
+#: includes/archive.php:69
+msgid "Search document types"
+msgstr ""
+
+#: includes/archive.php:70
+#: templates/archive-overview.php:123
+msgid "All document types"
+msgstr ""
+
+#: includes/archive.php:71
+msgid "Edit document type"
+msgstr ""
+
+#: includes/archive.php:72
+msgid "Update document type"
+msgstr ""
+
+#: includes/archive.php:73
+msgid "Add document type"
+msgstr ""
+
+#: includes/archive.php:74
+msgid "Document type name"
+msgstr ""
+
+#: includes/archive.php:109
+msgid "Archive information"
+msgstr ""
+
+#: includes/archive.php:118
+msgid "Linked people"
+msgstr ""
+
+#: includes/archive.php:127
+msgid "Document parts / pages"
+msgstr ""
+
+#: includes/archive.php:186
+msgid "Example: January 1996 or 1947–1952"
+msgstr ""
+
+#: includes/archive.php:209
+#: includes/photos.php:165
+#: templates/contribution.php:260
+msgid "Example: Växjö"
+msgstr ""
+
+#: includes/archive.php:232
+msgid "Example: Växjö City Archives"
+msgstr ""
+
+#: includes/archive.php:276
+#: includes/photos.php:232
+msgid "No person profiles exist yet."
+msgstr ""
+
+#. translators: %d: attachment ID.
+#: includes/archive.php:359
+#: includes/archive.php:872
+#, php-format
+msgid "File #%d"
+msgstr ""
+
+#: includes/archive.php:371
+#: includes/archive.php:878
+msgid "Unknown file type"
+msgstr ""
+
+#: includes/archive.php:477
+#: includes/archive.php:890
+msgid "Page description"
+msgstr ""
+
+#: includes/archive.php:496
+#: includes/archive.php:896
+msgid "Example: Front page, decision, attachment, or page 3"
+msgstr ""
+
+#: includes/archive.php:512
+#: includes/archive.php:902
+msgid "Remove"
+msgstr ""
+
+#: includes/archive.php:571
+msgid "Add files"
+msgstr ""
+
+#: includes/archive.php:581
+msgid "All files belong to the same document sequence regardless of file type. Drag the rows to change their order. You can also give each part its own page description."
+msgstr ""
+
+#: includes/archive.php:908
+msgid "Add files to document"
+msgstr ""
+
+#: includes/archive.php:914
+msgid "Add selected files"
+msgstr ""
+
+#: includes/contributions-admin.php:135
+msgid "Material submitted by family members is shown here."
+msgstr ""
+
+#: includes/contributions-admin.php:144
+msgid "No submitted material is published automatically."
+msgstr ""
+
+#: includes/contributions-admin.php:159
+msgid "There is no submitted material."
+msgstr ""
+
+#: includes/contributions-admin.php:297
+#: includes/review-admin.php:340
+#: includes/stories-admin.php:670
+msgid "Type"
+msgstr ""
+
+#: includes/contributions-admin.php:313
+#: includes/contributions-admin.php:867
+#: templates/contribution.php:196
+msgid "Description"
+msgstr ""
+
+#: includes/contributions-admin.php:330
+#: templates/contribution.php:222
+msgid "Approximate date"
+msgstr ""
+
+#: includes/contributions-admin.php:360
+#: includes/person-names.php:1497
+#: includes/stories-admin.php:694
+#: templates/archive.php:951
+#: templates/archive.php:960
+#: templates/photo.php:323
+msgid "Source"
+msgstr ""
+
+#: includes/contributions-admin.php:375
+#: includes/contributions-admin.php:962
+#: includes/photo-identifications-admin.php:212
+#: includes/stories-admin.php:730
+msgid "Submitted by"
+msgstr ""
+
+#: includes/contributions-admin.php:381
+#: includes/contributions-admin.php:971
+#: includes/photo-identifications-admin.php:430
+#: includes/review-admin.php:402
+#: includes/stories-admin.php:741
+msgid "Unknown user"
+msgstr ""
+
+#: includes/contributions-admin.php:392
+#: includes/photo-identifications-admin.php:213
+#: includes/review-admin.php:342
+#: includes/stories-admin.php:756
+msgid "Time"
+msgstr ""
+
+#: includes/contributions-admin.php:405
+#: includes/contributions-admin.php:1007
+#: includes/person-names.php:1521
+#: includes/photo-identifications-admin.php:214
+#: includes/stories-admin.php:778
+#: includes/users-admin.php:1017
+msgid "Status"
+msgstr ""
+
+#: includes/contributions-admin.php:446
+msgid "Review"
+msgstr ""
+
+#: includes/contributions-admin.php:458
+#: templates/contribution.php:305
+msgid "Files"
+msgstr ""
+
+#: includes/contributions-admin.php:521
+#: includes/contributions-admin.php:1259
+msgid "No files found."
+msgstr ""
+
+#: includes/contributions-admin.php:584
+#: includes/contributions-admin.php:1473
+msgid "The submission could not be found."
+msgstr ""
+
+#: includes/contributions-admin.php:714
+msgid "← Back to submitted material"
+msgstr ""
+
+#: includes/contributions-admin.php:725
+msgid "Review submitted material"
+msgstr ""
+
+#: includes/contributions-admin.php:735
+msgid "Review the details before publishing the material in the archive."
+msgstr ""
+
+#: includes/contributions-admin.php:790
+#: includes/stories.php:674
+#: templates/contribution.php:169
+msgid "Title"
+msgstr ""
+
+#: includes/contributions-admin.php:814
+msgid "Publish as"
+msgstr ""
+
+#: includes/contributions-admin.php:833
+#: includes/contributions.php:97
+#: includes/person-timeline.php:272
+#: includes/photo-identifications-admin.php:209
+#: includes/photo-identifications.php:165
+#: includes/photos.php:15
+#: includes/photos.php:17
+#: includes/review-admin.php:416
+#: includes/settings.php:664
+#: templates/photo.php:70
+msgid "Photo"
+msgstr ""
+
+#: includes/contributions-admin.php:850
+#: includes/person-archive.php:67
+#: includes/person-timeline.php:278
+#: includes/review-admin.php:424
+msgid "Archive material"
+msgstr ""
+
+#: includes/contributions-admin.php:890
+#: templates/archive.php:174
+#: templates/photo-overview.php:165
+msgid "Date / period"
+msgstr ""
+
+#: includes/contributions-admin.php:985
+msgid "Submitted"
+msgstr ""
+
+#: includes/contributions-admin.php:1100
+msgid "Select the people this material should be linked to."
+msgstr ""
+
+#: includes/contributions-admin.php:1111
+msgid "No people found."
+msgstr ""
+
+#: includes/contributions-admin.php:1132
+msgid "Submitted files"
+msgstr ""
+
+#: includes/contributions-admin.php:1281
+msgid "Publish in archive"
+msgstr ""
+
+#: includes/contributions-admin.php:1298
+msgid "Are you sure you want to reject this material?"
+msgstr ""
+
+#: includes/contributions-admin.php:1307
+#: includes/photo-identifications-admin.php:595
+#: includes/stories-admin.php:912
+msgid "Reject"
+msgstr ""
+
+#: includes/contributions-admin.php:1441
+#: includes/hidden-people-admin.php:83
+#: includes/parent-relations.php:312
+#: includes/photo-identifications-admin.php:881
+#: includes/review-admin.php:92
+#: includes/stories-admin.php:137
+#: includes/users-admin.php:201
+#: includes/users-admin.php:418
+#: includes/users-admin.php:532
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/contributions-admin.php:1445
+#: includes/photo-identifications-admin.php:885
+#: includes/photo-identifications.php:267
+#: includes/review.php:306
+#: includes/stories.php:386
+msgid "Access denied"
+msgstr ""
+
+#: includes/contributions-admin.php:1549
+#: includes/photo-identifications-admin.php:1056
+#: includes/users-admin.php:640
+msgid "Invalid action."
+msgstr ""
+
+#: includes/contributions-admin.php:1656
+msgid "Title is missing."
+msgstr ""
+
+#: includes/contributions-admin.php:1688
+msgid "The submission has no files."
+msgstr ""
+
+#: includes/contributions-admin.php:1705
+msgid "A photo submission must contain exactly one image file in this version."
+msgstr ""
+
+#: includes/contributions-admin.php:1729
+msgid "The file is not an image and cannot be published as a photo."
+msgstr ""
+
+#: includes/contributions-admin.php:1756
+msgid "The photo could not be created."
+msgstr ""
+
+#: includes/contributions-admin.php:1862
+msgid "The archive item could not be created."
+msgstr ""
+
+#: includes/contributions-admin.php:1945
+msgid "Choose whether the material should be published as a photo or archive material."
+msgstr ""
+
+#: includes/contributions.php:30
+msgid "Submitted item"
+msgstr ""
+
+#: includes/contributions.php:42
+msgid "View submitted material"
+msgstr ""
+
+#: includes/contributions.php:46
+msgid "Search submitted material"
+msgstr ""
+
+#: includes/contributions.php:50
+msgid "No submitted material found"
+msgstr ""
+
+#: includes/contributions.php:103
+#: includes/settings.php:676
+#: templates/archive.php:330
+msgid "Document"
+msgstr ""
+
+#: includes/contributions.php:109
+msgid "Video"
+msgstr ""
+
+#: includes/contributions.php:115
+#: includes/parent-relations.php:1190
+#: includes/person-names.php:889
+msgid "Other"
+msgstr ""
+
+#: includes/contributions.php:121
+msgid "Not sure"
+msgstr ""
+
+#: includes/contributions.php:139
+#: includes/person-names.php:895
+msgid "Unknown"
+msgstr ""
+
+#: includes/contributions.php:156
+msgid "Published"
+msgstr ""
+
+#: includes/contributions.php:162
+#: includes/photo-identifications-admin.php:110
+#: includes/stories-admin.php:107
+msgid "Rejected"
+msgstr ""
+
+#: includes/contributions.php:169
+#: includes/photo-identifications-admin.php:117
+#: includes/stories-admin.php:114
+msgid "Pending"
+msgstr ""
+
+#: includes/contributions.php:200
+#: includes/contributions.php:834
+#: includes/photo-identifications.php:94
+#: includes/review.php:146
+#: includes/stories.php:164
+msgid "You must be logged in."
+msgstr ""
+
+#: includes/contributions.php:218
+#: includes/photo-identifications.php:118
+#: includes/stories.php:187
+msgid "The account is disabled."
+msgstr ""
+
+#: includes/contributions.php:260
+#: includes/stories.php:220
+msgid "Enter a title."
+msgstr ""
+
+#: includes/contributions.php:274
+msgid "Choose the type of material."
+msgstr ""
+
+#: includes/contributions.php:307
+msgid "The contribution could not be created."
+msgstr ""
+
+#: includes/contributions.php:405
+msgid "The contribution could not be found."
+msgstr ""
+
+#: includes/contributions.php:425
+msgid "Select at least one file."
+msgstr ""
+
+#: includes/contributions.php:540
+msgid "You can submit at most 10 files per contribution."
+msgstr ""
+
+#: includes/contributions.php:554
+msgid "A contribution may be at most 150 MB in total."
+msgstr ""
+
+#: includes/contributions.php:592
+msgid "The file information from the browser was incomplete."
+msgstr ""
+
+#: includes/contributions.php:619
+msgid "One of the files could not be uploaded."
+msgstr ""
+
+#: includes/contributions.php:647
+msgid "Each file may be at most 100 MB."
+msgstr ""
+
+#: includes/contributions.php:720
+msgid "This file type is not allowed in the family archive."
+msgstr ""
+
+#: includes/contributions.php:797
+msgid "No file could be uploaded."
+msgstr ""
+
+#: includes/contributions.php:838
+msgid "Not logged in"
+msgstr ""
+
+#: includes/contributions.php:865
+#: includes/stories.php:424
+msgid "The contribution could not be verified."
+msgstr ""
+
+#: includes/contributions.php:869
+#: includes/photo-identifications-admin.php:918
+#: includes/photo-identifications.php:312
+#: includes/review.php:337
+#: includes/stories.php:428
+msgid "Invalid request"
+msgstr ""
+
+#: includes/contributions.php:987
+msgid "The contribution could not be saved."
+msgstr ""
+
+#: includes/contributions.php:1031
+msgid "The file could not be uploaded."
+msgstr ""
+
+#: includes/hidden-people-admin.php:54
+#: includes/hidden-people-admin.php:174
+#: includes/parent-relations.php:456
+#: templates/person.php:68
+msgid "The genealogy provider is not available."
+msgstr ""
+
+#: includes/hidden-people-admin.php:123
+msgid "Invalid person."
+msgstr ""
+
+#: includes/hidden-people-admin.php:155
+#: includes/review-admin.php:132
+#: includes/review.php:333
+msgid "The request could not be verified."
+msgstr ""
+
+#: includes/hidden-people-admin.php:193
+msgid "The genealogy provider could not be updated."
+msgstr ""
+
+#: includes/hidden-people-admin.php:306
+msgid "The person has been made visible again and the archive has been synchronized."
+msgstr ""
+
+#: includes/hidden-people-admin.php:336
+msgid "These people are marked as hidden by the active genealogy provider."
+msgstr ""
+
+#: includes/hidden-people-admin.php:345
+msgid "The person and all linked material are preserved. Hidden status only controls whether the person is shown in the archive."
+msgstr ""
+
+#: includes/hidden-people-admin.php:360
+msgid "There are no hidden people."
+msgstr ""
+
+#: includes/hidden-people-admin.php:377
+#: includes/users-admin.php:1014
+#: templates/person-overview.php:109
+msgid "Name"
+msgstr ""
+
+#: includes/hidden-people-admin.php:378
+#: includes/person-timeline.php:53
+#: templates/person.php:852
+msgid "Born"
+msgstr ""
+
+#: includes/hidden-people-admin.php:379
+msgid "External ID"
+msgstr ""
+
+#: includes/hidden-people-admin.php:380
+msgid "Living"
+msgstr ""
+
+#: includes/hidden-people-admin.php:381
+#: includes/photo-identifications-admin.php:215
+msgid "Action"
+msgstr ""
+
+#: includes/hidden-people-admin.php:527
+#: includes/person-names.php:1602
+msgid "Yes"
+msgstr ""
+
+#: includes/hidden-people-admin.php:531
+#: includes/person-names.php:1606
+msgid "No"
+msgstr ""
+
+#: includes/hidden-people-admin.php:594
+msgid "Make visible again"
+msgstr ""
+
+#: includes/navigation.php:294
+#: includes/settings.php:643
+#: templates/family-archive.php:802
+#: templates/person.php:1305
+#: templates/tree.php:56
+msgid "Family tree"
+msgstr ""
+
+#: includes/navigation.php:304
+#: includes/settings.php:649
+msgid "Contribute"
+msgstr ""
+
+#: includes/navigation.php:320
+msgid "Family archive main menu"
+msgstr ""
+
+#. translators: %s: archive name.
+#: includes/navigation.php:335
+#: templates/family-archive.php:266
+#, php-format
+msgid "%s – family archive home"
+msgstr ""
+
+#: includes/navigation.php:386
+msgid "Menu"
+msgstr ""
+
+#: includes/navigation.php:438
+msgid "Log out"
+msgstr ""
+
+#: includes/parent-relations.php:124
+msgid "Foster parent"
+msgstr ""
+
+#: includes/parent-relations.php:130
+msgid "Foster parents"
+msgstr ""
+
+#: includes/parent-relations.php:136
+msgid "Foster father"
+msgstr ""
+
+#: includes/parent-relations.php:142
+msgid "Foster mother"
+msgstr ""
+
+#: includes/parent-relations.php:153
+msgid "Adoptive parent"
+msgstr ""
+
+#: includes/parent-relations.php:159
+msgid "Adoptive parents"
+msgstr ""
+
+#: includes/parent-relations.php:165
+msgid "Adoptive father"
+msgstr ""
+
+#: includes/parent-relations.php:171
+msgid "Adoptive mother"
+msgstr ""
+
+#: includes/parent-relations.php:182
+#: includes/parent-relations.php:1173
+msgid "Stepparent"
+msgstr ""
+
+#: includes/parent-relations.php:188
+msgid "Stepparents"
+msgstr ""
+
+#: includes/parent-relations.php:194
+msgid "Stepfather"
+msgstr ""
+
+#: includes/parent-relations.php:200
+msgid "Stepmother"
+msgstr ""
+
+#: includes/parent-relations.php:211
+msgid "Other parent relationship"
+msgstr ""
+
+#: includes/parent-relations.php:217
+msgid "Other parent relationships"
+msgstr ""
+
+#: includes/parent-relations.php:223
+#: includes/parent-relations.php:229
+#: includes/tree.php:712
+#: includes/tree.php:718
+msgid "Parent"
+msgstr ""
+
+#: includes/parent-relations.php:240
+msgid "Additional parent relationship"
+msgstr ""
+
+#: includes/parent-relations.php:246
+msgid "Additional parent relationships"
+msgstr ""
+
+#: includes/parent-relations.php:252
+#: includes/tree.php:907
+msgid "Father"
+msgstr ""
+
+#: includes/parent-relations.php:258
+#: includes/tree.php:928
+msgid "Mother"
+msgstr ""
+
+#: includes/parent-relations.php:398
+msgid "Invalid relationship details."
+msgstr ""
+
+#: includes/parent-relations.php:621
+msgid "You can classify additional parent families here, such as foster or adoptive families. The family connections themselves are managed by the active genealogy provider."
+msgstr ""
+
+#: includes/parent-relations.php:636
+msgid "The relationship type has been saved."
+msgstr ""
+
+#: includes/parent-relations.php:669
+msgid "There are no people with multiple parent families."
+msgstr ""
+
+#: includes/parent-relations.php:966
+#: templates/person.php:1085
+msgid "Family"
+msgstr ""
+
+#: includes/parent-relations.php:984
+msgid "Primary parent family"
+msgstr ""
+
+#: includes/parent-relations.php:1001
+msgid "Parent 1:"
+msgstr ""
+
+#: includes/parent-relations.php:1022
+msgid "Parent 2:"
+msgstr ""
+
+#: includes/parent-relations.php:1101
+msgid "Relationship type:"
+msgstr ""
+
+#: includes/parent-relations.php:1122
+msgid "Not specified"
+msgstr ""
+
+#: includes/parent-relations.php:1139
+msgid "Foster"
+msgstr ""
+
+#: includes/parent-relations.php:1156
+msgid "Adoptive"
+msgstr ""
+
+#: includes/parent-relations.php:1202
+msgid "Save"
+msgstr ""
+
+#: includes/person-names.php:859
+msgid "Birth name"
+msgstr ""
+
+#: includes/person-names.php:865
+msgid "Name after marriage"
+msgstr ""
+
+#: includes/person-names.php:871
+msgid "Changed name"
+msgstr ""
+
+#: includes/person-names.php:877
+msgid "Used name"
+msgstr ""
+
+#: includes/person-names.php:883
+msgid "Alias"
+msgstr ""
+
+#: includes/person-names.php:1166
+msgid "e.g. 1957"
+msgstr ""
+
+#: includes/person-names.php:1190
+msgid "e.g. 1984"
+msgstr ""
+
+#: includes/person-names.php:1251
+msgid "Names"
+msgstr ""
+
+#: includes/person-names.php:1314
+msgid "JFA names are curated archive data. Imported names are kept separately and cannot overwrite your corrections."
+msgstr ""
+
+#: includes/person-names.php:1323
+msgid "Names in JFA"
+msgstr ""
+
+#: includes/person-names.php:1344
+msgid "Use the imported/default name as display name"
+msgstr ""
+
+#: includes/person-names.php:1358
+msgid "Given names"
+msgstr ""
+
+#: includes/person-names.php:1366
+msgid "Surname"
+msgstr ""
+
+#: includes/person-names.php:1374
+msgid "Name type"
+msgstr ""
+
+#: includes/person-names.php:1382
+msgid "Valid from"
+msgstr ""
+
+#: includes/person-names.php:1390
+msgid "Valid to"
+msgstr ""
+
+#: includes/person-names.php:1398
+msgid "Display"
+msgstr ""
+
+#: includes/person-names.php:1406
+#: includes/photo-identifications-admin.php:628
+#: includes/photo-identifications-admin.php:754
+#: includes/stories-admin.php:943
+msgid "Delete"
+msgstr ""
+
+#: includes/person-names.php:1446
+msgid "Add another name"
+msgstr ""
+
+#: includes/person-names.php:1456
+msgid "Dates may be approximate text for now, for example “circa 1957”."
+msgstr ""
+
+#: includes/person-names.php:1466
+msgid "Imported name information"
+msgstr ""
+
+#: includes/person-names.php:1477
+msgid "These rows are read-only source data. JFA does not assume that the source name type is correct."
+msgstr ""
+
+#: includes/person-names.php:1489
+msgid "Imported name"
+msgstr ""
+
+#: includes/person-names.php:1505
+msgid "Source type"
+msgstr ""
+
+#: includes/person-names.php:1513
+msgid "Primary in source"
+msgstr ""
+
+#: includes/person-names.php:1620
+#: includes/users-admin.php:1105
+msgid "Active"
+msgstr ""
+
+#: includes/person-names.php:1624
+msgid "No longer present in source"
+msgstr ""
+
+#: includes/person-names.php:1641
+msgid "No imported name information is available."
+msgstr ""
+
+#. translators: %s: photo date or time period.
+#: includes/person-photos.php:171
+#: templates/photo.php:90
+#, php-format
+msgid "Date: %s"
+msgstr ""
+
+#. translators: %s: photo place.
+#: includes/person-photos.php:183
+#: templates/photo.php:103
+#, php-format
+msgid "Place: %s"
+msgstr ""
+
+#: includes/person-photos.php:309
+msgid "View all photos"
+msgstr ""
+
+#: includes/person-timeline.php:179
+#: templates/person.php:880
+msgid "Died"
+msgstr ""
+
+#: includes/person-timeline.php:260
+#: includes/person-timeline.php:266
+msgid "Life event"
+msgstr ""
+
+#: includes/person-timeline.php:317
+msgid "Life and material"
+msgstr ""
+
+#: includes/person-timeline.php:352
+msgid "Unknown date"
+msgstr ""
+
+#: includes/persons.php:22
+msgid "Add person profile"
+msgstr ""
+
+#: includes/persons.php:26
+msgid "Edit person profile"
+msgstr ""
+
+#: includes/persons.php:30
+msgid "New person profile"
+msgstr ""
+
+#: includes/persons.php:34
+msgid "View person profile"
+msgstr ""
+
+#: includes/persons.php:38
+#: templates/person-overview.php:92
+msgid "Search people"
+msgstr ""
+
+#: includes/photo-identifications-admin.php:104
+#: includes/stories-admin.php:101
+msgid "Approved"
+msgstr ""
+
+#: includes/photo-identifications-admin.php:168
+msgid "Suggestions from family members who recognize people in photos are shown here."
+msgstr ""
+
+#: includes/photo-identifications-admin.php:177
+msgid "A suggestion never changes information in the archive automatically."
+msgstr ""
+
+#: includes/photo-identifications-admin.php:192
+msgid "There are no photo identification suggestions."
+msgstr ""
+
+#: includes/photo-identifications-admin.php:210
+msgid "Suggested name"
+msgstr ""
+
+#: includes/photo-identifications-admin.php:211
+#: includes/photo-identifications.php:618
+msgid "Comment"
+msgstr ""
+
+#: includes/photo-identifications-admin.php:357
+#: includes/photos.php:22
+msgid "View photo"
+msgstr ""
+
+#: includes/photo-identifications-admin.php:368
+msgid "The photo no longer exists."
+msgstr ""
+
+#: includes/photo-identifications-admin.php:413
+msgid "No comment"
+msgstr ""
+
+#: includes/photo-identifications-admin.php:509
+msgid "Link to person"
+msgstr ""
+
+#: includes/photo-identifications-admin.php:526
+msgid "— Select person —"
+msgstr ""
+
+#: includes/photo-identifications-admin.php:566
+msgid "Approve and link"
+msgstr ""
+
+#: includes/photo-identifications-admin.php:586
+msgid "Do you want to reject this identification suggestion?"
+msgstr ""
+
+#: includes/photo-identifications-admin.php:619
+msgid "Are you sure you want to delete this identification suggestion?"
+msgstr ""
+
+#: includes/photo-identifications-admin.php:661
+msgid "Linked to:"
+msgstr ""
+
+#: includes/photo-identifications-admin.php:745
+msgid "Are you sure you want to delete this identification suggestion? Any existing photo-to-person link will be preserved."
+msgstr ""
+
+#: includes/photo-identifications-admin.php:914
+msgid "The identification suggestion could not be found."
+msgstr ""
+
+#: includes/photo-identifications-admin.php:964
+msgid "The identification suggestion could not be deleted."
+msgstr ""
+
+#: includes/photo-identifications-admin.php:968
+#: includes/photo-identifications-admin.php:1060
+msgid "Error"
+msgstr ""
+
+#: includes/photo-identifications.php:23
+msgid "Identification suggestions"
+msgstr ""
+
+#: includes/photo-identifications.php:27
+msgid "Identification suggestion"
+msgstr ""
+
+#: includes/photo-identifications.php:82
+msgid "The photo could not be found."
+msgstr ""
+
+#: includes/photo-identifications.php:141
+msgid "Enter who you think the person is."
+msgstr ""
+
+#: includes/photo-identifications.php:193
+msgid "The suggestion could not be saved."
+msgstr ""
+
+#: includes/photo-identifications.php:263
+#: includes/review.php:302
+#: includes/stories.php:382
+msgid "You do not have permission to use the family archive."
+msgstr ""
+
+#: includes/photo-identifications.php:308
+msgid "The suggestion could not be verified."
+msgstr ""
+
+#: includes/photo-identifications.php:336
+msgid "The photo is not available."
+msgstr ""
+
+#: includes/photo-identifications.php:392
+msgid "The suggestion could not be submitted."
+msgstr ""
+
+#: includes/photo-identifications.php:480
+msgid "Help identify people"
+msgstr ""
+
+#: includes/photo-identifications.php:493
+msgid "Thank you! Your identification suggestion has been submitted."
+msgstr ""
+
+#: includes/photo-identifications.php:503
+msgid "The suggestion will be reviewed before any information is changed in the archive."
+msgstr ""
+
+#: includes/photo-identifications.php:514
+msgid "Do you recognize someone in the photo? Submit a suggestion. The information will be reviewed before it is added to the archive."
+msgstr ""
+
+#: includes/photo-identifications.php:574
+msgid "Who do you think this person is?"
+msgstr ""
+
+#: includes/photo-identifications.php:596
+msgid "Example: Anna Anderson"
+msgstr ""
+
+#: includes/photo-identifications.php:639
+msgid "Example: I think this is Elsa on the far left. I recognize her from another photo."
+msgstr ""
+
+#: includes/photo-identifications.php:656
+msgid "Submit identification suggestion"
+msgstr ""
+
+#: includes/photos.php:18
+#: includes/photos.php:19
+msgid "Add photo"
+msgstr ""
+
+#: includes/photos.php:20
+msgid "New photo"
+msgstr ""
+
+#: includes/photos.php:21
+msgid "Edit photo"
+msgstr ""
+
+#: includes/photos.php:23
+msgid "All photos"
+msgstr ""
+
+#: includes/photos.php:24
+msgid "Search photos"
+msgstr ""
+
+#: includes/photos.php:25
+#: templates/photo-overview.php:525
+msgid "No photos found"
+msgstr ""
+
+#: includes/photos.php:26
+msgid "No photos found in Trash"
+msgstr ""
+
+#: includes/photos.php:74
+msgid "Photo information"
+msgstr ""
+
+#: includes/photos.php:83
+msgid "People in the photo"
+msgstr ""
+
+#: includes/photos.php:142
+msgid "Example: summer 1958 or around 1935"
+msgstr ""
+
+#: includes/photos.php:188
+msgid "Example: Anna-Karin’s photo album"
+msgstr ""
+
+#: includes/photos.php:241
+msgid "Select all people who have been reliably identified in the photo."
+msgstr ""
+
+#: includes/private-media.php:519
+msgid "You do not have permission to access this file."
+msgstr ""
+
+#: includes/private-media.php:542
+#: includes/private-media.php:601
+msgid "The file could not be found."
+msgstr ""
+
+#: includes/private-uploads.php:400
+msgid "Family Archive private storage is exposed."
+msgstr ""
+
+#: includes/private-uploads.php:410
+msgid "Files in the private archive directory can be accessed directly from the web. Do not store sensitive family material until the web server blocks direct access to this directory."
+msgstr ""
+
+#: includes/private-uploads.php:423
+#: includes/private-uploads.php:464
+msgid "Check private storage again"
+msgstr ""
+
+#: includes/private-uploads.php:441
+msgid "Family Archive could not verify private storage protection."
+msgstr ""
+
+#: includes/private-uploads.php:451
+msgid "The plugin could not confirm that direct web access to the private archive directory is blocked. Check the web server configuration before storing sensitive family material."
+msgstr ""
+
+#: includes/private-uploads.php:492
+msgid "You do not have permission to perform this check."
+msgstr ""
+
+#: includes/review-admin.php:149
+msgid "Invalid material."
+msgstr ""
+
+#: includes/review-admin.php:184
+#: includes/stories-admin.php:286
+msgid "Invalid decision."
+msgstr ""
+
+#: includes/review-admin.php:277
+msgid "The material has been republished."
+msgstr ""
+
+#: includes/review-admin.php:294
+msgid "The material remains hidden. Nothing has been deleted."
+msgstr ""
+
+#: includes/review-admin.php:307
+msgid "Photos and archive material submitted for review are shown here."
+msgstr ""
+
+#: includes/review-admin.php:322
+msgid "There are no pending review requests."
+msgstr ""
+
+#: includes/review-admin.php:341
+msgid "Requested by"
+msgstr ""
+
+#: includes/review-admin.php:343
+msgid "Reason"
+msgstr ""
+
+#: includes/review-admin.php:344
+#: includes/users-admin.php:1018
+msgid "Actions"
+msgstr ""
+
+#: includes/review-admin.php:506
+msgid "View material"
+msgstr ""
+
+#: includes/review-admin.php:560
+msgid "Republish"
+msgstr ""
+
+#: includes/review-admin.php:579
+msgid "Keep hidden"
+msgstr ""
+
+#: includes/review.php:116
+msgid "Invalid item."
+msgstr ""
+
+#: includes/review.php:132
+msgid "This item cannot be reviewed."
+msgstr ""
+
+#: includes/review.php:160
+msgid "Enter why the material should be reviewed."
+msgstr ""
+
+#: includes/review.php:215
+#: includes/review.php:264
+msgid "You do not have permission."
+msgstr ""
+
+#: includes/review.php:367
+msgid "The request could not be submitted."
+msgstr ""
+
+#: includes/review.php:441
+msgid "The material is temporarily unavailable."
+msgstr ""
+
+#: includes/review.php:445
+msgid "Material under review"
+msgstr ""
+
+#: includes/review.php:498
+#: includes/review.php:597
+msgid "Request review"
+msgstr ""
+
+#: includes/review.php:507
+msgid "If the material contains something that feels too private, inappropriate, or should be hidden, you can request a review. The material will be temporarily hidden until an administrator has reviewed it."
+msgstr ""
+
+#: includes/review.php:560
+msgid "Why should this material be reviewed?"
+msgstr ""
+
+#: includes/review.php:581
+msgid "Example: My face is visible in the photo and I do not want it to be published."
+msgstr ""
+
+#: includes/settings.php:572
+#: includes/settings.php:576
+msgid "Settings"
+msgstr ""
+
+#: includes/settings.php:613
+msgid "Archive home"
+msgstr ""
+
+#: includes/settings.php:631
+msgid "Albums"
+msgstr ""
+
+#: includes/settings.php:670
+msgid "Album"
+msgstr ""
+
+#: includes/settings.php:693
+msgid "Family Archive Settings"
+msgstr ""
+
+#: includes/settings.php:716
+msgid "Archive name"
+msgstr ""
+
+#: includes/settings.php:742
+msgid "Genealogy provider"
+msgstr ""
+
+#: includes/settings.php:815
+msgid "No genealogy providers registered"
+msgstr ""
+
+#: includes/settings.php:828
+msgid "Choose which registered genealogy provider Family Archive should use."
+msgstr ""
+
+#: includes/settings.php:840
+msgid "Contributions"
+msgstr ""
+
+#: includes/settings.php:864
+msgid "Allow family members to submit material."
+msgstr ""
+
+#: includes/settings.php:877
+msgid "Routes"
+msgstr ""
+
+#: includes/settings.php:885
+msgid "These slugs control the public archive routes."
+msgstr ""
+
+#: includes/settings.php:954
+msgid "Content URLs"
+msgstr ""
+
+#: includes/stories-admin.php:175
+msgid "Invalid story submission."
+msgstr ""
+
+#: includes/stories-admin.php:207
+msgid "The story could not be deleted."
+msgstr ""
+
+#: includes/stories-admin.php:391
+msgid "The story has been approved."
+msgstr ""
+
+#: includes/stories-admin.php:408
+msgid "The story has been rejected. The submission has been retained for history."
+msgstr ""
+
+#: includes/stories-admin.php:425
+msgid "The story has been deleted."
+msgstr ""
+
+#: includes/stories-admin.php:442
+msgid "The story had already been reviewed."
+msgstr ""
+
+#: includes/stories-admin.php:455
+msgid "Memories and stories submitted by family members are shown here."
+msgstr ""
+
+#: includes/stories-admin.php:464
+msgid "Only approved stories are shown on the person page."
+msgstr ""
+
+#: includes/stories-admin.php:481
+msgid "There are no story submissions."
+msgstr ""
+
+#: includes/stories-admin.php:652
+msgid "The person no longer exists."
+msgstr ""
+
+#: includes/stories-admin.php:806
+#: includes/stories.php:103
+#: includes/stories.php:797
+#: templates/person.php:1220
+msgid "Story"
+msgstr ""
+
+#: includes/stories-admin.php:887
+msgid "Approve"
+msgstr ""
+
+#: includes/stories-admin.php:903
+msgid "Do you want to reject this story?"
+msgstr ""
+
+#: includes/stories-admin.php:934
+msgid "Are you sure you want to delete this story? This cannot be undone."
+msgstr ""
+
+#: includes/stories.php:29
+#: includes/stories.php:925
+msgid "Memories and stories"
+msgstr ""
+
+#: includes/stories.php:33
+msgid "Memory or story"
+msgstr ""
+
+#: includes/stories.php:73
+msgid "Own memory"
+msgstr ""
+
+#: includes/stories.php:79
+msgid "Told to me"
+msgstr ""
+
+#: includes/stories.php:85
+msgid "Family story"
+msgstr ""
+
+#: includes/stories.php:152
+#: templates/person.php:90
+msgid "The person could not be found."
+msgstr ""
+
+#: includes/stories.php:238
+msgid "Write the story or memory."
+msgstr ""
+
+#: includes/stories.php:257
+msgid "Choose the type of story."
+msgstr ""
+
+#: includes/stories.php:276
+msgid "Enter who told you this."
+msgstr ""
+
+#: includes/stories.php:309
+msgid "The story could not be saved."
+msgstr ""
+
+#: includes/stories.php:500
+msgid "The contribution could not be submitted."
+msgstr ""
+
+#: includes/stories.php:579
+msgid "Share a memory"
+msgstr ""
+
+#: includes/stories.php:592
+msgid "Thank you! Your contribution has been submitted."
+msgstr ""
+
+#: includes/stories.php:602
+msgid "The story will be reviewed before it is published in the family archive."
+msgstr ""
+
+#: includes/stories.php:613
+msgid "Do you have a memory or story about this person? Feel free to share it."
+msgstr ""
+
+#: includes/stories.php:622
+msgid "The contribution will be reviewed before it is published."
+msgstr ""
+
+#: includes/stories.php:687
+msgid "Example: Summers with Grandma"
+msgstr ""
+
+#: includes/stories.php:702
+msgid "What kind of story is this?"
+msgstr ""
+
+#: includes/stories.php:720
+#: templates/contribution.php:132
+msgid "— Select —"
+msgstr ""
+
+#: includes/stories.php:758
+msgid "Who did this information come from?"
+msgstr ""
+
+#: includes/stories.php:774
+msgid "Example: My mother, Eva Anderson"
+msgstr ""
+
+#: includes/stories.php:783
+msgid "Mainly needed if someone else told you this."
+msgstr ""
+
+#: includes/stories.php:810
+msgid "Write your memory or story here..."
+msgstr ""
+
+#: includes/stories.php:827
+msgid "Submit story"
+msgstr ""
+
+#. translators: %s: story submitter display name.
+#: includes/stories.php:1027
+#, php-format
+msgid "· submitted by %s"
+msgstr ""
+
+#. translators: %s: original source of the story.
+#: includes/stories.php:1049
+#, php-format
+msgid "· information from %s"
+msgstr ""
+
+#: includes/tree.php:706
+msgid "Additional parents"
+msgstr ""
+
+#: includes/tree.php:911
+msgid "Paternal grandfather"
+msgstr ""
+
+#: includes/tree.php:915
+msgid "Paternal grandmother"
+msgstr ""
+
+#: includes/tree.php:932
+msgid "Maternal grandfather"
+msgstr ""
+
+#: includes/tree.php:936
+msgid "Maternal grandmother"
+msgstr ""
+
+#: includes/tree.php:951
+#: templates/person.php:947
+#: templates/tree.php:440
+msgid "Parents"
+msgstr ""
+
+#. translators: %s: parent relationship label, e.g. Foster.
+#: includes/tree.php:994
+#: includes/tree.php:1023
+#, php-format
+msgid "%s's father"
+msgstr ""
+
+#. translators: %s: parent relationship label, e.g. Foster.
+#: includes/tree.php:1002
+#: includes/tree.php:1031
+#, php-format
+msgid "%s's mother"
+msgstr ""
+
+#: includes/tree.php:1567
+#: templates/tree.php:82
+#: templates/tree.php:841
+msgid "View from here"
+msgstr ""
+
+#: includes/users-admin.php:131
+#: includes/users-admin.php:437
+msgid "Invalid user."
+msgstr ""
+
+#: includes/users-admin.php:467
+msgid "Invalid family account."
+msgstr ""
+
+#: includes/users-admin.php:562
+msgid "Invalid user account."
+msgstr ""
+
+#: includes/users-admin.php:585
+msgid "The user does not exist."
+msgstr ""
+
+#: includes/users-admin.php:601
+msgid "Administrator accounts cannot be changed here."
+msgstr ""
+
+#: includes/users-admin.php:760
+msgid "The family account has been created."
+msgstr ""
+
+#. translators: %s: family member name.
+#: includes/users-admin.php:772
+#, php-format
+msgid "Send the link below to %s. They can use it to choose their own password."
+msgstr ""
+
+#: includes/users-admin.php:810
+msgid "Test password link"
+msgstr ""
+
+#. translators: %s: family member name.
+#: includes/users-admin.php:835
+#, php-format
+msgid "A new password link has been created for %s."
+msgstr ""
+
+#: includes/users-admin.php:875
+msgid "The account was created, but the password link could not be created. Generate a new link from the account actions below."
+msgstr ""
+
+#: includes/users-admin.php:893
+msgid "The account has been disabled."
+msgstr ""
+
+#: includes/users-admin.php:911
+msgid "The account has been enabled again."
+msgstr ""
+
+#: includes/users-admin.php:927
+msgid "The username is already in use."
+msgstr ""
+
+#: includes/users-admin.php:943
+msgid "The email address is already in use."
+msgstr ""
+
+#: includes/users-admin.php:959
+msgid "Enter a valid email address."
+msgstr ""
+
+#: includes/users-admin.php:975
+msgid "The account could not be created. Check the details and try again."
+msgstr ""
+
+#: includes/users-admin.php:988
+msgid "Existing family accounts"
+msgstr ""
+
+#: includes/users-admin.php:1000
+msgid "There are no family accounts yet."
+msgstr ""
+
+#: includes/users-admin.php:1015
+#: includes/users-admin.php:1358
+msgid "Username"
+msgstr ""
+
+#: includes/users-admin.php:1016
+#: includes/users-admin.php:1380
+msgid "Email"
+msgstr ""
+
+#: includes/users-admin.php:1084
+msgid "Disabled"
+msgstr ""
+
+#: includes/users-admin.php:1096
+msgid "Waiting for password"
+msgstr ""
+
+#: includes/users-admin.php:1173
+msgid "Disable"
+msgstr ""
+
+#: includes/users-admin.php:1189
+msgid "Enable"
+msgstr ""
+
+#: includes/users-admin.php:1241
+msgid "Generate password link"
+msgstr ""
+
+#: includes/users-admin.php:1270
+#: includes/users-admin.php:1402
+msgid "Create family account"
+msgstr ""
+
+#: includes/users-admin.php:1279
+msgid "Enter the person’s details. After the account is created, you will receive a link they can use to choose their own password."
+msgstr ""
+
+#: includes/users-admin.php:1318
+msgid "First name"
+msgstr ""
+
+#: includes/users-admin.php:1338
+msgid "Last name"
+msgstr ""
+
+#: templates/album-overview.php:29
+msgid "Browse the collections"
+msgstr ""
+
+#: templates/album-overview.php:47
+msgid "Browse albums, photo series, and slide collections from the family archive."
+msgstr ""
+
+#. translators: %s: number of images.
+#: templates/album-overview.php:145
+#: templates/album-overview.php:263
+#: templates/album.php:202
+#, php-format
+msgid "%s image"
+msgid_plural "%s images"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/album-overview.php:295
+msgid "There are no photo albums yet."
+msgstr ""
+
+#: templates/album.php:96
+msgid "← All photo albums"
+msgstr ""
+
+#: templates/album.php:178
+#: templates/archive-overview.php:640
+#: templates/photo-overview.php:484
+msgid "Source:"
+msgstr ""
+
+#: templates/album.php:301
+#: templates/archive.php:659
+msgid "← Previous"
+msgstr ""
+
+#. translators: %s: total number of images in the album.
+#: templates/album.php:318
+#, php-format
+msgid "1 of %s"
+msgstr ""
+
+#: templates/album.php:337
+#: templates/archive.php:701
+msgid "Next →"
+msgstr ""
+
+#: templates/album.php:364
+#: templates/photo.php:204
+msgid "Download original"
+msgstr ""
+
+#: templates/album.php:376
+msgid "Images in this album"
+msgstr ""
+
+#. translators: %s: image number.
+#: templates/album.php:524
+#, php-format
+msgid "View image %s"
+msgstr ""
+
+#: templates/album.php:567
+msgid "This album does not contain any images yet."
+msgstr ""
+
+#: templates/archive-overview.php:52
+#: templates/family-archive.php:720
+msgid "Explore the archive"
+msgstr ""
+
+#: templates/archive-overview.php:70
+msgid "Documents, records, newspaper material, and other items from the family archive."
+msgstr ""
+
+#: templates/archive-overview.php:93
+#: templates/person-overview.php:126
+#: templates/photo-overview.php:76
+msgid "Search"
+msgstr ""
+
+#: templates/archive-overview.php:105
+#: templates/photo-overview.php:88
+msgid "Title or text"
+msgstr ""
+
+#: templates/archive-overview.php:180
+#: templates/person.php:739
+#: templates/photo-overview.php:106
+msgid "All people"
+msgstr ""
+
+#: templates/archive-overview.php:245
+#: templates/photo-overview.php:156
+msgid "Example: London"
+msgstr ""
+
+#: templates/archive-overview.php:257
+#: templates/photo-overview.php:189
+msgid "Filter"
+msgstr ""
+
+#: templates/archive-overview.php:270
+#: templates/photo-overview.php:202
+msgid "Clear filters"
+msgstr ""
+
+#. translators: %s: number of archive items.
+#: templates/archive-overview.php:290
+#, php-format
+msgid "%s archive item"
+msgid_plural "%s archive items"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of document parts.
+#: templates/archive-overview.php:461
+#: templates/archive.php:357
+#, php-format
+msgid "%s part"
+msgid_plural "%s parts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/archive-overview.php:578
+msgid "PEOPLE"
+msgstr ""
+
+#: templates/archive-overview.php:676
+msgid "No archive items match the current filters."
+msgstr ""
+
+#: templates/archive.php:109
+msgid "← All archive items"
+msgstr ""
+
+#: templates/archive.php:237
+msgid "About this archive item"
+msgstr ""
+
+#: templates/archive.php:273
+#: templates/archive.php:303
+msgid "Download the complete document"
+msgstr ""
+
+#: templates/archive.php:282
+msgid "Download all parts as a ZIP file in document order."
+msgstr ""
+
+#: templates/archive.php:339
+msgid "Browse the parts"
+msgstr ""
+
+#. translators: %s: document part number.
+#: templates/archive.php:436
+#: templates/archive.php:735
+#, php-format
+msgid "Part %s"
+msgstr ""
+
+#: templates/archive.php:588
+msgid "Open file"
+msgstr ""
+
+#: templates/archive.php:628
+msgid "Download this part"
+msgstr ""
+
+#: templates/archive.php:677
+msgid "of"
+msgstr ""
+
+#. translators: %s: document part number.
+#: templates/archive.php:761
+#, php-format
+msgid "View part %s"
+msgstr ""
+
+#: templates/archive.php:883
+msgid "People in this material"
+msgstr ""
+
+#: templates/archive.php:1002
+msgid "Contribution"
+msgstr ""
+
+#: templates/archive.php:1011
+#: templates/photo.php:356
+msgid "Contributed by"
+msgstr ""
+
+#: templates/contribution.php:21
+#: templates/family-archive.php:902
+msgid "Contribute material"
+msgstr ""
+
+#: templates/contribution.php:30
+msgid "Do you have photos, documents, videos, or other material that belongs in the family archive? You can submit it here for an administrator to review."
+msgstr ""
+
+#: templates/contribution.php:39
+msgid "No material is published automatically."
+msgstr ""
+
+#: templates/contribution.php:62
+msgid "Thank you! The material has been submitted."
+msgstr ""
+
+#: templates/contribution.php:72
+msgid "It will be reviewed before anything is published in the family archive."
+msgstr ""
+
+#: templates/contribution.php:114
+msgid "What kind of material is this?"
+msgstr ""
+
+#: templates/contribution.php:182
+msgid "Example: Photos from Grandma’s photo album"
+msgstr ""
+
+#: templates/contribution.php:208
+msgid "Describe what the material shows or why it may be of interest."
+msgstr ""
+
+#: templates/contribution.php:234
+msgid "Example: around 1950 or summer 1972"
+msgstr ""
+
+#: templates/contribution.php:275
+msgid "Where did the material come from?"
+msgstr ""
+
+#: templates/contribution.php:291
+msgid "Example: Grandma Elsa’s photo album"
+msgstr ""
+
+#: templates/contribution.php:329
+msgid "Submit material"
+msgstr ""
+
+#: templates/family-archive.php:34
+msgid "The login request could not be verified. Please try again."
+msgstr ""
+
+#: templates/family-archive.php:69
+msgid "Enter your username or email address and password."
+msgstr ""
+
+#: templates/family-archive.php:90
+msgid "Incorrect username/email address or password."
+msgstr ""
+
+#: templates/family-archive.php:306
+msgid "Private family archive"
+msgstr ""
+
+#: templates/family-archive.php:310
+msgid "Family history,"
+msgstr ""
+
+#: templates/family-archive.php:312
+msgid "kept together in one place."
+msgstr ""
+
+#: templates/family-archive.php:318
+msgid "Photos, documents, stories, and family relationships from several generations — preserved for the family."
+msgstr ""
+
+#: templates/family-archive.php:357
+msgid "Welcome"
+msgstr ""
+
+#: templates/family-archive.php:360
+#: templates/family-archive.php:444
+msgid "Log in"
+msgstr ""
+
+#: templates/family-archive.php:364
+msgid "The archive is private and only available to users with an account."
+msgstr ""
+
+#: templates/family-archive.php:399
+msgid "Username or email address"
+msgstr ""
+
+#: templates/family-archive.php:416
+msgid "Password"
+msgstr ""
+
+#: templates/family-archive.php:434
+msgid "Keep me logged in"
+msgstr ""
+
+#: templates/family-archive.php:452
+msgid "The family archive is private and its contents require you to log in."
+msgstr ""
+
+#: templates/family-archive.php:512
+msgid "Family archive"
+msgstr ""
+
+#: templates/family-archive.php:515
+msgid "Access unavailable"
+msgstr ""
+
+#: templates/family-archive.php:519
+msgid "Your account is signed in but does not have access to the family archive. Contact the administrator if the account should be activated."
+msgstr ""
+
+#: templates/family-archive.php:535
+msgid "Log out →"
+msgstr ""
+
+#: templates/family-archive.php:580
+msgid "The review request has been submitted."
+msgstr ""
+
+#: templates/family-archive.php:589
+msgid "The material is temporarily hidden while an administrator reviews it."
+msgstr ""
+
+#. translators: %s: family member display name.
+#: templates/family-archive.php:609
+#, php-format
+msgid "Welcome back, %s"
+msgstr ""
+
+#: templates/family-archive.php:621
+msgid "Family history."
+msgstr ""
+
+#: templates/family-archive.php:623
+msgid "Alive and close."
+msgstr ""
+
+#: templates/family-archive.php:629
+msgid "Explore people, photos, documents, and family relationships — and discover stories that might otherwise be lost over time."
+msgstr ""
+
+#: templates/family-archive.php:641
+msgid "Explore people"
+msgstr ""
+
+#: templates/family-archive.php:649
+msgid "Browse photos"
+msgstr ""
+
+#: templates/family-archive.php:669
+msgid "Open item in the family archive"
+msgstr ""
+
+#: templates/family-archive.php:723
+msgid "What would you like to find?"
+msgstr ""
+
+#: templates/family-archive.php:737
+msgid "Relatives, families, biographies, and relationships."
+msgstr ""
+
+#: templates/family-archive.php:754
+msgid "Browse photos and identified people."
+msgstr ""
+
+#: templates/family-archive.php:771
+msgid "Albums, photo series, and memories kept together."
+msgstr ""
+
+#: templates/family-archive.php:788
+msgid "Records, wills, letters, and other documents."
+msgstr ""
+
+#: templates/family-archive.php:805
+msgid "Follow relationships and generations through the family."
+msgstr ""
+
+#: templates/family-archive.php:826
+#: templates/family-archive.php:859
+msgid "From the family archive"
+msgstr ""
+
+#: templates/family-archive.php:829
+msgid "A few glimpses"
+msgstr ""
+
+#: templates/family-archive.php:837
+msgid "View all photos →"
+msgstr ""
+
+#: templates/family-archive.php:883
+msgid "Do you have something to add?"
+msgstr ""
+
+#: templates/family-archive.php:886
+msgid "The family archive grows stronger together."
+msgstr ""
+
+#: templates/family-archive.php:890
+msgid "If you have photos, documents, videos, or information that belongs here, you can submit it for review."
+msgstr ""
+
+#: templates/person-overview.php:50
+msgid "Explore the family"
+msgstr ""
+
+#: templates/person-overview.php:68
+msgid "Search people in the family tree and open a profile to explore photos, stories, family relationships, and archive material."
+msgstr ""
+
+#: templates/person-overview.php:143
+msgid "Clear"
+msgstr ""
+
+#. translators: %s: number of people.
+#: templates/person-overview.php:169
+#, php-format
+msgid "%s person"
+msgid_plural "%s people"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: search query.
+#: templates/person-overview.php:193
+#, php-format
+msgid "matching “%s”"
+msgstr ""
+
+#: templates/person-overview.php:407
+msgid "Birthplace"
+msgstr ""
+
+#: templates/person-overview.php:429
+msgid "View person"
+msgstr ""
+
+#: templates/person-overview.php:457
+msgid "No people match your search."
+msgstr ""
+
+#: templates/person-overview.php:464
+#: templates/tree.php:857
+msgid "There are no active people to display."
+msgstr ""
+
+#: templates/person.php:22
+msgid "The person’s genealogy identity could not be found."
+msgstr ""
+
+#: templates/person.php:781
+msgid "Person profile"
+msgstr ""
+
+#: templates/person.php:985
+msgid "Father:"
+msgstr ""
+
+#: templates/person.php:1031
+msgid "Mother:"
+msgstr ""
+
+#: templates/person.php:1107
+msgid "Partner:"
+msgstr ""
+
+#: templates/person.php:1143
+msgid "Children:"
+msgstr ""
+
+#: templates/person.php:1327
+msgid "View person in family tree"
+msgstr ""
+
+#: templates/photo-overview.php:44
+msgid "Explore the photo archive"
+msgstr ""
+
+#: templates/photo-overview.php:53
+msgid "Browse photos, places, and people from the family archive."
+msgstr ""
+
+#: templates/photo-overview.php:177
+msgid "Example: 1953"
+msgstr ""
+
+#. translators: %s: number of photos.
+#: templates/photo-overview.php:222
+#, php-format
+msgid "%s photo"
+msgid_plural "%s photos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/photo-overview.php:518
+msgid "No photos match the current filters."
+msgstr ""
+
+#: templates/photo.php:57
+msgid "← All photos"
+msgstr ""
+
+#: templates/photo.php:224
+msgid "About this photo"
+msgstr ""
+
+#: templates/photo.php:262
+msgid "People in this photo"
+msgstr ""
+
+#: templates/tree.php:47
+msgid "EXPLORE THE FAMILY"
+msgstr ""
+
+#: templates/tree.php:65
+msgid "Choose a starting person and navigate through family relationships. Click a person card to open their profile."
+msgstr ""
+
+#. translators: %s: the "View from here" action.
+#: templates/tree.php:77
+#, php-format
+msgid "Use %s to change the perspective in the tree."
+msgstr ""
+
+#: templates/tree.php:106
+msgid "Choose starting person"
+msgstr ""
+
+#: templates/tree.php:155
+msgid "View"
+msgstr ""
+
+#: templates/tree.php:240
+msgid "Grandparents"
+msgstr ""
+
+#: templates/tree.php:249
+msgid "Generation −2"
+msgstr ""
+
+#: templates/tree.php:449
+msgid "Generation −1"
+msgstr ""
+
+#: templates/tree.php:598
+#: templates/tree.php:626
+msgid "Starting person"
+msgstr ""
+
+#: templates/tree.php:607
+msgid "Generation 0"
+msgstr ""
+
+#: templates/tree.php:662
+msgid "Partner"
+msgstr ""
+
+#: templates/tree.php:716
+msgid "Children"
+msgstr ""
+
+#: templates/tree.php:725
+msgid "Generation +1"
+msgstr ""
+
+#. translators: %s: partner name.
+#: templates/tree.php:766
+#, php-format
+msgid "Children with %s"
+msgstr ""
+
+#: templates/tree.php:795
+msgid "Child"
+msgstr ""
+
+#: templates/tree.php:822
+msgid "How to navigate:"
+msgstr ""
+
+#. translators: %s: the "View from here" action.
+#: templates/tree.php:836
+#, php-format
+msgid "Click a person card to open their profile with stories, photos, and archive material. Click %s to center the family tree on that person."
+msgstr ""

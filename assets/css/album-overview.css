@@ -1,0 +1,157 @@
+.jfa-album-overview {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.jfa-album-overview .jfa-overview-header {
+    max-width: 760px;
+    margin-bottom: 2rem;
+}
+
+.jfa-section-kicker {
+    margin: 0 0 .55rem;
+    color: #c82d72;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.jfa-album-overview .jfa-overview-header h1 {
+    margin: 0;
+}
+
+.jfa-overview-intro {
+    max-width: 700px;
+    margin: .8rem 0 0;
+    color: #768094;
+    font-size: 1.08rem;
+    line-height: 1.65;
+}
+
+.jfa-album-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+}
+
+.jfa-album-overview-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #ded8cf;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 7px 20px rgb(15 30 55 / .06);
+}
+
+.jfa-album-overview-image {
+    position: relative;
+    display: flex;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #eeeae3;
+}
+
+.jfa-album-overview-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .22s ease;
+}
+
+.jfa-album-overview-card:hover .jfa-album-overview-image img {
+    transform: scale(1.02);
+}
+
+.jfa-album-overview-image .dashicons {
+    width: 60px;
+    height: 60px;
+    font-size: 60px;
+    color: #8993a3;
+}
+
+.jfa-album-cover-count {
+    position: absolute;
+    top: .75rem;
+    right: .75rem;
+    z-index: 2;
+    padding: .35rem .6rem;
+    border-radius: 999px;
+    background: rgb(15 38 74 / .86);
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 750;
+    backdrop-filter: blur(5px);
+}
+
+.jfa-album-overview-body {
+    padding: 1rem 1.05rem 1.12rem;
+}
+
+.jfa-album-overview-body h2 {
+    margin: 0 0 .5rem;
+    font-size: 1.16rem;
+    line-height: 1.3;
+}
+
+.jfa-album-overview-body h2 a {
+    color: #6842c2;
+    text-decoration: none;
+}
+
+.jfa-album-overview-body h2 a:hover,
+.jfa-album-overview-body h2 a:focus {
+    text-decoration: underline;
+    text-underline-offset: .16em;
+}
+
+.jfa-album-overview-meta {
+    margin: .35rem 0;
+    color: #747e90;
+    line-height: 1.5;
+}
+
+.jfa-album-overview-count {
+    margin: .75rem 0 0;
+    color: #10264a;
+    font-size: .86rem;
+    font-weight: 750;
+}
+
+.jfa-overview-empty {
+    padding: 2rem;
+    border: 1px solid #ded8cf;
+    border-radius: 18px;
+    background: #fff;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .jfa-album-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 620px) {
+    .jfa-album-overview .jfa-overview-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .jfa-overview-intro {
+        font-size: 1rem;
+    }
+
+    .jfa-album-overview-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .jfa-album-overview-image {
+        aspect-ratio: 16 / 10;
+        max-height: 330px;
+    }
+}
