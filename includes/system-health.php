@@ -170,6 +170,61 @@ function jfa_get_system_health_checks() {
 
 
     /*
+     * People database
+     */
+    if (
+        ! post_type_exists(
+            'jfa_person'
+        )
+    ) {
+
+        $checks[] = array(
+            'id'      => 'people',
+            'status'  => 'error',
+            'message' => 'People database is unavailable.',
+        );
+
+    } else {
+
+        $people_count =
+            wp_count_posts(
+                'jfa_person'
+            );
+
+        $published =
+            isset(
+                $people_count->publish
+            )
+            ? (int) $people_count->publish
+            : 0;
+
+
+        if (
+            $published === 0
+        ) {
+
+            $checks[] = array(
+                'id'      => 'people',
+                'status'  => 'warning',
+                'message' => 'No people have been imported yet.',
+            );
+
+        } else {
+
+            $checks[] = array(
+                'id'      => 'people',
+                'status'  => 'ok',
+                'message' =>
+                    'People database contains '
+                    . $published
+                    . ' people.',
+            );
+        }
+    }
+
+
+
+    /*
      * Databasversion
      */
     $installed =
