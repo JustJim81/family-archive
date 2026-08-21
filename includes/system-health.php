@@ -225,6 +225,84 @@ function jfa_get_system_health_checks() {
 
 
     /*
+     * Media archive
+     */
+    $media_types =
+        array(
+            'jfa_photo',
+            'jfa_album',
+            'jfa_archive',
+        );
+
+    $missing_media_type = false;
+
+    foreach (
+        $media_types
+        as $type
+    ) {
+
+        if (
+            ! post_type_exists(
+                $type
+            )
+        ) {
+            $missing_media_type = true;
+            break;
+        }
+    }
+
+
+    if (
+        $missing_media_type
+    ) {
+
+        $checks[] = array(
+            'id'      => 'media',
+            'status'  => 'error',
+            'message' => 'Media archive is unavailable.',
+        );
+
+    } else {
+
+        $photos =
+            wp_count_posts(
+                'jfa_photo'
+            );
+
+        $photo_count =
+            isset(
+                $photos->publish
+            )
+            ? (int) $photos->publish
+            : 0;
+
+
+        if (
+            $photo_count === 0
+        ) {
+
+            $checks[] = array(
+                'id'      => 'media',
+                'status'  => 'warning',
+                'message' => 'No photos have been uploaded yet.',
+            );
+
+        } else {
+
+            $checks[] = array(
+                'id'      => 'media',
+                'status'  => 'ok',
+                'message' =>
+                    'Photo archive contains '
+                    . $photo_count
+                    . ' photos.',
+            );
+        }
+    }
+
+
+
+    /*
      * Databasversion
      */
     $installed =
