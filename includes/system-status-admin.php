@@ -12,6 +12,54 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 
 /**
+ * Översätt interna health-ID:n till mänskliga namn.
+ */
+function jfa_system_status_health_name( $id ) {
+
+    $names = array(
+        'private_storage'     => 'Private storage',
+        'uploads'             => 'WordPress uploads',
+        'genealogy_provider'  => 'Genealogy provider',
+        'people'              => 'People database',
+        'media'               => 'Media archive',
+        'permissions'         => 'Permissions',
+        'database'            => 'Database',
+    );
+
+
+    return isset(
+        $names[$id]
+    )
+        ? $names[$id]
+        : $id;
+}
+
+
+
+/**
+ * Returnera CSS-klass för health-status.
+ */
+function jfa_system_status_health_class( $status ) {
+
+    switch ( $status ) {
+
+        case 'ok':
+            return 'jfa-health-ok';
+
+        case 'warning':
+            return 'jfa-health-warning';
+
+        case 'error':
+            return 'jfa-health-error';
+
+        default:
+            return 'jfa-health-unknown';
+    }
+}
+
+
+
+/**
  * Formatera booleska statusvärden för adminvisning.
  */
 function jfa_system_status_format_boolean( $value ) {
@@ -74,11 +122,19 @@ function jfa_system_status_admin_page() {
         as $check
     ) {
 
-        echo '<tr>';
+        echo '<tr class="'
+            . esc_attr(
+                jfa_system_status_health_class(
+                    $check['status']
+                )
+            )
+            . '">';
 
         echo '<td>'
             . esc_html(
-                $check['id']
+                jfa_system_status_health_name(
+                    $check['id']
+                )
             )
             . '</td>';
 
