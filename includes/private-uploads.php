@@ -433,25 +433,70 @@ function jfa_private_upload_protection_admin_notice() {
         return;
     }
 
+    $detail =
+        isset( $result['detail'] )
+            ? sanitize_key( $result['detail'] )
+            : '';
+
     ?>
     <div class="notice notice-warning">
         <p>
             <strong>
                 <?php
-                esc_html_e(
-                    'Family Archive could not verify private storage protection.',
-                    'family-archive'
-                );
+
+                if (
+                    $detail === 'http_request_failed'
+                ) {
+                    esc_html_e(
+                        'Family Archive could not run the direct-access check.',
+                        'family-archive'
+                    );
+
+                } elseif (
+                    $detail === 'test_file_write_failed'
+                ) {
+                    esc_html_e(
+                        'Family Archive private storage is not writable.',
+                        'family-archive'
+                    );
+
+                } else {
+                    esc_html_e(
+                        'Family Archive could not verify private storage protection.',
+                        'family-archive'
+                    );
+                }
+
                 ?>
             </strong>
         </p>
 
         <p>
             <?php
-            esc_html_e(
-                'The plugin could not confirm that direct web access to the private archive directory is blocked. Check the web server configuration before storing sensitive family material.',
-                'family-archive'
-            );
+
+            if (
+                $detail === 'http_request_failed'
+            ) {
+                esc_html_e(
+                    'The server could not reach the site URL needed for the automatic direct-access test. This does not mean that the private files are exposed, but Family Archive cannot confirm the protection automatically from this server.',
+                    'family-archive'
+                );
+
+            } elseif (
+                $detail === 'test_file_write_failed'
+            ) {
+                esc_html_e(
+                    'WordPress cannot write to the private archive directory. Check the ownership and permissions of the WordPress uploads directory before adding archive material.',
+                    'family-archive'
+                );
+
+            } else {
+                esc_html_e(
+                    'The plugin could not determine whether direct web access to the private archive directory is blocked. Check the web server configuration before storing sensitive family material.',
+                    'family-archive'
+                );
+            }
+
             ?>
         </p>
 
