@@ -88,7 +88,30 @@ function jfa_private_storage_url_base() {
  */
 function jfa_private_storage_strategy() {
 
-    return 'protected_uploads';
+    $strategy =
+        sanitize_key(
+            (string) get_option(
+                'jfa_private_storage_strategy',
+                'protected_uploads'
+            )
+        );
+
+    $allowed =
+        array(
+            'protected_uploads',
+        );
+
+    if (
+        ! in_array(
+            $strategy,
+            $allowed,
+            true
+        )
+    ) {
+        return 'protected_uploads';
+    }
+
+    return $strategy;
 }
 
 

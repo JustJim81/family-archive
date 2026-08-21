@@ -13,6 +13,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 /**
+ * Installera grundinställning för privat lagring.
+ *
+ * Funktionen är icke-destruktiv. En redan vald
+ * lagringsstrategi skrivs aldrig över.
+ */
+function jfa_install_private_storage_defaults() {
+
+    if (
+        get_option(
+            'jfa_private_storage_strategy',
+            null
+        ) === null
+    ) {
+        add_option(
+            'jfa_private_storage_strategy',
+            'protected_uploads',
+            '',
+            false
+        );
+    }
+}
+
+
+/**
  * Installera grundläggande plugin-data.
  *
  * Funktionen är medvetet icke-destruktiv.
@@ -27,6 +51,8 @@ function jfa_install_plugin_data() {
     jfa_install_native_relation_tables();
 
     jfa_install_genealogy_import_tables();
+
+    jfa_install_private_storage_defaults();
 
 
     if (
@@ -474,6 +500,38 @@ function jfa_upgrade_to_db_version_14() {
 
 
 /**
+ * Upgrade till dataversion 15.
+ *
+ * Gör den privata lagringsstrategin persistent.
+ *
+ * Befintliga installationer fortsätter använda samma
+ * skyddade katalog under WordPress uploads. Ingen fil
+ * flyttas av denna migrering.
+ */
+function jfa_upgrade_to_db_version_15() {
+
+    jfa_install_private_storage_defaults();
+
+    if (
+        get_option(
+            'jfa_private_storage_strategy',
+            null
+        ) === null
+    ) {
+        return new WP_Error(
+            'jfa_db15_private_storage_strategy_failed',
+            __(
+                'The private storage strategy could not be initialized.',
+                'family-archive'
+            )
+        );
+    }
+
+    return true;
+}
+
+
+/**
  * Kör nödvändiga datamigreringar.
  */
 function jfa_run_upgrades(
@@ -666,6 +724,28 @@ function jfa_run_upgrades(
 
         $upgrade_result =
             jfa_upgrade_to_db_version_14();
+
+
+        if (
+            is_wp_error(
+                $upgrade_result
+            )
+        ) {
+            return $upgrade_result;
+        }
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '15',
+            '<'
+        )
+    ) {
+
+        $upgrade_result =
+            jfa_upgrade_to_db_version_15();
 
 
         if (

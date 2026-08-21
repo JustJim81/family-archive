@@ -25,7 +25,7 @@ define(
 
 define(
     'JFA_DB_VERSION',
-    '14'
+    '15'
 );
 
 define(
