@@ -33,19 +33,19 @@ function jfa_private_upload_subdir() {
     switch ( $post_type ) {
 
         case 'jfa_person':
-            return '/jfa-private/personer';
+            return jfa_private_storage_relative_root() . '/personer';
 
         case 'jfa_photo':
-            return '/jfa-private/fotografier';
+            return jfa_private_storage_relative_root() . '/fotografier';
 
         case 'jfa_archive':
-            return '/jfa-private/arkiv';
+            return jfa_private_storage_relative_root() . '/arkiv';
 
         case 'jfa_album':
-            return '/jfa-private/fotoalbum';
+            return jfa_private_storage_relative_root() . '/fotoalbum';
 
         case 'jfa_contribution':
-            return '/jfa-private/inskickat';
+            return jfa_private_storage_relative_root() . '/inskickat';
 
         default:
             return '';
@@ -98,15 +98,20 @@ add_filter(
  */
 function jfa_ensure_private_upload_directories() {
 
-    $uploads = wp_upload_dir();
+    $private_root =
+        jfa_private_storage_root();
+
+    if ( $private_root === '' ) {
+        return;
+    }
 
     $directories = array(
-        $uploads['basedir'] . '/jfa-private',
-        $uploads['basedir'] . '/jfa-private/personer',
-        $uploads['basedir'] . '/jfa-private/fotografier',
-        $uploads['basedir'] . '/jfa-private/arkiv',
-        $uploads['basedir'] . '/jfa-private/fotoalbum',
-        $uploads['basedir'] . '/jfa-private/inskickat',
+        $private_root,
+        $private_root . '/personer',
+        $private_root . '/fotografier',
+        $private_root . '/arkiv',
+        $private_root . '/fotoalbum',
+        $private_root . '/inskickat',
     );
 
     foreach ( $directories as $directory ) {
@@ -123,8 +128,8 @@ function jfa_ensure_private_upload_directories() {
      * av underkatalogerna.
      */
     $htaccess =
-        $uploads['basedir']
-        . '/jfa-private/.htaccess';
+        $private_root
+        . '/.htaccess';
 
     if ( ! file_exists( $htaccess ) ) {
 
@@ -152,23 +157,21 @@ add_action(
  */
 function jfa_check_private_upload_protection() {
 
-    $uploads = wp_get_upload_dir();
+    $private_dir =
+        jfa_private_storage_root();
+
+    $private_url =
+        jfa_private_storage_url_base();
 
     if (
-        empty( $uploads['basedir'] )
-        || empty( $uploads['baseurl'] )
+        $private_dir === ''
+        || $private_url === ''
     ) {
         return array(
             'status' => 'unknown',
             'detail' => 'upload_directory_unavailable',
         );
     }
-
-    $private_dir =
-        trailingslashit(
-            $uploads['basedir']
-        )
-        . 'jfa-private';
 
     if (
         ! is_dir( $private_dir )
@@ -217,9 +220,8 @@ function jfa_check_private_upload_protection() {
 
     $url =
         trailingslashit(
-            $uploads['baseurl']
+            $private_url
         )
-        . 'jfa-private/'
         . rawurlencode(
             $filename
         );

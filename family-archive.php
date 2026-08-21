@@ -76,6 +76,7 @@ require_once __DIR__ . '/includes/users-admin.php';
 require_once __DIR__ . '/includes/navigation.php';
 require_once __DIR__ . '/includes/person-photos.php';
 require_once __DIR__ . '/includes/photo-slugs.php';
+require_once __DIR__ . '/includes/private-storage.php';
 require_once __DIR__ . '/includes/private-media.php';
 require_once __DIR__ . '/includes/archive-download.php';
 require_once __DIR__ . '/includes/private-uploads.php';
