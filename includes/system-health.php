@@ -86,6 +86,51 @@ function jfa_get_system_health_checks() {
 
 
     /*
+     * WordPress uploads
+     */
+    $uploads =
+        wp_get_upload_dir();
+
+
+    if (
+        empty(
+            $uploads['basedir']
+        )
+        || ! is_dir(
+            $uploads['basedir']
+        )
+    ) {
+
+        $checks[] = array(
+            'id'      => 'uploads',
+            'status'  => 'error',
+            'message' => 'WordPress uploads directory is missing.',
+        );
+
+    } elseif (
+        ! is_writable(
+            $uploads['basedir']
+        )
+    ) {
+
+        $checks[] = array(
+            'id'      => 'uploads',
+            'status'  => 'warning',
+            'message' => 'WordPress uploads directory is not writable.',
+        );
+
+    } else {
+
+        $checks[] = array(
+            'id'      => 'uploads',
+            'status'  => 'ok',
+            'message' => 'WordPress uploads directory is available.',
+        );
+    }
+
+
+
+    /*
      * Databasversion
      */
     $installed =
