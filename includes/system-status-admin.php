@@ -60,6 +60,55 @@ function jfa_system_status_admin_page() {
 
     echo '<h2>';
     echo esc_html__(
+        'System Health',
+        'family-archive'
+    );
+    echo '</h2>';
+
+
+    echo '<table class="widefat striped">';
+
+
+    foreach (
+        jfa_get_system_health_checks()
+        as $check
+    ) {
+
+        echo '<tr>';
+
+        echo '<td>'
+            . esc_html(
+                $check['id']
+            )
+            . '</td>';
+
+        echo '<td>';
+
+        echo esc_html(
+            jfa_system_health_status_label(
+                $check['status']
+            )
+        );
+
+        echo '</td>';
+
+        echo '<td>';
+
+        echo esc_html(
+            $check['message']
+        );
+
+        echo '</td>';
+
+        echo '</tr>';
+    }
+
+
+    echo '</table>';
+
+
+    echo '<h2>';
+    echo esc_html__(
         'Installation',
         'family-archive'
     );
