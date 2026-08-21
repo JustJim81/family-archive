@@ -85,6 +85,7 @@ require_once __DIR__ . '/includes/contributions-admin.php';
 require_once __DIR__ . '/includes/contribution-page.php';
 require_once __DIR__ . '/includes/archive-overview.php';
 require_once __DIR__ . '/includes/admin-navigation.php';
+require_once __DIR__ . '/includes/system-status-admin.php';
 
 function jfa_admin_menu() {
 
