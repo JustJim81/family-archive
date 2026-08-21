@@ -116,13 +116,11 @@ function jfa_store_admin_account_credentials(
         'jfa_credentials_'
         . get_current_user_id(),
         array(
-            'user_id'  => $user->ID,
             'name'     => $user->display_name,
             'login'    => $user->user_login,
-            'email'    => $user->user_email,
             'password' => $password,
         ),
-        10 * MINUTE_IN_SECONDS
+        2 * MINUTE_IN_SECONDS
     );
 }
 
@@ -794,7 +792,7 @@ function jfa_users_admin_page() {
                 <p>
                     <?php
                     esc_html_e(
-                        'Copy the details now. Family Archive does not keep a readable copy of the password and cannot show it again later.',
+                        'Copy the details now. Family Archive does not store the readable password permanently and cannot show it again later.',
                         'family-archive'
                     );
                     ?>
