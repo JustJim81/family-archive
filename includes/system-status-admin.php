@@ -37,6 +37,38 @@ function jfa_system_status_health_name( $id ) {
 
 
 /**
+ * Skapa sammanfattning av health-kontroller.
+ */
+function jfa_system_status_health_summary( $checks ) {
+
+    $summary = array(
+        'ok'      => 0,
+        'warning' => 0,
+        'error'   => 0,
+    );
+
+
+    foreach (
+        $checks
+        as $check
+    ) {
+
+        if (
+            isset(
+                $summary[$check['status']]
+            )
+        ) {
+            $summary[$check['status']]++;
+        }
+    }
+
+
+    return $summary;
+}
+
+
+
+/**
  * Returnera CSS-klass för health-status.
  */
 function jfa_system_status_health_class( $status ) {
@@ -152,11 +184,35 @@ function jfa_system_status_admin_page() {
     echo '</h2>';
 
 
+    $health_checks =
+        jfa_get_system_health_checks();
+
+
+    $health_summary =
+        jfa_system_status_health_summary(
+            $health_checks
+        );
+
+
+    echo '<p>';
+
+    echo esc_html(
+        sprintf(
+            '%d OK, %d warning, %d error',
+            $health_summary['ok'],
+            $health_summary['warning'],
+            $health_summary['error']
+        )
+    );
+
+    echo '</p>';
+
+
     echo '<table class="widefat striped">';
 
 
     foreach (
-        jfa_get_system_health_checks()
+        $health_checks
         as $check
     ) {
 
