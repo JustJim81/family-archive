@@ -78,6 +78,44 @@ function jfa_system_status_format_boolean( $value ) {
 
 
 /**
+ * Ladda CSS endast på System Status-sidan.
+ */
+function jfa_system_status_admin_assets( $hook ) {
+
+    if (
+        ! isset( $_GET['page'] )
+        || $_GET['page'] !== 'jfa-system-status'
+    ) {
+        return;
+    }
+
+
+    $css_path =
+        plugin_dir_path( JFA_PLUGIN_FILE )
+        . 'assets/css/system-status-admin.css';
+
+
+    wp_enqueue_style(
+        'jfa-system-status-admin',
+        plugins_url(
+            'assets/css/system-status-admin.css',
+            JFA_PLUGIN_FILE
+        ),
+        array(),
+        file_exists( $css_path )
+            ? (string) filemtime( $css_path )
+            : JFA_VERSION
+    );
+}
+
+add_action(
+    'admin_enqueue_scripts',
+    'jfa_system_status_admin_assets'
+);
+
+
+
+/**
  * Visa systemstatus-sidan.
  */
 function jfa_system_status_admin_page() {
