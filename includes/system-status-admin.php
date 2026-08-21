@@ -11,6 +11,23 @@ if ( ! defined( 'ABSPATH' ) ) {
  * =========================================================
  */
 
+/**
+ * Formatera booleska statusvärden för adminvisning.
+ */
+function jfa_system_status_format_boolean( $value ) {
+
+    if ( $value === true ) {
+        return '✓ Yes';
+    }
+
+    if ( $value === false ) {
+        return '✕ No';
+    }
+
+    return '—';
+}
+
+
 
 /**
  * Visa systemstatus-sidan.
@@ -51,19 +68,35 @@ function jfa_system_status_admin_page() {
 
     echo '<table class="widefat striped">';
 
-    echo '<tr>';
-    echo '<td>JFA version</td>';
-    echo '<td>'
-        . esc_html( JFA_VERSION )
-        . '</td>';
-    echo '</tr>';
+    foreach (
+        array(
+            'JFA version' =>
+                JFA_VERSION,
 
-    echo '<tr>';
-    echo '<td>Database version</td>';
-    echo '<td>'
-        . esc_html( JFA_DB_VERSION )
-        . '</td>';
-    echo '</tr>';
+            'Database version' =>
+                JFA_DB_VERSION,
+
+            'WordPress' =>
+                get_bloginfo( 'version' ),
+
+            'PHP' =>
+                PHP_VERSION,
+        )
+        as $label => $value
+    ) {
+
+        echo '<tr>';
+
+        echo '<td>'
+            . esc_html( $label )
+            . '</td>';
+
+        echo '<td>'
+            . esc_html( $value )
+            . '</td>';
+
+        echo '</tr>';
+    }
 
     echo '</table>';
 
@@ -123,9 +156,11 @@ function jfa_system_status_admin_page() {
             )
         ) {
 
-            echo $storage[$key]
-                ? '✓ Yes'
-                : '✕ No';
+            echo esc_html(
+                jfa_system_status_format_boolean(
+                    $storage[$key]
+                )
+            );
         }
 
         else {
