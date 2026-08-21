@@ -303,6 +303,107 @@ function jfa_get_system_health_checks() {
 
 
     /*
+     * Permissions
+     */
+    $capability =
+        'jfa_access_admin';
+
+
+    $roles =
+        wp_roles();
+
+
+    $capability_registered = false;
+
+
+    if (
+        $roles
+        instanceof WP_Roles
+    ) {
+
+        foreach (
+            $roles->roles
+            as $role
+        ) {
+
+            if (
+                isset(
+                    $role['capabilities'][$capability]
+                )
+                && $role['capabilities'][$capability]
+            ) {
+                $capability_registered = true;
+                break;
+            }
+        }
+    }
+
+
+    if (
+        ! $capability_registered
+    ) {
+
+        $checks[] = array(
+            'id'      => 'permissions',
+            'status'  => 'error',
+            'message' => 'JFA administration capability is not registered.',
+        );
+
+    } else {
+
+        $users =
+            get_users(
+                array(
+                    'meta_key' => $capability,
+                )
+            );
+
+
+        $admin_users = 0;
+
+
+        foreach (
+            get_users()
+            as $user
+        ) {
+
+            if (
+                user_can(
+                    $user->ID,
+                    $capability
+                )
+            ) {
+                $admin_users++;
+            }
+        }
+
+
+        if (
+            $admin_users === 0
+        ) {
+
+            $checks[] = array(
+                'id'      => 'permissions',
+                'status'  => 'warning',
+                'message' => 'No users have JFA administration capability.',
+            );
+
+        } else {
+
+            $checks[] = array(
+                'id'      => 'permissions',
+                'status'  => 'ok',
+                'message' =>
+                    'JFA permissions are registered with '
+                    . $admin_users
+                    . ' administrator(s).',
+            );
+        }
+    }
+
+
+
+    /*
      * Databasversion
      */
     $installed =
