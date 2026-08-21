@@ -59,129 +59,73 @@ function jfa_user_account_is_enabled( $user_id ) {
 
 
 /**
- * Har användaren satt sitt eget lösenord?
+ * Generera ett starkt men relativt lättläst lösenord.
  *
- * Äldre konton utan meta betraktas som klara.
+ * Vi undviker tecken som lätt kan förväxlas vid avskrift
+ * och grupperar lösenordet för att göra det enklare att
+ * lämna över muntligt eller på papper.
  */
-function jfa_user_password_is_ready( $user_id ) {
+function jfa_generate_family_password() {
 
-    $value = get_user_meta(
-        $user_id,
-        '_jfa_password_ready',
-        true
-    );
+    $alphabet = 'abcdefghjkmnpqrstuvwxyz23456789';
+    $groups   = array();
 
-    if ( $value === '' ) {
-        return true;
+    for ( $group = 0; $group < 4; $group++ ) {
+
+        $part = '';
+
+        for ( $char = 0; $char < 4; $char++ ) {
+
+            $part .= $alphabet[
+                wp_rand(
+                    0,
+                    strlen( $alphabet ) - 1
+                )
+            ];
+        }
+
+        $groups[] = $part;
     }
 
-    return (string) $value === '1';
+    return implode(
+        '-',
+        $groups
+    );
 }
 
 
 /**
- * Markera lösenordet som klart när WordPress
- * genomfört en lösenordsåterställning.
+ * Spara nyss skapade inloggningsuppgifter tillfälligt.
+ *
+ * Klartextlösenordet behöver kunna visas för arkivansvarig
+ * efter redirect, men ska aldrig lagras permanent av JFA.
+ *
+ * Transienten tas bort så snart adminvyn har läst den.
  */
-function jfa_mark_family_password_ready(
+function jfa_store_admin_account_credentials(
     $user,
-    $new_pass
-) {
-
-    if (
-        ! $user instanceof WP_User
-        || ! in_array(
-            'jfa_family_member',
-            (array) $user->roles,
-            true
-        )
-    ) {
-        return;
-    }
-
-    update_user_meta(
-        $user->ID,
-        '_jfa_password_ready',
-        1
-    );
-}
-
-add_action(
-    'after_password_reset',
-    'jfa_mark_family_password_ready',
-    10,
-    2
-);
-
-
-/**
- * =========================================================
- * LÖSENORDSLÄNK
- * =========================================================
- */
-
-function jfa_create_family_password_link(
-    $user
+    $password
 ) {
 
     if ( ! $user instanceof WP_User ) {
-
-        return new WP_Error(
-            'jfa_invalid_user',
-            __(
-                'Invalid user.',
-                'family-archive'
-            )
-        );
+        return;
     }
 
-
-    $key =
-        get_password_reset_key(
-            $user
-        );
-
-
-    if ( is_wp_error( $key ) ) {
-        return $key;
-    }
-
-
-    return site_url(
-        'wp-login.php?action=rp'
-        . '&key='
-        . rawurlencode( $key )
-        . '&login='
-        . rawurlencode(
-            $user->user_login
-        ),
-        'login'
-    );
-}
-
-
-/**
- * Spara lösenordslänken tillfälligt så att den kan visas
- * efter redirect utan att hamna permanent i databasen.
- */
-function jfa_store_admin_invite_link(
-    $user,
-    $link
-) {
 
     set_transient(
-        'jfa_invite_'
+        'jfa_credentials_'
         . get_current_user_id(),
         array(
-            'user_id' => $user->ID,
-            'name'    => $user->display_name,
-            'login'   => $user->user_login,
-            'email'   => $user->user_email,
-            'link'    => $link,
+            'user_id'  => $user->ID,
+            'name'     => $user->display_name,
+            'login'    => $user->user_login,
+            'email'    => $user->user_email,
+            'password' => $password,
         ),
         10 * MINUTE_IN_SECONDS
     );
 }
+
 
 
 /**
@@ -312,15 +256,13 @@ function jfa_handle_create_family_user() {
 
 
     /*
-     * Kontot behöver ett faktiskt lösenord i WordPress,
-     * men administratören ska aldrig behöva känna till det.
+     * Kontot skapas direkt med ett fungerande lösenord.
+     * Klartexten visas endast som engångsuppgift för
+     * arkivansvarig och lagras därefter bara hashad av
+     * WordPress.
      */
     $random_password =
-        wp_generate_password(
-            32,
-            true,
-            true
-        );
+        jfa_generate_family_password();
 
 
     $user_id =
@@ -354,40 +296,16 @@ function jfa_handle_create_family_user() {
         1
     );
 
-    update_user_meta(
-        $user_id,
-        '_jfa_password_ready',
-        0
-    );
-
-
     $user =
         get_userdata(
             $user_id
         );
 
-
-    $link =
-        jfa_create_family_password_link(
-            $user
-        );
-
-
-    if (
-        is_wp_error(
-            $link
-        )
-    ) {
-        jfa_users_admin_redirect(
-            'created_no_link'
-        );
-    }
-
-
-    jfa_store_admin_invite_link(
+    jfa_store_admin_account_credentials(
         $user,
-        $link
+        $random_password
     );
+
 
 
     jfa_users_admin_redirect(
@@ -403,11 +321,11 @@ add_action(
 
 /**
  * =========================================================
- * SKAPA NY LÖSENORDSLÄNK
+ * GENERERA NYTT LÖSENORD
  * =========================================================
  */
 
-function jfa_handle_generate_family_invite() {
+function jfa_handle_generate_family_password() {
 
     if (
         ! current_user_can(
@@ -443,9 +361,9 @@ function jfa_handle_generate_family_invite() {
 
 
     check_admin_referer(
-        'jfa_generate_invite_'
+        'jfa_generate_password_'
         . $user_id,
-        'jfa_generate_invite_nonce'
+        'jfa_generate_password_nonce'
     );
 
 
@@ -472,46 +390,45 @@ function jfa_handle_generate_family_invite() {
     }
 
 
-    $link =
-        jfa_create_family_password_link(
-            $user
-        );
+    $password =
+        jfa_generate_family_password();
 
 
-    if (
-        is_wp_error(
-            $link
-        )
-    ) {
-        wp_die(
-            esc_html(
-                $link->get_error_message()
-            )
-        );
-    }
-
-
-    update_user_meta(
-        $user->ID,
-        '_jfa_password_ready',
-        0
+    wp_set_password(
+        $password,
+        $user->ID
     );
 
 
-    jfa_store_admin_invite_link(
+    /*
+     * Ett administrativt lösenordsbyte avslutar även
+     * användarens befintliga inloggningssessioner.
+     */
+    if (
+        class_exists(
+            'WP_Session_Tokens'
+        )
+    ) {
+        WP_Session_Tokens::get_instance(
+            $user->ID
+        )->destroy_all();
+    }
+
+
+    jfa_store_admin_account_credentials(
         $user,
-        $link
+        $password
     );
 
 
     jfa_users_admin_redirect(
-        'invite'
+        'password'
     );
 }
 
 add_action(
-    'admin_post_jfa_generate_family_invite',
-    'jfa_handle_generate_family_invite'
+    'admin_post_jfa_generate_family_password',
+    'jfa_handle_generate_family_password'
 );
 
 
@@ -706,17 +623,17 @@ function jfa_users_admin_page() {
         : '';
 
 
-    $invite =
+    $credentials =
         get_transient(
-            'jfa_invite_'
+            'jfa_credentials_'
             . get_current_user_id()
         );
 
 
-    if ( $invite ) {
+    if ( $credentials ) {
 
         delete_transient(
-            'jfa_invite_'
+            'jfa_credentials_'
             . get_current_user_id()
         );
     }
@@ -745,9 +662,16 @@ function jfa_users_admin_page() {
         </h1>
 
 
-        <?php if (
-            $result === 'created'
-            && $invite
+                <?php if (
+            in_array(
+                $result,
+                array(
+                    'created',
+                    'password',
+                ),
+                true
+            )
+            && $credentials
         ) : ?>
 
             <div
@@ -757,10 +681,25 @@ function jfa_users_admin_page() {
                 <p>
                     <strong>
                         <?php
-                        esc_html_e(
-                            'The family account has been created.',
-                            'family-archive'
-                        );
+                        if (
+                            $result === 'password'
+                        ) {
+                            printf(
+                                /* translators: %s: family member name. */
+                                esc_html__(
+                                    'A new password has been generated for %s.',
+                                    'family-archive'
+                                ),
+                                esc_html(
+                                    $credentials['name']
+                                )
+                            );
+                        } else {
+                            esc_html_e(
+                                'The family account has been created.',
+                                'family-archive'
+                            );
+                        }
                         ?>
                     </strong>
                 </p>
@@ -770,81 +709,74 @@ function jfa_users_admin_page() {
                     printf(
                         /* translators: %s: family member name. */
                         esc_html__(
-                            'Send the link below to %s. They can use it to choose their own password.',
+                            'Give these sign-in details to %s. The password is shown only this time.',
                             'family-archive'
                         ),
                         esc_html(
-                            $invite['name']
+                            $credentials['name']
                         )
                     );
                     ?>
                 </p>
 
                 <p>
+                    <strong>
+                        <?php
+                        esc_html_e(
+                            'Username',
+                            'family-archive'
+                        );
+                        ?>
+                    </strong>
+                    <br>
 
                     <input
                         type="text"
                         readonly
-                        class="large-text code"
+                        class="regular-text code"
                         value="<?php
                             echo esc_attr(
-                                $invite['link']
+                                $credentials['login']
                             );
                         ?>"
                         onclick="this.select();"
                     >
-
                 </p>
-
-                <p>
-                    <a
-                        href="<?php
-                            echo esc_url(
-                                $invite['link']
-                            );
-                        ?>"
-                        target="_blank"
-                        rel="noopener"
-                    >
-                        <?php
-                        esc_html_e(
-                            'Test password link',
-                            'family-archive'
-                        );
-                        ?>
-                    </a>
-                </p>
-
-            </div>
-
-
-        <?php elseif (
-            $result === 'invite'
-            && $invite
-        ) : ?>
-
-            <div
-                class="notice notice-success"
-            >
 
                 <p>
                     <strong>
                         <?php
-                        printf(
-                            /* translators: %s: family member name. */
-                            esc_html__(
-                                'A new password link has been created for %s.',
-                                'family-archive'
-                            ),
-                            esc_html(
-                                $invite['name']
-                            )
+                        esc_html_e(
+                            'Password',
+                            'family-archive'
                         );
                         ?>
                     </strong>
+                    <br>
+
+                    <input
+                        type="text"
+                        readonly
+                        class="regular-text code"
+                        value="<?php
+                            echo esc_attr(
+                                $credentials['password']
+                            );
+                        ?>"
+                        onclick="this.select();"
+                    >
                 </p>
 
                 <p>
+                    <strong>
+                        <?php
+                        esc_html_e(
+                            'Sign-in page',
+                            'family-archive'
+                        );
+                        ?>
+                    </strong>
+                    <br>
 
                     <input
                         type="text"
@@ -852,30 +784,54 @@ function jfa_users_admin_page() {
                         class="large-text code"
                         value="<?php
                             echo esc_attr(
-                                $invite['link']
+                                jfa_family_archive_entry_url()
                             );
                         ?>"
                         onclick="this.select();"
                     >
+                </p>
 
+                <p>
+                    <?php
+                    esc_html_e(
+                        'Copy the details now. Family Archive does not keep a readable copy of the password and cannot show it again later.',
+                        'family-archive'
+                    );
+                    ?>
                 </p>
 
             </div>
 
 
         <?php elseif (
-            $result === 'created_no_link'
+            in_array(
+                $result,
+                array(
+                    'created',
+                    'password',
+                ),
+                true
+            )
         ) : ?>
 
             <div
-                class="notice notice-warning"
+                class="notice notice-info is-dismissible"
             >
                 <p>
                     <?php
-                    esc_html_e(
-                        'The account was created, but the password link could not be created. Generate a new link from the account actions below.',
-                        'family-archive'
-                    );
+                    if (
+                        $result === 'password'
+                    ) {
+                        esc_html_e(
+                            'The new password was shown only once and is no longer available. Generate another password if needed.',
+                            'family-archive'
+                        );
+                    } else {
+                        esc_html_e(
+                            'The account was created successfully. The password was shown only once and is no longer available. Generate a new password if needed.',
+                            'family-archive'
+                        );
+                    }
                     ?>
                 </p>
             </div>
@@ -1035,11 +991,6 @@ function jfa_users_admin_page() {
                                 $user->ID
                             );
 
-                        $password_ready =
-                            jfa_user_password_is_ready(
-                                $user->ID
-                            );
-
                         ?>
 
                         <tr>
@@ -1087,17 +1038,6 @@ function jfa_users_admin_page() {
                                         );
                                         ?>
                                     </strong>
-
-                                <?php elseif (
-                                    ! $password_ready
-                                ) : ?>
-
-                                    <?php
-                                    esc_html_e(
-                                        'Waiting for password',
-                                        'family-archive'
-                                    );
-                                    ?>
 
                                 <?php else : ?>
 
@@ -1212,7 +1152,7 @@ function jfa_users_admin_page() {
                                         <input
                                             type="hidden"
                                             name="action"
-                                            value="jfa_generate_family_invite"
+                                            value="jfa_generate_family_password"
                                         >
 
                                         <input
@@ -1227,9 +1167,9 @@ function jfa_users_admin_page() {
 
                                         <?php
                                         wp_nonce_field(
-                                            'jfa_generate_invite_'
+                                            'jfa_generate_password_'
                                             . $user->ID,
-                                            'jfa_generate_invite_nonce'
+                                            'jfa_generate_password_nonce'
                                         );
                                         ?>
 
@@ -1239,7 +1179,7 @@ function jfa_users_admin_page() {
                                         >
                                             <?php
                                             esc_html_e(
-                                                'Generate password link',
+                                                'Generate new password',
                                                 'family-archive'
                                             );
                                             ?>
@@ -1277,7 +1217,7 @@ function jfa_users_admin_page() {
         <p>
             <?php
             esc_html_e(
-                'Enter the person’s details. After the account is created, you will receive a link they can use to choose their own password.',
+                'Enter the person’s details. Family Archive will create the account and generate a password that you can give to them directly.',
                 'family-archive'
             );
             ?>
