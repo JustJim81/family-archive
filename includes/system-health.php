@@ -131,6 +131,45 @@ function jfa_get_system_health_checks() {
 
 
     /*
+     * Genealogy provider
+     */
+    $provider =
+        jfa_get_current_genealogy_provider();
+
+
+    if (
+        ! $provider
+        instanceof JFA_Genealogy_Provider_Interface
+    ) {
+
+        $checks[] = array(
+            'id'      => 'genealogy_provider',
+            'status'  => 'warning',
+            'message' => 'No genealogy provider is available.',
+        );
+
+    } elseif (
+        ! $provider->is_available()
+    ) {
+
+        $checks[] = array(
+            'id'      => 'genealogy_provider',
+            'status'  => 'warning',
+            'message' => 'Genealogy provider is loaded but unavailable.',
+        );
+
+    } else {
+
+        $checks[] = array(
+            'id'      => 'genealogy_provider',
+            'status'  => 'ok',
+            'message' => 'Genealogy provider is available.',
+        );
+    }
+
+
+
+    /*
      * Databasversion
      */
     $installed =
