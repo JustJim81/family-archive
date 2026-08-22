@@ -115,6 +115,33 @@ function jfa_private_storage_strategy() {
 }
 
 
+
+/**
+ * Hämta aktiv storage-provider.
+ *
+ * Första implementationen använder alltid
+ * protected uploads.
+ */
+function jfa_get_private_storage_provider() {
+
+    static $provider = null;
+
+
+    if (
+        $provider instanceof JFA_Protected_Uploads_Storage
+    ) {
+        return $provider;
+    }
+
+
+    $provider =
+        new JFA_Protected_Uploads_Storage();
+
+
+    return $provider;
+}
+
+
 /**
  * Beskrivning av aktiv lagringsstrategi.
  *
