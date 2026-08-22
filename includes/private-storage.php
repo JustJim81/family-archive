@@ -103,23 +103,37 @@ function jfa_private_storage_strategy() {
 /**
  * Hämta aktiv storage-provider.
  *
- * Första implementationen använder alltid
- * protected uploads.
+ * Providern väljs utifrån aktiv lagringsstrategi.
  */
 function jfa_get_private_storage_provider() {
 
     static $provider = null;
 
 
-    if (
-        $provider instanceof JFA_Protected_Uploads_Storage
-    ) {
+    if ( $provider !== null ) {
         return $provider;
     }
 
 
-    $provider =
-        new JFA_Protected_Uploads_Storage();
+    switch (
+        jfa_private_storage_strategy()
+    ) {
+
+        case 'protected_uploads':
+
+            $provider =
+                new JFA_Protected_Uploads_Storage();
+
+            break;
+
+
+        default:
+
+            $provider =
+                new JFA_Protected_Uploads_Storage();
+
+            break;
+    }
 
 
     return $provider;
