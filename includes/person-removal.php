@@ -703,6 +703,17 @@ function jfa_remove_person_from_archive(
                     )
             );
 
+        $source_persistent_id =
+            trim(
+                (string)
+                    (
+                        $link[
+                            'source_persistent_id'
+                        ]
+                        ?? ''
+                    )
+            );
+
 
         if (
             ! $import_source_id
@@ -724,7 +735,8 @@ function jfa_remove_person_from_archive(
         $exclusion =
             jfa_upsert_import_exclusion(
                 $import_source_id,
-                $source_person_id
+                $source_person_id,
+                $source_persistent_id
             );
 
 

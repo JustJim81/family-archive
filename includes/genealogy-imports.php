@@ -906,6 +906,67 @@ function jfa_get_import_exclusion_by_key(
 }
 
 
+
+/**
+ * Hämta en exclusion via persistent source identity.
+ *
+ * Används när GEDCOM XREF har ändrats men den
+ * importerade personen fortfarande är samma källa.
+ */
+function jfa_get_import_exclusion_by_persistent_id(
+    $import_source_id,
+    $source_persistent_id
+) {
+
+    global $wpdb;
+
+
+    $import_source_id =
+        absint(
+            $import_source_id
+        );
+
+
+    $source_persistent_id =
+        trim(
+            (string) $source_persistent_id
+        );
+
+
+    if (
+        ! $import_source_id
+        || $source_persistent_id === ''
+    ) {
+        return null;
+    }
+
+
+    $table =
+        jfa_import_exclusions_table_name();
+
+
+    $row =
+        $wpdb->get_row(
+            $wpdb->prepare(
+                "SELECT *
+                 FROM {$table}
+                 WHERE import_source_id = %d
+                   AND source_persistent_id = %s
+                 LIMIT 1",
+                $import_source_id,
+                $source_persistent_id
+            ),
+            ARRAY_A
+        );
+
+
+    return is_array( $row )
+        ? $row
+        : null;
+}
+
+
+
 /**
  * Hämta en exclusion via importkälla + person-ID.
  */
@@ -974,7 +1035,8 @@ function jfa_get_import_exclusion(
  */
 function jfa_upsert_import_exclusion(
     $import_source_id,
-    $source_person_id
+    $source_person_id,
+    $source_persistent_id = ''
 ) {
 
     global $wpdb;
@@ -988,6 +1050,11 @@ function jfa_upsert_import_exclusion(
     $source_person_id =
         trim(
             (string) $source_person_id
+        );
+
+    $source_persistent_id =
+        trim(
+            (string) $source_persistent_id
         );
 
 
@@ -1100,6 +1167,9 @@ function jfa_upsert_import_exclusion(
                     'source_person_id' =>
                         $source_person_id,
 
+                    'source_persistent_id' =>
+                        $source_persistent_id,
+
                     'updated_at' =>
                         $now,
                 ),
@@ -1110,6 +1180,7 @@ function jfa_upsert_import_exclusion(
                         ),
                 ),
                 array(
+                    '%s',
                     '%s',
                     '%s',
                 ),
@@ -1153,6 +1224,9 @@ function jfa_upsert_import_exclusion(
                 'source_person_id' =>
                     $source_person_id,
 
+                'source_persistent_id' =>
+                    $source_persistent_id,
+
                 'source_key' =>
                     $source_key,
 
@@ -1165,6 +1239,7 @@ function jfa_upsert_import_exclusion(
             array(
                 '%s',
                 '%d',
+                '%s',
                 '%s',
                 '%s',
                 '%s',
@@ -1350,11 +1425,51 @@ function jfa_gedcom_filter_import_exclusions(
                 : '';
 
 
-        $is_excluded =
+        $exclusion =
             $source_key !== ''
-            && jfa_get_import_exclusion_by_key(
-                $source_key
-            );
+                ? jfa_get_import_exclusion_by_key(
+                    $source_key
+                )
+                : null;
+
+
+        /*
+         * Om XREF har ändrats försöker vi hitta samma
+         * source identity via persistent identity.
+         */
+        if (
+            ! $exclusion
+        ) {
+
+            $source_persistent_id =
+                trim(
+                    (string)
+                        (
+                            $person[
+                                'persistent_id'
+                            ]
+                            ?? ''
+                        )
+                );
+
+
+            if (
+                $source_persistent_id !== ''
+            ) {
+
+                $exclusion =
+                    jfa_get_import_exclusion_by_persistent_id(
+                        absint(
+                            $source['id']
+                        ),
+                        $source_persistent_id
+                    );
+            }
+        }
+
+
+        $is_excluded =
+            (bool) $exclusion;
 
 
         if ( $is_excluded ) {

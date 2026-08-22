@@ -851,6 +851,98 @@ function jfa_upgrade_to_db_version_16() {
 
 
 /**
+ * DB17:
+ *
+ * Lägg till persistent identity för import exclusions.
+ *
+ * Exclusions har tidigare bara varit bundna
+ * till source_person_id/XREF. Den nya kolumnen
+ * möjliggör framtida skydd även när GEDCOM XREF
+ * ändras men persistent identity består.
+ */
+function jfa_upgrade_to_db_version_17() {
+
+    global $wpdb;
+
+
+    $exclusions =
+        jfa_import_exclusions_table_name();
+
+
+    $column =
+        $wpdb->get_var(
+            "SHOW COLUMNS
+             FROM {$exclusions}
+             LIKE 'source_persistent_id'"
+        );
+
+
+    if ( ! $column ) {
+
+        $result =
+            $wpdb->query(
+                "ALTER TABLE {$exclusions}
+                 ADD COLUMN source_persistent_id
+                     varchar(191) NOT NULL DEFAULT ''
+                     AFTER source_person_id"
+            );
+
+
+        if ( $result === false ) {
+
+            return new WP_Error(
+                'jfa_db17_exclusion_persistent_column_failed',
+                sprintf(
+                    __(
+                        'The persistent exclusion identity column could not be installed: %s',
+                        'family-archive'
+                    ),
+                    $wpdb->last_error
+                )
+            );
+        }
+    }
+
+
+    $index =
+        $wpdb->get_var(
+            "SHOW INDEX
+             FROM {$exclusions}
+             WHERE Key_name = 'source_persistent'"
+        );
+
+
+    if ( ! $index ) {
+
+        $result =
+            $wpdb->query(
+                "ALTER TABLE {$exclusions}
+                 ADD KEY source_persistent
+                     (import_source_id,source_persistent_id)"
+            );
+
+
+        if ( $result === false ) {
+
+            return new WP_Error(
+                'jfa_db17_exclusion_persistent_index_failed',
+                sprintf(
+                    __(
+                        'The persistent exclusion identity index could not be installed: %s',
+                        'family-archive'
+                    ),
+                    $wpdb->last_error
+                )
+            );
+        }
+    }
+
+
+    return true;
+}
+
+
+/**
  * Kör nödvändiga datamigreringar.
  */
 function jfa_run_upgrades(
@@ -1087,6 +1179,28 @@ function jfa_run_upgrades(
 
         $upgrade_result =
             jfa_upgrade_to_db_version_16();
+
+
+        if (
+            is_wp_error(
+                $upgrade_result
+            )
+        ) {
+            return $upgrade_result;
+        }
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '17',
+            '<'
+        )
+    ) {
+
+        $upgrade_result =
+            jfa_upgrade_to_db_version_17();
 
 
         if (
