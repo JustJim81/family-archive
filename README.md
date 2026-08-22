@@ -15,8 +15,13 @@ Current release candidate:
 
     0.4.0-rc1
 
+Current development branch:
+
+    0.5.0-dev
+
 The first public release is being prepared and has not yet been declared
-stable.
+stable. The main branch may contain development changes newer than the
+current release candidate.
 
 ## Features
 
