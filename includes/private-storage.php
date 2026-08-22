@@ -133,22 +133,11 @@ function jfa_get_private_storage_provider() {
  */
 function jfa_private_storage_description() {
 
-    switch (
-        jfa_private_storage_strategy()
-    ) {
+    $provider =
+        jfa_get_private_storage_provider();
 
-        case 'protected_uploads':
-            return __(
-                'Protected WordPress uploads',
-                'family-archive'
-            );
 
-        default:
-            return __(
-                'Unknown private storage strategy',
-                'family-archive'
-            );
-    }
+    return $provider->get_description();
 }
 
 

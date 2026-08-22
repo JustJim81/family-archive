@@ -75,6 +75,16 @@ class JFA_Protected_Uploads_Storage {
 
 
     /**
+     * Mänsklig beskrivning av storage-providern.
+     */
+    public function get_description() {
+
+        return 'Protected WordPress uploads';
+    }
+
+
+
+    /**
      * Provider-ID.
      */
     public function get_id() {
