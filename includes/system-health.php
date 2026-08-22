@@ -86,37 +86,37 @@ function jfa_get_system_health_checks() {
 
 
     /*
-     * WordPress uploads
+     * Active storage location
      */
-    $uploads =
-        wp_get_upload_dir();
+    $storage_root =
+        jfa_get_private_storage_provider()->get_root();
 
 
     if (
         empty(
-            $uploads['basedir']
+            $storage_root
         )
         || ! is_dir(
-            $uploads['basedir']
+            $storage_root
         )
     ) {
 
         $checks[] = array(
             'id'      => 'uploads',
             'status'  => 'error',
-            'message' => 'WordPress uploads directory is missing.',
+            'message' => 'Private storage directory is missing.',
         );
 
     } elseif (
         ! is_writable(
-            $uploads['basedir']
+            $storage_root
         )
     ) {
 
         $checks[] = array(
             'id'      => 'uploads',
             'status'  => 'warning',
-            'message' => 'WordPress uploads directory is not writable.',
+            'message' => 'Private storage directory is not writable.',
         );
 
     } else {
@@ -124,7 +124,7 @@ function jfa_get_system_health_checks() {
         $checks[] = array(
             'id'      => 'uploads',
             'status'  => 'ok',
-            'message' => 'WordPress uploads directory is available.',
+            'message' => 'Private storage directory is available.',
         );
     }
 
