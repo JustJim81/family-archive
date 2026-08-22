@@ -540,6 +540,92 @@ function jfa_gedcom_build_import_plan(
             'matched-source-link';
 
 
+        /*
+         * Ett befintligt XREF får inte tyst byta
+         * persistent identitet.
+         *
+         * Om både JFA:s source link och den inkommande
+         * GEDCOM-posten har en persistent identitet måste
+         * de beskriva samma person.
+         */
+        if (
+            $link
+            && $persistent_id !== ''
+        ) {
+
+            $stored_persistent_id =
+                trim(
+                    (string)
+                        (
+                            $link[
+                                'source_persistent_id'
+                            ]
+                            ?? ''
+                        )
+                );
+
+
+            if (
+                $stored_persistent_id !== ''
+                && $stored_persistent_id
+                    !== $persistent_id
+            ) {
+
+                $people_conflict++;
+
+                $warnings[] =
+                    array(
+                        'code' =>
+                            'persistent-id-mismatch',
+
+                        'xref' =>
+                            $xref,
+
+                        'persistent_id' =>
+                            $persistent_id,
+
+                        'stored_persistent_id' =>
+                            $stored_persistent_id,
+
+                        'message' =>
+                            'The GEDCOM xref matches an existing source link, but its persistent identity has changed.',
+                    );
+
+                $people_plan[] =
+                    array(
+                        'xref' =>
+                            $xref,
+
+                        'name' =>
+                            (string)
+                                (
+                                    $person['name']
+                                    ?? ''
+                                ),
+
+                        'action' =>
+                            'conflict',
+
+                        'reason' =>
+                            'persistent-id-mismatch',
+
+                        'person_post_id' =>
+                            absint(
+                                $link[
+                                    'person_post_id'
+                                ]
+                                ?? 0
+                            ),
+
+                        'source_key' =>
+                            $source_key,
+                    );
+
+                continue;
+            }
+        }
+
+
         if (
             ! $link
             && $source

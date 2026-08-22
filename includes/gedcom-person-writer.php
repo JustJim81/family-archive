@@ -288,6 +288,48 @@ function jfa_gedcom_upsert_person(
         );
 
 
+    /*
+     * XREF-matchning är den primära importidentiteten,
+     * men ett redan känt XREF får aldrig tyst byta
+     * persistent GEDCOM-identitet.
+     *
+     * Det skulle kunna koppla samma JFA-person till en
+     * helt annan person i källträdet.
+     */
+    if (
+        $link
+        && $persistent_id !== ''
+    ) {
+
+        $stored_persistent_id =
+            trim(
+                (string)
+                    (
+                        $link[
+                            'source_persistent_id'
+                        ]
+                        ?? ''
+                    )
+            );
+
+
+        if (
+            $stored_persistent_id !== ''
+            && $stored_persistent_id
+                !== $persistent_id
+        ) {
+
+            return new WP_Error(
+                'jfa_gedcom_person_persistent_mismatch',
+                __(
+                    'The GEDCOM xref matches an existing person, but its persistent identity has changed.',
+                    'family-archive'
+                )
+            );
+        }
+    }
+
+
     if (
         ! $link
         && $persistent_id !== ''
