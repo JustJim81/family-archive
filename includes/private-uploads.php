@@ -450,7 +450,7 @@ function jfa_private_upload_protection_admin_notice() {
                     $detail === 'http_request_failed'
                 ) {
                     esc_html_e(
-                        'Family Archive could not run the direct-access check.',
+                        'Automatic private storage verification could not be completed.',
                         'family-archive'
                     );
 
@@ -480,7 +480,7 @@ function jfa_private_upload_protection_admin_notice() {
                 $detail === 'http_request_failed'
             ) {
                 esc_html_e(
-                    'The server could not reach the site URL needed for the automatic direct-access test. This does not mean that the private files are exposed, but Family Archive cannot confirm the protection automatically from this server.',
+                    'The server did not allow the automatic direct-access test to complete. This does not mean that private files are exposed, but Family Archive could not verify the protection automatically from this server.',
                     'family-archive'
                 );
 
