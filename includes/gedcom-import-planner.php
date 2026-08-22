@@ -282,6 +282,10 @@ function jfa_gedcom_build_import_plan(
         array();
 
 
+    $seen_persistent_ids =
+        array();
+
+
     foreach (
         $excluded_people
         as $person
@@ -441,6 +445,79 @@ function jfa_gedcom_build_import_plan(
             true;
 
 
+        $persistent_id =
+            trim(
+                (string)
+                    (
+                        $person[
+                            'persistent_id'
+                        ]
+                        ?? ''
+                    )
+            );
+
+
+        if (
+            $persistent_id !== ''
+            && isset(
+                $seen_persistent_ids[
+                    $persistent_id
+                ]
+            )
+        ) {
+
+            $people_conflict++;
+
+            $warnings[] =
+                array(
+                    'code' =>
+                        'duplicate-persistent-id',
+
+                    'xref' =>
+                        $xref,
+
+                    'persistent_id' =>
+                        $persistent_id,
+
+                    'message' =>
+                        'The GEDCOM contains the same persistent person identity more than once.',
+                );
+
+            $people_plan[] =
+                array(
+                    'xref' =>
+                        $xref,
+
+                    'name' =>
+                        (string)
+                            (
+                                $person['name']
+                                ?? ''
+                            ),
+
+                    'action' =>
+                        'conflict',
+
+                    'reason' =>
+                        'duplicate-persistent-id',
+
+                    'person_post_id' =>
+                        0,
+                );
+
+            continue;
+        }
+
+
+        if ( $persistent_id !== '' ) {
+
+            $seen_persistent_ids[
+                $persistent_id
+            ] =
+                true;
+        }
+
+
         $source_key =
             jfa_import_person_source_key(
                 $native_import_source_id,
@@ -458,6 +535,92 @@ function jfa_gedcom_build_import_plan(
                     $source_key
                 )
                 : null;
+
+        $match_reason =
+            'matched-source-link';
+
+
+        if (
+            ! $link
+            && $source
+            && $persistent_id !== ''
+        ) {
+
+            $persistent_links =
+                jfa_get_person_source_links_by_persistent_id(
+                    absint(
+                        $source['id']
+                        ?? 0
+                    ),
+                    $persistent_id
+                );
+
+
+            if (
+                count(
+                    $persistent_links
+                ) > 1
+            ) {
+
+                $people_conflict++;
+
+                $warnings[] =
+                    array(
+                        'code' =>
+                            'ambiguous-persistent-id',
+
+                        'xref' =>
+                            $xref,
+
+                        'persistent_id' =>
+                            $persistent_id,
+
+                        'message' =>
+                            'The persistent source identity matches more than one existing JFA source link.',
+                    );
+
+                $people_plan[] =
+                    array(
+                        'xref' =>
+                            $xref,
+
+                        'name' =>
+                            (string)
+                                (
+                                    $person['name']
+                                    ?? ''
+                                ),
+
+                        'action' =>
+                            'conflict',
+
+                        'reason' =>
+                            'ambiguous-persistent-id',
+
+                        'person_post_id' =>
+                            0,
+
+                        'source_key' =>
+                            $source_key,
+                    );
+
+                continue;
+            }
+
+
+            if (
+                count(
+                    $persistent_links
+                ) === 1
+            ) {
+
+                $link =
+                    $persistent_links[0];
+
+                $match_reason =
+                    'matched-persistent-id';
+            }
+        }
 
 
         if ( ! $link ) {
@@ -576,7 +739,7 @@ function jfa_gedcom_build_import_plan(
                     'update',
 
                 'reason' =>
-                    'matched-source-link',
+                    $match_reason,
 
                 'person_post_id' =>
                     $post_id,

@@ -532,6 +532,325 @@ function jfa_upgrade_to_db_version_15() {
 
 
 /**
+ * Upgrade till dataversion 16.
+ *
+ * Inför persistent extern importidentitet för GEDCOM-
+ * personer och familjer.
+ *
+ * Befintliga DB15-rader backfillas från _UID i den
+ * source_raw som redan sparats av importlagret.
+ */
+function jfa_upgrade_to_db_version_16() {
+
+    global $wpdb;
+
+
+    $links =
+        jfa_person_source_links_table_name();
+
+    $families =
+        jfa_native_families_table_name();
+
+
+    /*
+     * -----------------------------------------------------
+     * PERSON SOURCE LINKS
+     * -----------------------------------------------------
+     */
+
+    $person_column =
+        $wpdb->get_var(
+            "SHOW COLUMNS
+             FROM {$links}
+             LIKE 'source_persistent_id'"
+        );
+
+
+    if ( ! $person_column ) {
+
+        $result =
+            $wpdb->query(
+                "ALTER TABLE {$links}
+                 ADD COLUMN source_persistent_id
+                     varchar(191) NOT NULL DEFAULT ''
+                     AFTER source_person_id"
+            );
+
+
+        if ( $result === false ) {
+
+            return new WP_Error(
+                'jfa_db16_person_persistent_column_failed',
+                sprintf(
+                    __(
+                        'The persistent person identity column could not be installed: %s',
+                        'family-archive'
+                    ),
+                    $wpdb->last_error
+                )
+            );
+        }
+    }
+
+
+    $person_index =
+        $wpdb->get_var(
+            "SHOW INDEX
+             FROM {$links}
+             WHERE Key_name = 'source_persistent'"
+        );
+
+
+    if ( ! $person_index ) {
+
+        $result =
+            $wpdb->query(
+                "ALTER TABLE {$links}
+                 ADD KEY source_persistent
+                     (import_source_id,source_persistent_id)"
+            );
+
+
+        if ( $result === false ) {
+
+            return new WP_Error(
+                'jfa_db16_person_persistent_index_failed',
+                sprintf(
+                    __(
+                        'The persistent person identity index could not be installed: %s',
+                        'family-archive'
+                    ),
+                    $wpdb->last_error
+                )
+            );
+        }
+    }
+
+
+    /*
+     * -----------------------------------------------------
+     * NATIVE FAMILIES
+     * -----------------------------------------------------
+     */
+
+    $family_column =
+        $wpdb->get_var(
+            "SHOW COLUMNS
+             FROM {$families}
+             LIKE 'source_persistent_id'"
+        );
+
+
+    if ( ! $family_column ) {
+
+        $result =
+            $wpdb->query(
+                "ALTER TABLE {$families}
+                 ADD COLUMN source_persistent_id
+                     varchar(191) NOT NULL DEFAULT ''
+                     AFTER source_family_id"
+            );
+
+
+        if ( $result === false ) {
+
+            return new WP_Error(
+                'jfa_db16_family_persistent_column_failed',
+                sprintf(
+                    __(
+                        'The persistent family identity column could not be installed: %s',
+                        'family-archive'
+                    ),
+                    $wpdb->last_error
+                )
+            );
+        }
+    }
+
+
+    $family_index =
+        $wpdb->get_var(
+            "SHOW INDEX
+             FROM {$families}
+             WHERE Key_name = 'source_persistent'"
+        );
+
+
+    if ( ! $family_index ) {
+
+        $result =
+            $wpdb->query(
+                "ALTER TABLE {$families}
+                 ADD KEY source_persistent
+                     (source_provider,source_tree_id,source_persistent_id)"
+            );
+
+
+        if ( $result === false ) {
+
+            return new WP_Error(
+                'jfa_db16_family_persistent_index_failed',
+                sprintf(
+                    __(
+                        'The persistent family identity index could not be installed: %s',
+                        'family-archive'
+                    ),
+                    $wpdb->last_error
+                )
+            );
+        }
+    }
+
+
+    /*
+     * -----------------------------------------------------
+     * BACKFILL PERSONER
+     * -----------------------------------------------------
+     */
+
+    $person_rows =
+        $wpdb->get_results(
+            "SELECT id, source_raw
+             FROM {$links}
+             WHERE source_persistent_id = ''
+               AND source_raw IS NOT NULL
+               AND source_raw <> ''
+             ORDER BY id ASC",
+            ARRAY_A
+        );
+
+
+    foreach ( $person_rows as $row ) {
+
+        $persistent_id =
+            jfa_import_source_raw_child_value(
+                $row['source_raw']
+                ?? '',
+                '_UID'
+            );
+
+
+        if ( $persistent_id === '' ) {
+            continue;
+        }
+
+
+        $updated =
+            $wpdb->update(
+                $links,
+                array(
+                    'source_persistent_id' =>
+                        $persistent_id,
+                ),
+                array(
+                    'id' =>
+                        absint(
+                            $row['id']
+                            ?? 0
+                        ),
+                ),
+                array(
+                    '%s',
+                ),
+                array(
+                    '%d',
+                )
+            );
+
+
+        if ( $updated === false ) {
+
+            return new WP_Error(
+                'jfa_db16_person_persistent_backfill_failed',
+                sprintf(
+                    __(
+                        'Existing persistent person identities could not be migrated: %s',
+                        'family-archive'
+                    ),
+                    $wpdb->last_error
+                )
+            );
+        }
+    }
+
+
+    /*
+     * -----------------------------------------------------
+     * BACKFILL FAMILJER
+     * -----------------------------------------------------
+     */
+
+    $family_rows =
+        $wpdb->get_results(
+            "SELECT id, source_raw
+             FROM {$families}
+             WHERE source_persistent_id = ''
+               AND source_raw IS NOT NULL
+               AND source_raw <> ''
+             ORDER BY id ASC",
+            ARRAY_A
+        );
+
+
+    foreach ( $family_rows as $row ) {
+
+        $persistent_id =
+            jfa_import_source_raw_child_value(
+                $row['source_raw']
+                ?? '',
+                '_UID'
+            );
+
+
+        if ( $persistent_id === '' ) {
+            continue;
+        }
+
+
+        $updated =
+            $wpdb->update(
+                $families,
+                array(
+                    'source_persistent_id' =>
+                        $persistent_id,
+                ),
+                array(
+                    'id' =>
+                        absint(
+                            $row['id']
+                            ?? 0
+                        ),
+                ),
+                array(
+                    '%s',
+                ),
+                array(
+                    '%d',
+                )
+            );
+
+
+        if ( $updated === false ) {
+
+            return new WP_Error(
+                'jfa_db16_family_persistent_backfill_failed',
+                sprintf(
+                    __(
+                        'Existing persistent family identities could not be migrated: %s',
+                        'family-archive'
+                    ),
+                    $wpdb->last_error
+                )
+            );
+        }
+    }
+
+
+    return true;
+}
+
+
+/**
  * Kör nödvändiga datamigreringar.
  */
 function jfa_run_upgrades(
@@ -746,6 +1065,28 @@ function jfa_run_upgrades(
 
         $upgrade_result =
             jfa_upgrade_to_db_version_15();
+
+
+        if (
+            is_wp_error(
+                $upgrade_result
+            )
+        ) {
+            return $upgrade_result;
+        }
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '16',
+            '<'
+        )
+    ) {
+
+        $upgrade_result =
+            jfa_upgrade_to_db_version_16();
 
 
         if (

@@ -612,6 +612,14 @@ function jfa_gedcom_normalize_person_record(
                     )
             ),
 
+        'persistent_id' =>
+            trim(
+                jfa_gedcom_normalizer_child_value(
+                    $record,
+                    '_UID'
+                )
+            ),
+
         'name' =>
             (string)
                 (
@@ -955,6 +963,14 @@ function jfa_gedcom_normalize_family_record(
                         $record['xref']
                         ?? ''
                     )
+            ),
+
+        'persistent_id' =>
+            trim(
+                jfa_gedcom_normalizer_child_value(
+                    $record,
+                    '_UID'
+                )
             ),
 
         'partners' =>

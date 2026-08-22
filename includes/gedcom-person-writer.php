@@ -251,6 +251,18 @@ function jfa_gedcom_upsert_person(
     }
 
 
+    $persistent_id =
+        trim(
+            (string)
+                (
+                    $person[
+                        'persistent_id'
+                    ]
+                    ?? ''
+                )
+        );
+
+
     $source_key =
         jfa_gedcom_person_source_key(
             $source,
@@ -274,6 +286,59 @@ function jfa_gedcom_upsert_person(
         jfa_get_person_source_link_by_key(
             $source_key
         );
+
+
+    if (
+        ! $link
+        && $persistent_id !== ''
+    ) {
+
+        $persistent_links =
+            jfa_get_person_source_links_by_persistent_id(
+                $import_source_id,
+                $persistent_id
+            );
+
+
+        if (
+            count(
+                $persistent_links
+            ) > 1
+        ) {
+
+            return new WP_Error(
+                'jfa_gedcom_person_persistent_ambiguous',
+                __(
+                    'The persistent GEDCOM identity matches more than one existing source link.',
+                    'family-archive'
+                )
+            );
+        }
+
+
+        if (
+            count(
+                $persistent_links
+            ) === 1
+        ) {
+
+            $link =
+                jfa_rekey_person_source_link(
+                    $persistent_links[0],
+                    $xref,
+                    $persistent_id
+                );
+
+
+            if (
+                is_wp_error(
+                    $link
+                )
+            ) {
+                return $link;
+            }
+        }
+    }
 
 
     $created =
@@ -451,6 +516,36 @@ function jfa_gedcom_upsert_person(
 
 
         return $saved_link;
+    }
+
+
+    if (
+        $persistent_id !== ''
+        && ! jfa_set_person_source_link_persistent_id(
+            absint(
+                $saved_link['id']
+                ?? 0
+            ),
+            $persistent_id
+        )
+    ) {
+
+        if ( $created ) {
+
+            wp_delete_post(
+                $post_id,
+                true
+            );
+        }
+
+
+        return new WP_Error(
+            'jfa_gedcom_person_persistent_id_save_failed',
+            __(
+                'The persistent GEDCOM person identity could not be saved.',
+                'family-archive'
+            )
+        );
     }
 
 

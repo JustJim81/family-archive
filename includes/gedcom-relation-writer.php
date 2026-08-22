@@ -538,7 +538,11 @@ function jfa_gedcom_sync_relations(
                 $family[
                     'source_raw'
                 ]
-                ?? $family
+                ?? $family,
+                $family[
+                    'persistent_id'
+                ]
+                ?? ''
             );
 
 
