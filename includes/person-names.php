@@ -2398,3 +2398,210 @@ function jfa_mark_imported_person_names_inactive_for_source(
         $result
     );
 }
+
+
+
+/**
+ * Migrera importerade namnposter när personens externa
+ * identitet/XREF ändras men JFA-personen är densamma.
+ */
+function jfa_rekey_imported_person_names_source_identity(
+    $person_post_id,
+    $provider_id,
+    $tree_id,
+    $old_external_person_id,
+    $new_external_person_id
+) {
+
+    global $wpdb;
+
+
+    $person_post_id =
+        absint(
+            $person_post_id
+        );
+
+    $provider_id =
+        sanitize_key(
+            (string) $provider_id
+        );
+
+    $tree_id =
+        trim(
+            (string) $tree_id
+        );
+
+    $old_external_person_id =
+        trim(
+            (string)
+                $old_external_person_id
+        );
+
+    $new_external_person_id =
+        trim(
+            (string)
+                $new_external_person_id
+        );
+
+
+    if (
+        ! $person_post_id
+        || $provider_id === ''
+        || $tree_id === ''
+        || $old_external_person_id === ''
+        || $new_external_person_id === ''
+        || $old_external_person_id ===
+            $new_external_person_id
+    ) {
+        return true;
+    }
+
+
+    $table =
+        jfa_person_names_table_name();
+
+
+    $rows =
+        $wpdb->get_results(
+            $wpdb->prepare(
+                "SELECT id, source_name_id
+                 FROM {$table}
+                 WHERE person_post_id = %d
+                   AND source_provider = %s
+                   AND source_tree_id = %s
+                   AND source_person_id = %s
+                   AND is_curated = 0
+                 ORDER BY id ASC",
+                $person_post_id,
+                $provider_id,
+                $tree_id,
+                $old_external_person_id
+            ),
+            ARRAY_A
+        );
+
+
+    foreach ( $rows as $row ) {
+
+        $row_id =
+            absint(
+                $row['id']
+                ?? 0
+            );
+
+        $external_name_id =
+            trim(
+                (string)
+                    (
+                        $row['source_name_id']
+                        ?? ''
+                    )
+            );
+
+
+        if (
+            ! $row_id
+            || $external_name_id === ''
+        ) {
+            continue;
+        }
+
+
+        $new_source_key =
+            jfa_person_name_source_key(
+                $provider_id,
+                $tree_id,
+                $new_external_person_id,
+                $external_name_id
+            );
+
+
+        if ( $new_source_key === '' ) {
+
+            return new WP_Error(
+                'jfa_person_name_rekey_key_failed',
+                __(
+                    'The imported name identity could not be migrated.',
+                    'family-archive'
+                )
+            );
+        }
+
+
+        $conflict_id =
+            absint(
+                $wpdb->get_var(
+                    $wpdb->prepare(
+                        "SELECT id
+                         FROM {$table}
+                         WHERE source_key = %s
+                           AND id <> %d
+                         LIMIT 1",
+                        $new_source_key,
+                        $row_id
+                    )
+                )
+            );
+
+
+        if ( $conflict_id ) {
+
+            return new WP_Error(
+                'jfa_person_name_rekey_conflict',
+                __(
+                    'The new imported name identity already exists.',
+                    'family-archive'
+                )
+            );
+        }
+
+
+        $updated =
+            $wpdb->update(
+                $table,
+                array(
+                    'source_person_id' =>
+                        $new_external_person_id,
+
+                    'source_key' =>
+                        $new_source_key,
+
+                    'updated_at' =>
+                        current_time(
+                            'mysql',
+                            true
+                        ),
+                ),
+                array(
+                    'id' =>
+                        $row_id,
+                ),
+                array(
+                    '%s',
+                    '%s',
+                    '%s',
+                ),
+                array(
+                    '%d',
+                )
+            );
+
+
+        if ( $updated === false ) {
+
+            return new WP_Error(
+                'jfa_person_name_rekey_failed',
+                sprintf(
+                    __(
+                        'The imported name identity could not be migrated: %s',
+                        'family-archive'
+                    ),
+                    $wpdb->last_error
+                )
+            );
+        }
+    }
+
+
+    return true;
+}

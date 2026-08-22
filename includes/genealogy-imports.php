@@ -207,6 +207,7 @@ function jfa_install_genealogy_import_tables() {
         person_post_id bigint(20) unsigned NOT NULL,
         import_source_id bigint(20) unsigned NOT NULL,
         source_person_id varchar(191) NOT NULL DEFAULT '',
+        source_persistent_id varchar(191) NOT NULL DEFAULT '',
         source_key char(64) NOT NULL,
         source_active tinyint(1) NOT NULL DEFAULT 1,
         source_raw longtext NULL,
@@ -217,7 +218,8 @@ function jfa_install_genealogy_import_tables() {
         UNIQUE KEY source_key (source_key),
         KEY person_post_id (person_post_id),
         KEY import_source_id (import_source_id),
-        KEY source_person (import_source_id,source_person_id)
+        KEY source_person (import_source_id,source_person_id),
+        KEY source_persistent (import_source_id,source_persistent_id)
     ) {$charset_collate};";
 
     dbDelta( $sql );
@@ -326,6 +328,446 @@ function jfa_import_person_source_key(
         $native_import_source_id
         . '|'
         . $source_person_id
+    );
+}
+
+
+/**
+ * Läs ett direkt child-värde ur importerad source_raw.
+ *
+ * Används bland annat för GEDCOM _UID.
+ */
+function jfa_import_source_raw_child_value(
+    $source_raw,
+    $tag
+) {
+
+    $tag =
+        trim(
+            (string) $tag
+        );
+
+
+    if ( $tag === '' ) {
+        return '';
+    }
+
+
+    if ( is_string( $source_raw ) ) {
+
+        $decoded =
+            json_decode(
+                $source_raw,
+                true
+            );
+
+
+        if ( is_array( $decoded ) ) {
+            $source_raw = $decoded;
+        }
+    }
+
+
+    if ( ! is_array( $source_raw ) ) {
+        return '';
+    }
+
+
+    foreach (
+        (array)
+            (
+                $source_raw['children']
+                ?? array()
+            )
+        as $child
+    ) {
+
+        if ( ! is_array( $child ) ) {
+            continue;
+        }
+
+
+        if (
+            strtoupper(
+                trim(
+                    (string)
+                        (
+                            $child['tag']
+                            ?? ''
+                        )
+                )
+            )
+            !== strtoupper( $tag )
+        ) {
+            continue;
+        }
+
+
+        return trim(
+            (string)
+                (
+                    $child['value']
+                    ?? ''
+                )
+        );
+    }
+
+
+    return '';
+}
+
+
+/**
+ * Hämta person-source-links via persistent extern
+ * identitet inom en specifik importkälla.
+ *
+ * Flera rader returneras uttryckligen. Anroparen måste
+ * behandla flera träffar som konflikt och får aldrig gissa.
+ */
+function jfa_get_person_source_links_by_persistent_id(
+    $import_source_id,
+    $source_persistent_id
+) {
+
+    global $wpdb;
+
+
+    $import_source_id =
+        absint(
+            $import_source_id
+        );
+
+    $source_persistent_id =
+        trim(
+            (string)
+                $source_persistent_id
+        );
+
+
+    if (
+        ! $import_source_id
+        || $source_persistent_id === ''
+    ) {
+        return array();
+    }
+
+
+    $table =
+        jfa_person_source_links_table_name();
+
+
+    return $wpdb->get_results(
+        $wpdb->prepare(
+            "SELECT *
+             FROM {$table}
+             WHERE import_source_id = %d
+               AND source_persistent_id = %s
+             ORDER BY id ASC",
+            $import_source_id,
+            $source_persistent_id
+        ),
+        ARRAY_A
+    );
+}
+
+
+/**
+ * Spara persistent extern identitet på en person-source-link.
+ */
+function jfa_set_person_source_link_persistent_id(
+    $link_id,
+    $source_persistent_id
+) {
+
+    global $wpdb;
+
+
+    $link_id =
+        absint(
+            $link_id
+        );
+
+    $source_persistent_id =
+        trim(
+            (string)
+                $source_persistent_id
+        );
+
+
+    if (
+        ! $link_id
+        || $source_persistent_id === ''
+    ) {
+        return false;
+    }
+
+
+    $table =
+        jfa_person_source_links_table_name();
+
+
+    return $wpdb->update(
+        $table,
+        array(
+            'source_persistent_id' =>
+                $source_persistent_id,
+
+            'updated_at' =>
+                current_time(
+                    'mysql',
+                    true
+                ),
+        ),
+        array(
+            'id' =>
+                $link_id,
+        ),
+        array(
+            '%s',
+            '%s',
+        ),
+        array(
+            '%d',
+        )
+    ) !== false;
+}
+
+
+/**
+ * Återknyt en befintlig source-link till ett nytt
+ * source_person_id/XREF.
+ *
+ * person_post_id och native_link_id bevaras.
+ */
+function jfa_rekey_person_source_link(
+    $link,
+    $new_source_person_id,
+    $source_persistent_id = ''
+) {
+
+    global $wpdb;
+
+
+    if ( ! is_array( $link ) ) {
+
+        return new WP_Error(
+            'jfa_person_source_link_rekey_missing_link',
+            __(
+                'The source link to migrate does not exist.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    $link_id =
+        absint(
+            $link['id']
+            ?? 0
+        );
+
+    $person_post_id =
+        absint(
+            $link['person_post_id']
+            ?? 0
+        );
+
+    $import_source_id =
+        absint(
+            $link['import_source_id']
+            ?? 0
+        );
+
+    $old_source_person_id =
+        trim(
+            (string)
+                (
+                    $link['source_person_id']
+                    ?? ''
+                )
+        );
+
+    $new_source_person_id =
+        trim(
+            (string)
+                $new_source_person_id
+        );
+
+    $source_persistent_id =
+        trim(
+            (string)
+                $source_persistent_id
+        );
+
+
+    if (
+        ! $link_id
+        || ! $person_post_id
+        || ! $import_source_id
+        || $new_source_person_id === ''
+    ) {
+
+        return new WP_Error(
+            'jfa_person_source_link_rekey_invalid',
+            __(
+                'The source link identity could not be migrated.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    $source =
+        jfa_get_import_source_by_id(
+            $import_source_id
+        );
+
+
+    if ( ! $source ) {
+
+        return new WP_Error(
+            'jfa_person_source_link_rekey_missing_source',
+            __(
+                'The import source does not exist.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    $new_source_key =
+        jfa_import_person_source_key(
+            $source[
+                'native_import_source_id'
+            ],
+            $new_source_person_id
+        );
+
+
+    if ( $new_source_key === '' ) {
+
+        return new WP_Error(
+            'jfa_person_source_link_rekey_key_failed',
+            __(
+                'The new source identity could not be created.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    $conflict =
+        jfa_get_person_source_link_by_key(
+            $new_source_key
+        );
+
+
+    if (
+        $conflict
+        && absint(
+            $conflict['id']
+        ) !== $link_id
+    ) {
+
+        return new WP_Error(
+            'jfa_person_source_link_rekey_conflict',
+            __(
+                'The new source identity already belongs to another source link.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    if (
+        $old_source_person_id !== ''
+        && $old_source_person_id !==
+            $new_source_person_id
+    ) {
+
+        $name_result =
+            jfa_rekey_imported_person_names_source_identity(
+                $person_post_id,
+                'gedcom',
+                (string)
+                    $source[
+                        'native_import_source_id'
+                    ],
+                $old_source_person_id,
+                $new_source_person_id
+            );
+
+
+        if (
+            is_wp_error(
+                $name_result
+            )
+        ) {
+            return $name_result;
+        }
+    }
+
+
+    $table =
+        jfa_person_source_links_table_name();
+
+
+    $updated =
+        $wpdb->update(
+            $table,
+            array(
+                'source_person_id' =>
+                    $new_source_person_id,
+
+                'source_persistent_id' =>
+                    $source_persistent_id,
+
+                'source_key' =>
+                    $new_source_key,
+
+                'source_active' =>
+                    1,
+
+                'updated_at' =>
+                    current_time(
+                        'mysql',
+                        true
+                    ),
+            ),
+            array(
+                'id' =>
+                    $link_id,
+            ),
+            array(
+                '%s',
+                '%s',
+                '%s',
+                '%d',
+                '%s',
+            ),
+            array(
+                '%d',
+            )
+        );
+
+
+    if ( $updated === false ) {
+
+        return new WP_Error(
+            'jfa_person_source_link_rekey_failed',
+            sprintf(
+                __(
+                    'The source identity could not be migrated: %s',
+                    'family-archive'
+                ),
+                $wpdb->last_error
+            )
+        );
+    }
+
+
+    return jfa_get_person_source_link_by_key(
+        $new_source_key
     );
 }
 

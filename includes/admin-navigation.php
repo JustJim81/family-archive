@@ -83,6 +83,22 @@ function jfa_register_admin_navigation() {
         'jfa-workflow',
         'jfa_workflow_admin_page'
     );
+
+
+    add_submenu_page(
+        'jfa-admin',
+        __(
+            'System Status',
+            'family-archive'
+        ),
+        __(
+            'System Status',
+            'family-archive'
+        ),
+        'jfa_access_admin',
+        'jfa-system-status',
+        'jfa_system_status_admin_page'
+    );
 }
 
 add_action(

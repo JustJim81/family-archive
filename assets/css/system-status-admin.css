@@ -1,0 +1,15 @@
+.jfa-health-ok td:first-child {
+    border-left: 4px solid #46b450;
+}
+
+.jfa-health-warning td:first-child {
+    border-left: 4px solid #ffb900;
+}
+
+.jfa-health-error td:first-child {
+    border-left: 4px solid #dc3232;
+}
+
+.jfa-health-unknown td:first-child {
+    border-left: 4px solid #999;
+}

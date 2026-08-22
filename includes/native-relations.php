@@ -90,6 +90,7 @@ function jfa_install_native_relation_tables() {
         source_provider varchar(50) NOT NULL DEFAULT '',
         source_tree_id varchar(191) NOT NULL DEFAULT '',
         source_family_id varchar(191) NOT NULL DEFAULT '',
+        source_persistent_id varchar(191) NOT NULL DEFAULT '',
         source_key char(64) DEFAULT NULL,
         source_active tinyint(1) NOT NULL DEFAULT 1,
         source_raw longtext NULL,
@@ -98,7 +99,8 @@ function jfa_install_native_relation_tables() {
         PRIMARY KEY  (id),
         UNIQUE KEY native_family_id (native_family_id),
         UNIQUE KEY source_key (source_key),
-        KEY source_family (source_provider,source_tree_id,source_family_id)
+        KEY source_family (source_provider,source_tree_id,source_family_id),
+        KEY source_persistent (source_provider,source_tree_id,source_persistent_id)
     ) {$charset_collate};";
 
     dbDelta( $sql );
@@ -363,7 +365,8 @@ function jfa_upsert_native_imported_family(
     $provider_id,
     $tree_id,
     $source_family_id,
-    $source_raw = null
+    $source_raw = null,
+    $source_persistent_id = ''
 ) {
 
     global $wpdb;
@@ -378,6 +381,12 @@ function jfa_upsert_native_imported_family(
 
     $source_family_id =
         (string) $source_family_id;
+
+    $source_persistent_id =
+        trim(
+            (string)
+                $source_persistent_id
+        );
 
 
     $source_key =
@@ -410,6 +419,54 @@ function jfa_upsert_native_imported_family(
         );
 
 
+    /*
+     * XREF/source_key är första matchningen.
+     *
+     * Om familjens XREF har ändrats får en unik persistent
+     * extern identitet återknyta samma native familj.
+     */
+    if (
+        ! is_array( $existing )
+        && $source_persistent_id !== ''
+    ) {
+
+        $persistent_matches =
+            $wpdb->get_results(
+                $wpdb->prepare(
+                    "SELECT *
+                     FROM {$table}
+                     WHERE source_provider = %s
+                       AND source_tree_id = %s
+                       AND source_persistent_id = %s
+                     ORDER BY id ASC",
+                    $provider_id,
+                    $tree_id,
+                    $source_persistent_id
+                ),
+                ARRAY_A
+            );
+
+
+        if (
+            count(
+                $persistent_matches
+            ) > 1
+        ) {
+            return 0;
+        }
+
+
+        if (
+            count(
+                $persistent_matches
+            ) === 1
+        ) {
+            $existing =
+                $persistent_matches[0];
+        }
+    }
+
+
     $now =
         current_time(
             'mysql',
@@ -426,6 +483,9 @@ function jfa_upsert_native_imported_family(
 
         'source_family_id' =>
             $source_family_id,
+
+        'source_persistent_id' =>
+            $source_persistent_id,
 
         'source_key' =>
             $source_key,
@@ -554,6 +614,50 @@ function jfa_upsert_native_imported_family_member(
             ),
             ARRAY_A
         );
+
+
+    /*
+     * När externa person- eller familje-XREF har ändrats
+     * är family_id + person_post_id + role fortfarande
+     * JFA-stabila.
+     */
+    if ( ! is_array( $existing ) ) {
+
+        $native_matches =
+            $wpdb->get_results(
+                $wpdb->prepare(
+                    "SELECT *
+                     FROM {$table}
+                     WHERE family_id = %d
+                       AND person_post_id = %d
+                       AND role = %s
+                     ORDER BY id ASC",
+                    absint( $family_id ),
+                    absint( $person_post_id ),
+                    $role
+                ),
+                ARRAY_A
+            );
+
+
+        if (
+            count(
+                $native_matches
+            ) > 1
+        ) {
+            return 0;
+        }
+
+
+        if (
+            count(
+                $native_matches
+            ) === 1
+        ) {
+            $existing =
+                $native_matches[0];
+        }
+    }
 
 
     $now =
@@ -732,6 +836,49 @@ function jfa_upsert_native_imported_parent_child_relation(
             ),
             ARRAY_A
         );
+
+
+    /*
+     * När externa XREF har ändrats är samma native familj,
+     * förälder och barn en stabil fallback.
+     */
+    if ( ! is_array( $existing ) ) {
+
+        $native_matches =
+            $wpdb->get_results(
+                $wpdb->prepare(
+                    "SELECT *
+                     FROM {$table}
+                     WHERE family_id = %d
+                       AND parent_post_id = %d
+                       AND child_post_id = %d
+                     ORDER BY id ASC",
+                    absint( $family_id ),
+                    absint( $parent_post_id ),
+                    absint( $child_post_id )
+                ),
+                ARRAY_A
+            );
+
+
+        if (
+            count(
+                $native_matches
+            ) > 1
+        ) {
+            return 0;
+        }
+
+
+        if (
+            count(
+                $native_matches
+            ) === 1
+        ) {
+            $existing =
+                $native_matches[0];
+        }
+    }
 
 
     $now =

@@ -145,13 +145,17 @@ function jfa_path_is_private( $path ) {
         return false;
     }
 
-    $uploads = wp_upload_dir();
+    $storage_root =
+        jfa_private_storage_root();
+
+    if ( $storage_root === '' ) {
+        return false;
+    }
 
     $private_root =
         trailingslashit(
-            $uploads['basedir']
-        )
-        . 'jfa-private/';
+            $storage_root
+        );
 
     $real_path = realpath(
         $path
