@@ -51,21 +51,11 @@ function jfa_private_storage_root() {
  */
 function jfa_private_storage_url_base() {
 
-    $uploads =
-        wp_get_upload_dir();
+    $provider =
+        jfa_get_private_storage_provider();
 
-    if (
-        empty(
-            $uploads['baseurl']
-        )
-    ) {
-        return '';
-    }
 
-    return untrailingslashit(
-        $uploads['baseurl']
-    )
-        . jfa_private_storage_relative_root();
+    return $provider->get_url_base();
 }
 
 

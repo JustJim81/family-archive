@@ -41,6 +41,30 @@ class JFA_Protected_Uploads_Storage {
 
 
     /**
+     * URL-bas som motsvarar privat lagringsrot.
+     */
+    public function get_url_base() {
+
+        $uploads =
+            wp_get_upload_dir();
+
+        if (
+            empty(
+                $uploads['baseurl']
+            )
+        ) {
+            return '';
+        }
+
+        return untrailingslashit(
+            $uploads['baseurl']
+        )
+        . '/jfa-private';
+    }
+
+
+
+    /**
      * Provider-ID.
      */
     public function get_id() {
