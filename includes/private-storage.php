@@ -34,21 +34,11 @@ function jfa_private_storage_relative_root() {
  */
 function jfa_private_storage_root() {
 
-    $uploads =
-        wp_get_upload_dir();
+    $provider =
+        jfa_get_private_storage_provider();
 
-    if (
-        empty(
-            $uploads['basedir']
-        )
-    ) {
-        return '';
-    }
 
-    return untrailingslashit(
-        $uploads['basedir']
-    )
-        . jfa_private_storage_relative_root();
+    return $provider->get_root();
 }
 
 
