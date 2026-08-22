@@ -222,6 +222,9 @@ function jfa_private_storage_capabilities() {
         'strategy' =>
             jfa_private_storage_strategy(),
 
+        'provider' =>
+            jfa_get_private_storage_provider()->get_id(),
+
         'description' =>
             jfa_private_storage_description(),
 

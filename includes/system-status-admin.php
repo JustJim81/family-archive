@@ -317,6 +317,9 @@ function jfa_system_status_admin_page() {
             'strategy' =>
                 'Strategy',
 
+            'provider' =>
+                'Provider',
+
             'description' =>
                 'Description',
 
