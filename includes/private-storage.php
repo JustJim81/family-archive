@@ -25,7 +25,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function jfa_private_storage_relative_root() {
 
-    return '/jfa-private';
+    $provider =
+        jfa_get_private_storage_provider();
+
+
+    return $provider->get_relative_root();
 }
 
 

@@ -41,6 +41,16 @@ class JFA_Protected_Uploads_Storage {
 
 
     /**
+     * Relativ rot under WordPress uploads.
+     */
+    public function get_relative_root() {
+
+        return '/jfa-private';
+    }
+
+
+
+    /**
      * URL-bas som motsvarar privat lagringsrot.
      */
     public function get_url_base() {
