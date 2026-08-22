@@ -1,0 +1,50 @@
+<?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+
+/**
+ * =========================================================
+ * PROTECTED UPLOADS STORAGE
+ * =========================================================
+ *
+ * Första JFA storage provider.
+ *
+ * Representerar nuvarande lagring under WordPress uploads.
+ */
+class JFA_Protected_Uploads_Storage {
+
+
+    /**
+     * Absolut sökväg till privat lagringsrot.
+     */
+    public function get_root() {
+
+        $uploads =
+            wp_get_upload_dir();
+
+        if (
+            empty(
+                $uploads['basedir']
+            )
+        ) {
+            return '';
+        }
+
+        return untrailingslashit(
+            $uploads['basedir']
+        )
+        . '/jfa-private';
+    }
+
+
+    /**
+     * Provider-ID.
+     */
+    public function get_id() {
+
+        return 'protected_uploads';
+    }
+}
