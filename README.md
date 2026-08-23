@@ -9,19 +9,15 @@ authenticated archive.
 
 ## Status
 
-Family Archive is currently under development.
+Family Archive is currently preparing its first public stable release.
 
-Current release candidate:
-
-    0.4.0-rc1
-
-Current development branch:
+Current development version:
 
     0.5.0-dev
 
-The first public release is being prepared and has not yet been declared
-stable. The main branch may contain development changes newer than the
-current release candidate.
+The 0.5 series introduces the native genealogy and GEDCOM foundation
+intended for the first public release. The main branch remains a
+development branch until 0.5.0 is formally released.
 
 ## Features
 
@@ -54,8 +50,14 @@ primary data model. A dry-run preview is available before import, and
 reimport uses stable source identities instead of heuristic person
 matching.
 
-The current importer has been tested end-to-end with a real
-MacFamilyTree GEDCOM 5.5.1 export.
+The importer has been tested with real GEDCOM exports from multiple
+genealogy applications and services, including MacFamilyTree,
+MyHeritage, Ancestry, and Gramps.
+
+Persistent source identities are used when available so that reimports
+can preserve person identity even if GEDCOM XREF values change. The
+native event layer currently imports the life events used by the 0.5
+scope: birth, death, and marriage.
 
 See [JFA GEDCOM subset](docs/JFA-GEDCOM-SUBSET.md) for the current import
 contract, supported data, limitations, and reimport behaviour.

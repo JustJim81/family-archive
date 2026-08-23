@@ -78,8 +78,9 @@ Family Archive includes its own native genealogy storage and imports
 genealogy through GEDCOM.
 
 GEDCOM is used as an import bridge rather than as Family Archive's
-primary data model. The current importer has been tested end-to-end with
-a real MacFamilyTree GEDCOM 5.5.1 export.
+primary data model. The importer has been tested with real GEDCOM exports from multiple
+genealogy applications and services, including MacFamilyTree,
+MyHeritage, Ancestry, and Gramps.
 
 
 = Is Family Archive translated? =
@@ -87,6 +88,19 @@ a real MacFamilyTree GEDCOM 5.5.1 export.
 Yes. Source strings are English and a Swedish translation is bundled.
 
 == Changelog ==
+
+= 0.5.0 =
+
+* Added native genealogy event storage and GEDCOM import of birth, death, and marriage events.
+* Added persistent GEDCOM identity handling to preserve people across XREF changes where stable source identities are available.
+* Added protection against conflicting persistent identities during reimport.
+* Added persistent exclusions so deliberately removed imported people are not recreated automatically on later imports from the same source.
+* Added controlled removal of people from the archive, including cleanup of genealogy relationships and native events.
+* Expanded GEDCOM compatibility testing with real exports from MacFamilyTree, MyHeritage, Ancestry, and Gramps.
+* Added direct administrator-generated passwords for family accounts instead of temporary password-link workflows.
+* Improved private-storage portability, diagnostics, and protection checks.
+* Updated Swedish translation for the 0.5 interface and administration flows.
+* Continued removal of legacy external genealogy dependencies in favor of Family Archive native genealogy storage.
 
 = 0.4.0-rc1 =
 
