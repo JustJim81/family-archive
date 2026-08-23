@@ -1,129 +1,118 @@
 # Family Archive
 
-Family Archive is a self-hosted WordPress plugin for building a private
-digital family archive.
+Family Archive is a private, self-hosted family archive for preserving photographs, documents, stories and memories together with genealogy context.
 
-It brings genealogy, photographs, photo albums, archive material,
-stories, and contributions from family members together in one
-authenticated archive.
+It is designed for families who want to create their own digital archive where relatives can explore shared history through people, relationships and historical material.
+
+Family Archive is not intended to replace dedicated genealogy platforms. Genealogy provides context and navigation, while the archive itself focuses on the memories and material connected to people.
 
 ## Status
 
 Family Archive 0.5.0 is the first public stable release.
 
-Current stable version:
-
-    0.5.0
-
-The 0.5 series introduces the native genealogy and GEDCOM foundation
-for the first public release.
-
 ## Features
 
+### Family archive
+
 - Private family archive behind WordPress authentication
-- Family member role with dedicated archive permissions
-- Person profiles linked to genealogy data
-- Family tree and person navigation
-- Photographs linked to people
-- Photo albums
-- Archive material and multi-page documents
-- Stories connected to people
-- Photo identification requests
+- Person profiles with connected archive material
+- Photographs and albums
+- Documents and historical material
+- Stories and memories
+- Contributions from family members
 - Review and moderation workflows
-- Contributions from authenticated family members
-- Protected private media delivery
-- Configurable archive name and URL slugs
-- Swedish translation included
-- Provider-based genealogy integration
 
-## Genealogy
+### Native genealogy layer
 
-Family Archive includes its own native genealogy storage and provider.
+Family Archive includes its own native genealogy data model:
 
-People, names, families, family memberships, and parent-child
-relationships can be imported from GEDCOM and used by the Family Archive
-person profiles and family tree without an external genealogy plugin.
+- People
+- Families
+- Relationships
+- Life events
+- Genealogy provider architecture
 
-GEDCOM is treated as an import bridge rather than as Family Archive's
-primary data model. A dry-run preview is available before import, and
-reimport uses stable source identities instead of heuristic person
-matching.
+Genealogy is used as a foundation for connecting archive material rather than as the primary purpose of the system.
 
-The importer has been tested with real GEDCOM exports from multiple
-genealogy applications and services, including MacFamilyTree,
-MyHeritage, Ancestry, and Gramps.
+### GEDCOM import
 
-Persistent source identities are used when available so that reimports
-can preserve person identity even if GEDCOM XREF values change. The
-native event layer currently imports the life events used by the 0.5
-scope: birth, death, and marriage.
+Family Archive includes an independent GEDCOM import pipeline:
 
-See [JFA GEDCOM subset](docs/JFA-GEDCOM-SUBSET.md) for the current import
-contract, supported data, limitations, and reimport behaviour.
+- GEDCOM 5.5.1 support
+- Source-aware imports
+- Persistent identity handling
+- Protection against duplicate identities
+- Regression testing for different GEDCOM sources
 
+Supported and tested sources include:
+
+- Gramps
+- MyHeritage
+- Ancestry-compatible GEDCOM files
 
 ## Private media
 
-Family Archive stores its private media below:
+Family Archive stores private archive material separately from normal WordPress media.
 
-    wp-content/uploads/jfa-private/
+Files are delivered through permission-checked Family Archive routes instead of direct public URLs.
 
-Files are delivered through permission-checked Family Archive routes
-instead of normal public WordPress attachment URLs.
-
-The plugin also checks whether the underlying private directory can be
-accessed directly from the web. Administrators are warned if protection
-cannot be verified or if direct access is detected.
-
-Server-level protection is still required. Do not store sensitive family
-material while Family Archive reports that private storage is exposed or
-cannot be verified.
-
-## Contributions
-
-Authenticated users with the Family Archive contribution capability can
-submit material for review.
-
-A single contribution currently supports:
-
-- Up to 10 files
-- Up to 100 MB per individual file
-- Up to 150 MB in total
-
-Supported contribution formats include common photographs, PDF and
-office documents, and selected video formats.
-
-## Languages
-
-Source strings are written in English.
-
-The plugin currently includes a Swedish (`sv_SE`) translation.
-
-Translation files are stored in:
-
-    languages/
+Server-level protection is still required. Administrators are warned if private storage protection cannot be verified.
 
 ## Requirements
 
-Family Archive requires WordPress 6.2 or later and PHP 8.0 or later.
+- WordPress 6.2+
+- PHP 8.0+
+- MySQL/MariaDB database
 
-No external genealogy plugin is required for Family Archive's native
-genealogy storage, GEDCOM import, person navigation, or family tree.
+## Installation
 
-PHP ZIP support is required for downloading complete archive items as
-ZIP files.
+1. Download the latest release.
+2. Install as a WordPress plugin.
+3. Activate Family Archive.
+4. Configure archive settings.
+5. Import genealogy data if desired.
 
-## Development
+## Contributions
+
+Authenticated family members can submit photographs, documents and other archive material for review.
+
+Submitted material can be reviewed before being added to the archive.
+
+## Development status
+
+Current stable release:
+
+**Family Archive 0.5.0**
+
+Family Archive is under active development.
+
+Version 0.5.0 represents the transition from a genealogy-plugin prototype into an independent family archive platform.
+
+Current focus areas:
+
+- Frontend design improvements
+- User experience
+- More archive workflows
+- Additional document handling
+- Further import compatibility
+
+## Documentation
+
+Architecture and development documentation can be found in:
+
+- `docs/architecture/` - architecture decisions and technical design
+- `docs/testing/` - compatibility tests and regression documentation
+
+## Project
 
 The public project is maintained by Jimmi:
 
-    https://codeberg.org/Jimmi
-
-Project repository: https://codeberg.org/Jimmi/family-archive
+- Repository: https://codeberg.org/Jimmi/family-archive
 
 ## License
 
-Family Archive is free software licensed under the GNU General Public
-License version 2 or, at your option, any later version.
+Family Archive is open source software licensed under GPL-2.0-or-later.
 
-SPDX-License-Identifier: GPL-2.0-or-later
+## About
+
+Family Archive was created to preserve family history in a way that keeps photographs, documents and stories connected to the people behind them.
