@@ -170,3 +170,77 @@ Verified:
 ## Overall
 
 PASS
+
+
+# Gramps 6.0.8
+
+## Source
+
+Name:
+
+Gramps test export
+
+System:
+
+Gramps
+
+GEDCOM version:
+
+5.5.1
+
+Date tested:
+
+2026-08-23
+
+
+## Reader
+
+Status:
+
+PASS
+
+Notes:
+
+Gramps GEDCOM export accepted by reader.
+
+
+## Normalizer
+
+Status:
+
+PASS
+
+Verified:
+
+- Persons extracted
+- Families extracted
+- Notes, sources and events detected
+
+
+## Identity handling
+
+Persistent identity:
+
+No `_UID` identifiers exported.
+
+Source-local GEDCOM identifiers used.
+
+
+## Import lifecycle
+
+Status:
+
+PASS
+
+Verified:
+
+- First import creates baseline.
+- Second export with two added persons updates same import source.
+- Existing persons are reused.
+- Two new persons are added.
+- No duplicate source links created.
+
+
+## Overall
+
+PASS
