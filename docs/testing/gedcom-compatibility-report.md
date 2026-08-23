@@ -96,3 +96,77 @@ Test flow:
 Result:
 
 PASS
+
+
+# Ancestry.com Family Trees
+
+## Source
+
+Name:
+
+Ancestry real export
+
+System:
+
+Ancestry.com Family Trees
+
+GEDCOM version:
+
+5.5.1
+
+Date tested:
+
+2026-08-23
+
+
+## Reader
+
+Status:
+
+PASS
+
+Notes:
+
+Real Ancestry export accepted by GEDCOM reader.
+
+
+## Normalizer
+
+Status:
+
+PASS
+
+Verified:
+
+- Persons extracted
+- Families extracted
+- Ancestry structure normalized correctly
+
+
+## Identity handling
+
+Persistent identity:
+
+No `_UID` identifiers exported.
+
+Source-local GEDCOM identifiers used.
+
+
+## Import lifecycle
+
+Status:
+
+PASS
+
+Verified:
+
+- First import creates baseline.
+- Second export with one added person updates existing import source.
+- Existing persons are reused.
+- One new person is added.
+- No duplicate source links created.
+
+
+## Overall
+
+PASS
