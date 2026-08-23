@@ -98,8 +98,9 @@ Current focus areas:
 
 ## Documentation
 
-Architecture and development documentation can be found in:
+Project documentation:
 
+- [Project overview](docs/project-overview.md)
 - `docs/architecture/` - architecture decisions and technical design
 - `docs/testing/` - compatibility tests and regression documentation
 
