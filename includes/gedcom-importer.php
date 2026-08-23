@@ -648,6 +648,71 @@ function jfa_gedcom_execute_import(
 
     /*
      * -----------------------------------------------------
+     * EVENTS
+     * -----------------------------------------------------
+     *
+     * Personer och native familjer måste redan finnas.
+     *
+     * Eventlagret använder JFA:s stabila owner-identiteter,
+     * inte GEDCOM XREF som permanent eventidentitet.
+     */
+
+    $event_stats =
+        jfa_gedcom_sync_events(
+            $import_source_id,
+            $normalized
+        );
+
+
+    if (
+        is_wp_error(
+            $event_stats
+        )
+    ) {
+
+        return jfa_gedcom_import_rollback(
+            $event_stats,
+            $import_source_id,
+            $document,
+            $plan,
+            $touched_post_ids
+        );
+    }
+
+
+    if (
+        ! empty(
+            $event_stats[
+                'errors'
+            ]
+        )
+    ) {
+
+        return jfa_gedcom_import_rollback(
+            new WP_Error(
+                'jfa_gedcom_import_event_errors',
+                sprintf(
+                    __(
+                        '%d genealogy event errors occurred during import.',
+                        'family-archive'
+                    ),
+                    absint(
+                        $event_stats[
+                            'errors'
+                        ]
+                    )
+                )
+            ),
+            $import_source_id,
+            $document,
+            $plan,
+            $touched_post_ids
+        );
+    }
+
+
+    /*
+     * -----------------------------------------------------
      * SUCCESSFUL IMPORT RUN
      * -----------------------------------------------------
      */
@@ -686,6 +751,9 @@ function jfa_gedcom_execute_import(
 
             'relations' =>
                 $relation_stats,
+
+            'events' =>
+                $event_stats,
         );
 
 

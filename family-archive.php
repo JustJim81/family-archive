@@ -50,6 +50,7 @@ require_once __DIR__ . '/includes/gedcom-import-planner.php';
 require_once __DIR__ . '/includes/gedcom-person-writer.php';
 require_once __DIR__ . '/includes/gedcom-name-writer.php';
 require_once __DIR__ . '/includes/gedcom-relation-writer.php';
+require_once __DIR__ . '/includes/gedcom-event-writer.php';
 require_once __DIR__ . '/includes/gedcom-importer.php';
 require_once __DIR__ . '/includes/installer.php';
 require_once __DIR__ . '/includes/parent-relations.php';
