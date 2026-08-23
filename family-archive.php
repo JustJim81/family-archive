@@ -25,7 +25,7 @@ define(
 
 define(
     'JFA_DB_VERSION',
-    '17'
+    '18'
 );
 
 define(
@@ -40,6 +40,7 @@ require_once __DIR__ . '/includes/genealogy-provider.php';
 require_once __DIR__ . '/includes/capabilities.php';
 require_once __DIR__ . '/includes/person-names.php';
 require_once __DIR__ . '/includes/native-relations.php';
+require_once __DIR__ . '/includes/events.php';
 require_once __DIR__ . '/includes/genealogy-imports.php';
 require_once __DIR__ . '/includes/person-removal.php';
 require_once __DIR__ . '/includes/person-removal-admin.php';

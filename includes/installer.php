@@ -50,6 +50,8 @@ function jfa_install_plugin_data() {
 
     jfa_install_native_relation_tables();
 
+    jfa_install_event_tables();
+
     jfa_install_genealogy_import_tables();
 
     jfa_install_private_storage_defaults();
@@ -943,6 +945,22 @@ function jfa_upgrade_to_db_version_17() {
 
 
 /**
+ * DB18:
+ *
+ * Skapa JFA:s eventtabell.
+ *
+ * Events är en native JFA-modell som kan fyllas
+ * från GEDCOM eller skapas manuellt senare.
+ */
+function jfa_upgrade_to_db_version_18() {
+
+    jfa_install_event_tables();
+
+    return true;
+}
+
+
+/**
  * Kör nödvändiga datamigreringar.
  */
 function jfa_run_upgrades(
@@ -1201,6 +1219,28 @@ function jfa_run_upgrades(
 
         $upgrade_result =
             jfa_upgrade_to_db_version_17();
+
+
+        if (
+            is_wp_error(
+                $upgrade_result
+            )
+        ) {
+            return $upgrade_result;
+        }
+    }
+
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            '18',
+            '<'
+        )
+    ) {
+
+        $upgrade_result =
+            jfa_upgrade_to_db_version_18();
 
 
         if (
