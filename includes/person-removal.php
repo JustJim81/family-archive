@@ -518,6 +518,9 @@ function jfa_remove_person_from_archive(
     $links_table =
         jfa_person_source_links_table_name();
 
+    $events_table =
+        jfa_events_table_name();
+
 
     /*
      * Familjer som kan behöva städas efter att personen
@@ -598,6 +601,9 @@ function jfa_remove_person_from_archive(
                 0,
 
             'names_deleted' =>
+                0,
+
+            'events_deleted' =>
                 0,
 
             'family_members_deleted' =>
@@ -786,6 +792,40 @@ function jfa_remove_person_from_archive(
 
     /*
      * -----------------------------------------------------
+     * PERSON EVENTS
+     * -----------------------------------------------------
+     *
+     * Native events owned by the person must not be left
+     * orphaned when the person is removed.
+     */
+    $deleted_person_events =
+        jfa_person_removal_delete_rows(
+            $events_table,
+            array(
+                'person_post_id' =>
+                    $person_post_id,
+            ),
+            array(
+                '%d',
+            )
+        );
+
+
+    if ( is_wp_error( $deleted_person_events ) ) {
+        return $rollback(
+            $deleted_person_events
+        );
+    }
+
+
+    $stats[
+        'events_deleted'
+    ] +=
+        $deleted_person_events;
+
+
+    /*
+     * -----------------------------------------------------
      * DIRECT PARENT / CHILD RELATIONS
      * -----------------------------------------------------
      */
@@ -920,6 +960,36 @@ function jfa_remove_person_from_archive(
             'parent_child_relations_deleted'
         ] +=
             $family_relation_delete;
+
+
+        /*
+         * Family-owned events are removed only when the
+         * family itself is about to be deleted.
+         */
+        $deleted_family_events =
+            jfa_person_removal_delete_rows(
+                $events_table,
+                array(
+                    'family_id' =>
+                        $family_id,
+                ),
+                array(
+                    '%d',
+                )
+            );
+
+
+        if ( is_wp_error( $deleted_family_events ) ) {
+            return $rollback(
+                $deleted_family_events
+            );
+        }
+
+
+        $stats[
+            'events_deleted'
+        ] +=
+            $deleted_family_events;
 
 
         $family_delete =
