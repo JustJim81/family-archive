@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Family Archive 0.5.0-dev\n"
+"Project-Id-Version: Family Archive 0.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/family-archive\n"
 "POT-Creation-Date: 2026-08-23T17:13:52+00:00\n"
-"PO-Revision-Date: 2026-08-16 16:52+0000\n"
+"PO-Revision-Date: 2026-08-23 19:31+0200\n"
 "Last-Translator: Jimmi\n"
 "Language-Team: Swedish\n"
 "Language: sv_SE\n"
@@ -962,7 +962,8 @@ msgstr "Ogiltig importkälla för släktforskning."
 
 #: includes/events.php:250
 msgid "Could not deactivate previously imported genealogy events."
-msgstr "Det gick inte att inaktivera tidigare importerade genealogiska händelser."
+msgstr ""
+"Det gick inte att inaktivera tidigare importerade genealogiska händelser."
 
 #: includes/events.php:398
 msgid "A genealogy event must belong to exactly one person or family."
@@ -990,7 +991,8 @@ msgstr "Källnyckeln för den genealogiska händelsen är ogiltig."
 
 #: includes/events.php:515
 msgid "The genealogy event source identity belongs to another import source."
-msgstr "Källidentiteten för den genealogiska händelsen tillhör en annan importkälla."
+msgstr ""
+"Källidentiteten för den genealogiska händelsen tillhör en annan importkälla."
 
 #: includes/events.php:622
 msgid "Could not update the imported genealogy event."
@@ -1053,11 +1055,13 @@ msgstr "Importkällan finns inte."
 
 #: includes/gedcom-event-writer.php:1016
 msgid "A preflighted GEDCOM event owner could not be found."
-msgstr "Det gick inte att hitta ägaren för en förhandskontrollerad GEDCOM-händelse."
+msgstr ""
+"Det gick inte att hitta ägaren för en förhandskontrollerad GEDCOM-händelse."
 
 #: includes/gedcom-event-writer.php:1119
 msgid "A preflighted GEDCOM event family could not be found."
-msgstr "Det gick inte att hitta familjen för en förhandskontrollerad GEDCOM-händelse."
+msgstr ""
+"Det gick inte att hitta familjen för en förhandskontrollerad GEDCOM-händelse."
 
 #: includes/gedcom-import-admin.php:255
 msgid "The GEDCOM file could not be uploaded."
@@ -1117,17 +1121,21 @@ msgstr "Förhandsgranskningen av GEDCOM har löpt ut. Välj filen igen."
 msgid ""
 "The temporary GEDCOM file is no longer available. Please select the file "
 "again."
-msgstr "Den tillfälliga GEDCOM-filen är inte längre tillgänglig. Välj filen igen."
+msgstr ""
+"Den tillfälliga GEDCOM-filen är inte längre tillgänglig. Välj filen igen."
 
 #: includes/gedcom-import-admin.php:1810
 msgid ""
 "Please confirm that you want to perform a full reimport of the selected "
 "source."
-msgstr "Bekräfta att du vill göra en fullständig återimport från den valda källan."
+msgstr ""
+"Bekräfta att du vill göra en fullständig återimport från den valda källan."
 
 #: includes/gedcom-import-admin.php:1833
 msgid "This preview contains conflicts or errors and cannot be imported."
-msgstr "Den här förhandsgranskningen innehåller konflikter eller fel och kan inte importeras."
+msgstr ""
+"Den här förhandsgranskningen innehåller konflikter eller fel och kan inte "
+"importeras."
 
 #: includes/gedcom-import-admin.php:1870
 #, php-format
@@ -1142,13 +1150,18 @@ msgstr "Förhandsgranskningen av GEDCOM avbröts."
 msgid ""
 "Import people and basic family relationships from a GEDCOM file into Family "
 "Archive."
-msgstr "Importera personer och grundläggande familjerelationer från en GEDCOM-fil till Family Archive."
+msgstr ""
+"Importera personer och grundläggande familjerelationer från en GEDCOM-fil "
+"till Family Archive."
 
 #: includes/gedcom-import-admin.php:2294
 msgid ""
 "Family Archive uses GEDCOM as an import bridge. Continue editing the full "
 "family tree in your genealogy program and reimport it here when needed."
-msgstr "Family Archive använder GEDCOM som en importbrygga. Fortsätt redigera hela släktträdet i ditt släktforskningsprogram och återimportera det här vid behov."
+msgstr ""
+"Family Archive använder GEDCOM som en importbrygga. Fortsätt redigera hela "
+"släktträdet i ditt släktforskningsprogram och återimportera det här vid "
+"behov."
 
 #: includes/gedcom-import-admin.php:2343
 msgid "GEDCOM import completed."
@@ -1204,7 +1217,9 @@ msgstr "Ny importkälla"
 msgid ""
 "Choose the same source when reimporting an updated export. Choose New import "
 "source only for a separate genealogy source."
-msgstr "Välj samma källa när du återimporterar en uppdaterad export. Välj Ny importkälla endast för en separat släktforskningskälla."
+msgstr ""
+"Välj samma källa när du återimporterar en uppdaterad export. Välj Ny "
+"importkälla endast för en separat släktforskningskälla."
 
 #: includes/gedcom-import-admin.php:2646
 msgid "Preview import"
@@ -1282,7 +1297,9 @@ msgstr "Det här är en fullständig återimport av en befintlig källa."
 msgid ""
 "Imported records that no longer exist in the selected GEDCOM file are "
 "preserved in Family Archive but marked inactive for this source."
-msgstr "Importerade poster som inte längre finns i den valda GEDCOM-filen bevaras i Family Archive men markeras som inaktiva för den här källan."
+msgstr ""
+"Importerade poster som inte längre finns i den valda GEDCOM-filen bevaras i "
+"Family Archive men markeras som inaktiva för den här källan."
 
 #: includes/gedcom-import-admin.php:3002
 #, php-format
@@ -1293,7 +1310,9 @@ msgstr "Saknas i den nya filen: %1$d personer, %2$d namn, %3$d familjer."
 msgid ""
 "This file cannot be imported until the reported conflicts or errors have "
 "been resolved."
-msgstr "Filen kan inte importeras förrän de rapporterade konflikterna eller felen har åtgärdats."
+msgstr ""
+"Filen kan inte importeras förrän de rapporterade konflikterna eller felen "
+"har åtgärdats."
 
 #: includes/gedcom-import-admin.php:3058
 msgid "3. Import"
@@ -1301,7 +1320,8 @@ msgstr "3. Importera"
 
 #: includes/gedcom-import-admin.php:3111
 msgid "I understand that this is a full reimport of the selected source."
-msgstr "Jag förstår att detta är en fullständig återimport av den valda källan."
+msgstr ""
+"Jag förstår att detta är en fullständig återimport av den valda källan."
 
 #: includes/gedcom-import-admin.php:3174
 msgid "Discard preview"
@@ -1311,7 +1331,9 @@ msgstr "Kassera förhandsgranskning"
 msgid ""
 "The temporary GEDCOM file is automatically removed after two hours if you do "
 "not continue."
-msgstr "Den tillfälliga GEDCOM-filen tas automatiskt bort efter två timmar om du inte fortsätter."
+msgstr ""
+"Den tillfälliga GEDCOM-filen tas automatiskt bort efter två timmar om du "
+"inte fortsätter."
 
 #: includes/gedcom-import-planner.php:195 includes/genealogy-imports.php:1832
 msgid "The import source ID is invalid."
@@ -1389,7 +1411,9 @@ msgstr "Källidentiteten för GEDCOM-personen kunde inte skapas."
 msgid ""
 "The GEDCOM xref matches an existing person, but its persistent identity has "
 "changed."
-msgstr "GEDCOM-XREF matchar en befintlig person, men den beständiga identiteten har ändrats."
+msgstr ""
+"GEDCOM-XREF matchar en befintlig person, men den beständiga identiteten har "
+"ändrats."
 
 #: includes/gedcom-person-writer.php:353
 msgid ""
@@ -1404,7 +1428,9 @@ msgstr "Källidentiteten pekar på en JFA-person som inte längre finns."
 msgid ""
 "This JFA person has multiple active import sources and requires an explicit "
 "merge policy before source data can be updated."
-msgstr "Den här JFA-personen har flera aktiva importkällor och kräver en uttrycklig sammanfogningspolicy innan källdata kan uppdateras."
+msgstr ""
+"Den här JFA-personen har flera aktiva importkällor och kräver en uttrycklig "
+"sammanfogningspolicy innan källdata kan uppdateras."
 
 #: includes/gedcom-person-writer.php:494
 msgid "The JFA person could not be created."
@@ -1468,7 +1494,9 @@ msgstr "Källidentiteten för undantaget kunde inte skapas."
 msgid ""
 "The source identity is still linked to a JFA person and cannot be excluded "
 "yet."
-msgstr "Källidentiteten är fortfarande kopplad till en JFA-person och kan ännu inte undantas."
+msgstr ""
+"Källidentiteten är fortfarande kopplad till en JFA-person och kan ännu inte "
+"undantas."
 
 #: includes/genealogy-imports.php:1198
 #, php-format
@@ -1549,7 +1577,8 @@ msgstr "Källänkarna kunde inte uppdateras: %s"
 
 #: includes/installer.php:492
 msgid "The legacy genealogy provider setting could not be removed."
-msgstr "Den äldre inställningen för släktforskningsleverantör kunde inte tas bort."
+msgstr ""
+"Den äldre inställningen för släktforskningsleverantör kunde inte tas bort."
 
 #: includes/installer.php:525
 msgid "The private storage strategy could not be initialized."
@@ -1714,7 +1743,9 @@ msgstr "Datalagret för släktforskning är inte tillgängligt."
 msgid ""
 "You can classify additional parent families here, such as foster or adoptive "
 "families. The family connections themselves are managed by Family Archive."
-msgstr "Här kan du klassificera ytterligare föräldrafamiljer, till exempel foster- eller adoptivfamiljer. Själva familjekopplingarna hanteras av Family Archive."
+msgstr ""
+"Här kan du klassificera ytterligare föräldrafamiljer, till exempel foster- "
+"eller adoptivfamiljer. Själva familjekopplingarna hanteras av Family Archive."
 
 #: includes/parent-relations.php:699
 msgid "The relationship type has been saved."
@@ -1983,13 +2014,18 @@ msgstr "Ta bort från arkivet"
 #: includes/person-removal-admin.php:488
 msgid ""
 "This person has no linked import identity. No import exclusion is required."
-msgstr "Den här personen har ingen kopplad importidentitet. Inget importundantag behövs."
+msgstr ""
+"Den här personen har ingen kopplad importidentitet. Inget importundantag "
+"behövs."
 
 #: includes/person-removal-admin.php:585
 msgid ""
 "Family Archive will remember these source identities as excluded so that the "
 "person is not recreated automatically by a later import from the same source."
-msgstr "Family Archive kommer att komma ihåg dessa källidentiteter som undantagna så att personen inte återskapas automatiskt vid en senare import från samma källa."
+msgstr ""
+"Family Archive kommer att komma ihåg dessa källidentiteter som undantagna så "
+"att personen inte återskapas automatiskt vid en senare import från samma "
+"källa."
 
 #: includes/person-removal-admin.php:652 includes/person-removal-admin.php:991
 #: includes/review-admin.php:132 includes/review.php:333
@@ -2005,7 +2041,9 @@ msgstr "Personen kunde inte hittas."
 msgid ""
 "Archive material was added or changed after the confirmation page was "
 "opened. Review the references again before removing this person."
-msgstr "Arkivmaterial lades till eller ändrades efter att bekräftelsesidan öppnades. Granska kopplingarna igen innan du tar bort personen."
+msgstr ""
+"Arkivmaterial lades till eller ändrades efter att bekräftelsesidan öppnades. "
+"Granska kopplingarna igen innan du tar bort personen."
 
 #: includes/person-removal-admin.php:772
 msgid "Import identities"
@@ -2020,20 +2058,28 @@ msgid ""
 "The person is still connected to archive material. Move or remove those "
 "person associations first; Family Archive will not detach or delete material "
 "automatically."
-msgstr "Personen är fortfarande kopplad till arkivmaterial. Flytta eller ta bort personkopplingarna först; Family Archive kopplar inte loss eller raderar material automatiskt."
+msgstr ""
+"Personen är fortfarande kopplad till arkivmaterial. Flytta eller ta bort "
+"personkopplingarna först; Family Archive kopplar inte loss eller raderar "
+"material automatiskt."
 
 #: includes/person-removal-admin.php:823
 msgid ""
 "This action permanently removes the person profile and its genealogical "
 "links from Family Archive."
-msgstr "Den här åtgärden tar permanent bort personprofilen och dess genealogiska kopplingar från Family Archive."
+msgstr ""
+"Den här åtgärden tar permanent bort personprofilen och dess genealogiska "
+"kopplingar från Family Archive."
 
 #: includes/person-removal-admin.php:833
 msgid ""
 "If the person came from an import source, that source identity will be "
 "remembered as excluded so that a later reimport does not recreate the person "
 "automatically."
-msgstr "Om personen kom från en importkälla kommer den källidentiteten att kommas ihåg som undantagen så att en senare återimport inte återskapar personen automatiskt."
+msgstr ""
+"Om personen kom från en importkälla kommer den källidentiteten att kommas "
+"ihåg som undantagen så att en senare återimport inte återskapar personen "
+"automatiskt."
 
 #: includes/person-removal-admin.php:891
 msgid "Cancel"
@@ -2050,7 +2096,8 @@ msgstr "Personen har tagits bort från Family Archive."
 #: includes/person-removal.php:399
 #, php-format
 msgid "The person could not be removed because a database operation failed: %s"
-msgstr "Personen kunde inte tas bort eftersom en databasåtgärd misslyckades: %s"
+msgstr ""
+"Personen kunde inte tas bort eftersom en databasåtgärd misslyckades: %s"
 
 #: includes/person-removal.php:443
 msgid "The person does not exist."
@@ -2060,7 +2107,9 @@ msgstr "Personen finns inte."
 #, php-format
 msgid ""
 "This person is still connected to %d archive items and cannot be removed yet."
-msgstr "Den här personen är fortfarande kopplad till %d arkivobjekt och kan inte tas bort ännu."
+msgstr ""
+"Den här personen är fortfarande kopplad till %d arkivobjekt och kan inte tas "
+"bort ännu."
 
 #: includes/person-removal.php:584
 msgid "The person removal transaction could not be started."
@@ -2387,21 +2436,30 @@ msgid ""
 "The server did not allow the automatic direct-access test to complete. This "
 "does not mean that private files are exposed, but Family Archive could not "
 "verify the protection automatically from this server."
-msgstr "Servern tillät inte att det automatiska testet av direktåtkomst slutfördes. Det betyder inte att privata filer är exponerade, men Family Archive kunde inte verifiera skyddet automatiskt från den här servern."
+msgstr ""
+"Servern tillät inte att det automatiska testet av direktåtkomst slutfördes. "
+"Det betyder inte att privata filer är exponerade, men Family Archive kunde "
+"inte verifiera skyddet automatiskt från den här servern."
 
 #: includes/private-uploads.php:490
 msgid ""
 "WordPress cannot write to the private archive directory. Check the ownership "
 "and permissions of the WordPress uploads directory before adding archive "
 "material."
-msgstr "WordPress kan inte skriva till den privata arkivkatalogen. Kontrollera ägarskap och behörigheter för WordPress uppladdningskatalog innan du lägger till arkivmaterial."
+msgstr ""
+"WordPress kan inte skriva till den privata arkivkatalogen. Kontrollera "
+"ägarskap och behörigheter för WordPress uppladdningskatalog innan du lägger "
+"till arkivmaterial."
 
 #: includes/private-uploads.php:496
 msgid ""
 "The plugin could not determine whether direct web access to the private "
 "archive directory is blocked. Check the web server configuration before "
 "storing sensitive family material."
-msgstr "Tillägget kunde inte avgöra om direkt webbåtkomst till den privata arkivkatalogen är blockerad. Kontrollera webbserverns konfiguration innan du lagrar känsligt familjematerial."
+msgstr ""
+"Tillägget kunde inte avgöra om direkt webbåtkomst till den privata "
+"arkivkatalogen är blockerad. Kontrollera webbserverns konfiguration innan du "
+"lagrar känsligt familjematerial."
 
 #: includes/private-uploads.php:539
 msgid "You do not have permission to perform this check."
@@ -2789,7 +2847,8 @@ msgstr "Familjekontot har skapats."
 #: includes/users-admin.php:709
 #, php-format
 msgid "Give these sign-in details to %s. The password is shown only this time."
-msgstr "Ge dessa inloggningsuppgifter till %s. Lösenordet visas bara den här gången."
+msgstr ""
+"Ge dessa inloggningsuppgifter till %s. Lösenordet visas bara den här gången."
 
 #: includes/users-admin.php:723 includes/users-admin.php:969
 #: includes/users-admin.php:1296
@@ -2808,19 +2867,25 @@ msgstr "Inloggningssida"
 msgid ""
 "Copy the details now. Family Archive does not store the readable password "
 "permanently and cannot show it again later."
-msgstr "Kopiera uppgifterna nu. Family Archive lagrar inte det läsbara lösenordet permanent och kan inte visa det igen senare."
+msgstr ""
+"Kopiera uppgifterna nu. Family Archive lagrar inte det läsbara lösenordet "
+"permanent och kan inte visa det igen senare."
 
 #: includes/users-admin.php:823
 msgid ""
 "The new password was shown only once and is no longer available. Generate "
 "another password if needed."
-msgstr "Det nya lösenordet visades bara en gång och är inte längre tillgängligt. Skapa ett nytt lösenord vid behov."
+msgstr ""
+"Det nya lösenordet visades bara en gång och är inte längre tillgängligt. "
+"Skapa ett nytt lösenord vid behov."
 
 #: includes/users-admin.php:828
 msgid ""
 "The account was created successfully. The password was shown only once and "
 "is no longer available. Generate a new password if needed."
-msgstr "Kontot skapades. Lösenordet visades bara en gång och är inte längre tillgängligt. Skapa ett nytt lösenord vid behov."
+msgstr ""
+"Kontot skapades. Lösenordet visades bara en gång och är inte längre "
+"tillgängligt. Skapa ett nytt lösenord vid behov."
 
 #: includes/users-admin.php:847
 msgid "The account has been disabled."
@@ -2886,7 +2951,9 @@ msgstr "Skapa familjekonto"
 msgid ""
 "Enter the person’s details. Family Archive will create the account and "
 "generate a password that you can give to them directly."
-msgstr "Ange personens uppgifter. Family Archive skapar kontot och genererar ett lösenord som du kan ge direkt till personen."
+msgstr ""
+"Ange personens uppgifter. Family Archive skapar kontot och genererar ett "
+"lösenord som du kan ge direkt till personen."
 
 #: includes/users-admin.php:1256
 msgid "First name"
@@ -3495,141 +3562,3 @@ msgstr ""
 "Klicka på ett personkort för att öppna personens profil med berättelser, "
 "fotografier och arkivmaterial. Klicka på %s för att centrera släktträdet på "
 "den personen."
-
-#~ msgid "Synchronization could not be started."
-#~ msgstr "Synkroniseringen kunde inte startas."
-
-#~ msgid "The selected genealogy provider is not available."
-#~ msgstr "Den valda släktforskningsleverantören är inte tillgänglig."
-
-#~ msgid "Synchronization complete."
-#~ msgstr "Synkroniseringen är klar."
-
-#, php-format
-#~ msgid "%d active people."
-#~ msgstr "%d aktiva personer."
-
-#, php-format
-#~ msgid "%d new profiles were created."
-#~ msgstr "%d nya profiler skapades."
-
-#, php-format
-#~ msgid "%d existing profiles were updated."
-#~ msgstr "%d befintliga profiler uppdaterades."
-
-#, php-format
-#~ msgid "%d profiles were reactivated."
-#~ msgstr "%d profiler återaktiverades."
-
-#, php-format
-#~ msgid ""
-#~ "%d profiles were hidden because the person is hidden or missing from the "
-#~ "provider."
-#~ msgstr ""
-#~ "%d profiler doldes eftersom personen är dold eller saknas hos "
-#~ "leverantören."
-
-#, php-format
-#~ msgid "%d errors."
-#~ msgstr "%d fel."
-
-#~ msgid "No profiles, photos, archive items, or stories were deleted."
-#~ msgstr ""
-#~ "Inga profiler, fotografier, arkivobjekt eller berättelser raderades."
-
-#~ msgid "Synchronize people"
-#~ msgstr "Synkronisera personer"
-
-#~ msgid "Hidden people"
-#~ msgstr "Dolda personer"
-
-#~ msgid "Review people hidden from the active archive."
-#~ msgstr "Granska personer som är dolda i det aktiva arkivet."
-
-#~ msgid ""
-#~ "The person has been made visible again and the archive has been "
-#~ "synchronized."
-#~ msgstr "Personen har gjorts synlig igen och arkivet har synkroniserats."
-
-#~ msgid "These people are marked as hidden by the active genealogy provider."
-#~ msgstr ""
-#~ "De här personerna är markerade som dolda av den aktiva "
-#~ "släktforskningsleverantören."
-
-#~ msgid ""
-#~ "The person and all linked material are preserved. Hidden status only "
-#~ "controls whether the person is shown in the archive."
-#~ msgstr ""
-#~ "Personen och allt kopplat material bevaras. Dold status styr bara om "
-#~ "personen visas i arkivet."
-
-#~ msgid "There are no hidden people."
-#~ msgstr "Det finns inga dolda personer."
-
-#~ msgid "External ID"
-#~ msgstr "Externt ID"
-
-#~ msgid "Living"
-#~ msgstr "Levande"
-
-#~ msgid "Make visible again"
-#~ msgstr "Gör synlig igen"
-
-#~ msgid "Genealogy provider"
-#~ msgstr "Släktforskningsleverantör"
-
-#~ msgid "No genealogy providers registered"
-#~ msgstr "Inga släktforskningsleverantörer registrerade"
-
-#~ msgid ""
-#~ "Choose which registered genealogy provider Family Archive should use."
-#~ msgstr ""
-#~ "Välj vilken registrerad släktforskningsleverantör Family Archive ska "
-#~ "använda."
-
-#~ msgid "Paternal grandfather"
-#~ msgstr "Farfar"
-
-#~ msgid "Paternal grandmother"
-#~ msgstr "Farmor"
-
-#~ msgid "Maternal grandfather"
-#~ msgstr "Morfar"
-
-#~ msgid "Maternal grandmother"
-#~ msgstr "Mormor"
-
-#, php-format
-#~ msgid "%s's father"
-#~ msgstr "%sfar"
-
-#, php-format
-#~ msgid "%s's mother"
-#~ msgstr "%smor"
-
-#, php-format
-#~ msgid ""
-#~ "Send the link below to %s. They can use it to choose their own password."
-#~ msgstr ""
-#~ "Skicka länken nedan till %s. Personen kan använda den för att välja sitt "
-#~ "eget lösenord."
-
-#~ msgid "Test password link"
-#~ msgstr "Testa lösenordslänk"
-
-#~ msgid ""
-#~ "The account was created, but the password link could not be created. "
-#~ "Generate a new link from the account actions below."
-#~ msgstr ""
-#~ "Kontot skapades, men lösenordslänken kunde inte skapas. Skapa en ny länk "
-#~ "via kontoåtgärderna nedan."
-
-#~ msgid "Waiting for password"
-#~ msgstr "Väntar på lösenord"
-
-#~ msgid ""
-#~ "Enter the person’s details. After the account is created, you will "
-#~ "receive a link they can use to choose their own password."
-#~ msgstr ""
-#~ "Ange personens uppgifter. När kontot har skapats får du en länk som "
-#~ "personen kan använda för att välja sitt eget lösenord."

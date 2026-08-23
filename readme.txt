@@ -1,5 +1,6 @@
 === Family Archive ===
 Tags: genealogy, family history, archive, photos, private
+Stable tag: 0.5.0
 Requires at least: 6.2
 Requires PHP: 8.0
 License: GPLv2 or later

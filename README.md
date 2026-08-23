@@ -9,15 +9,14 @@ authenticated archive.
 
 ## Status
 
-Family Archive is currently preparing its first public stable release.
+Family Archive 0.5.0 is the first public stable release.
 
-Current development version:
+Current stable version:
 
-    0.5.0-dev
+    0.5.0
 
 The 0.5 series introduces the native genealogy and GEDCOM foundation
-intended for the first public release. The main branch remains a
-development branch until 0.5.0 is formally released.
+for the first public release.
 
 ## Features
 
