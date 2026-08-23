@@ -2,23 +2,23 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Family Archive 0.4.0-rc1\n"
+"Project-Id-Version: Family Archive 0.5.0-dev\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/family-archive\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-20T05:42:17+00:00\n"
+"POT-Creation-Date: 2026-08-23T17:13:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: family-archive\n"
 
 #. Plugin Name of the plugin
 #: family-archive.php
-#: family-archive.php:79
-#: family-archive.php:83
-#: family-archive.php:244
+#: family-archive.php:97
+#: family-archive.php:101
+#: family-archive.php:158
 #: includes/navigation.php:259
 msgid "Family Archive"
 msgstr ""
@@ -43,92 +43,36 @@ msgstr ""
 msgid "https://codeberg.org/Jimmi"
 msgstr ""
 
-#: family-archive.php:152
-msgid "Synchronization could not be started."
+#: family-archive.php:171
+msgid "Genealogy engine:"
 msgstr ""
 
-#: family-archive.php:157
-msgid "The selected genealogy provider is not available."
-msgstr ""
-
-#: family-archive.php:172
-msgid "Synchronization complete."
-msgstr ""
-
-#. translators: %d: number of active people.
-#: family-archive.php:179
-#, php-format
-msgid "%d active people."
-msgstr ""
-
-#. translators: %d: number of newly created profiles.
-#: family-archive.php:188
-#, php-format
-msgid "%d new profiles were created."
-msgstr ""
-
-#. translators: %d: number of updated existing profiles.
-#: family-archive.php:197
-#, php-format
-msgid "%d existing profiles were updated."
-msgstr ""
-
-#. translators: %d: number of reactivated profiles.
-#: family-archive.php:206
-#, php-format
-msgid "%d profiles were reactivated."
-msgstr ""
-
-#. translators: %d: number of profiles hidden because their person is hidden or missing.
-#: family-archive.php:215
-#, php-format
-msgid "%d profiles were hidden because the person is hidden or missing from the provider."
-msgstr ""
-
-#. translators: %d: number of errors.
-#: family-archive.php:224
-#, php-format
-msgid "%d errors."
-msgstr ""
-
-#: family-archive.php:231
-msgid "No profiles, photos, archive items, or stories were deleted."
-msgstr ""
-
-#: family-archive.php:260
-msgid "Genealogy provider:"
-msgstr ""
-
-#: family-archive.php:273
+#: family-archive.php:184
 msgid "Available"
 msgstr ""
 
-#: family-archive.php:282
+#: family-archive.php:193
 #: includes/photo-identifications.php:340
 msgid "Not available"
 msgstr ""
 
-#: family-archive.php:295
-msgid "No genealogy provider is configured."
-msgstr ""
-
-#: family-archive.php:315
-msgid "Synchronize people"
+#: family-archive.php:206
+msgid "The native genealogy engine is not available."
 msgstr ""
 
 #. translators: 1: current image number, 2: total number of images.
-#: family-archive.php:635
+#: family-archive.php:521
 #, php-format
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: family-archive.php:641
+#: family-archive.php:527
 #: templates/photo-overview.php:423
 msgid "People:"
 msgstr ""
 
 #: includes/access.php:157
-msgid "This person is no longer part of the active family tree."
+msgid "This person is not published in the family archive."
 msgstr ""
 
 #: includes/access.php:161
@@ -162,48 +106,54 @@ msgstr ""
 
 #: includes/admin-navigation.php:42
 #: includes/admin-navigation.php:46
-#: includes/admin-navigation.php:292
+#: includes/admin-navigation.php:272
 #: includes/review-admin.php:339
 msgid "Material"
 msgstr ""
 
 #: includes/admin-navigation.php:58
 #: includes/admin-navigation.php:62
-#: includes/admin-navigation.php:367
+#: includes/admin-navigation.php:347
 msgid "People & Genealogy"
 msgstr ""
 
 #: includes/admin-navigation.php:74
 #: includes/admin-navigation.php:78
-#: includes/admin-navigation.php:451
+#: includes/admin-navigation.php:425
 msgid "Contributions & Review"
 msgstr ""
 
-#: includes/admin-navigation.php:204
+#: includes/admin-navigation.php:90
+#: includes/admin-navigation.php:94
+#: includes/system-status-admin.php:172
+msgid "System Status"
+msgstr ""
+
+#: includes/admin-navigation.php:184
 msgid "Open"
 msgstr ""
 
-#: includes/admin-navigation.php:296
+#: includes/admin-navigation.php:276
 msgid "Manage the photos, albums, and documents in the family archive."
 msgstr ""
 
-#: includes/admin-navigation.php:304
+#: includes/admin-navigation.php:284
 #: includes/navigation.php:273
 #: includes/person-photos.php:115
 #: includes/photo-overview.php:94
 #: includes/photos.php:14
 #: includes/photos.php:16
-#: includes/settings.php:625
+#: includes/settings.php:579
 #: templates/family-archive.php:751
 #: templates/photo-overview.php:48
 msgid "Photos"
 msgstr ""
 
-#: includes/admin-navigation.php:308
+#: includes/admin-navigation.php:288
 msgid "Manage individual photographs and their metadata."
 msgstr ""
 
-#: includes/admin-navigation.php:319
+#: includes/admin-navigation.php:299
 #: includes/albums.php:26
 #: includes/albums.php:28
 #: includes/navigation.php:280
@@ -212,64 +162,65 @@ msgstr ""
 msgid "Photo albums"
 msgstr ""
 
-#: includes/admin-navigation.php:323
+#: includes/admin-navigation.php:303
 msgid "Manage albums and the photographs they contain."
 msgstr ""
 
-#: includes/admin-navigation.php:334
-#: includes/settings.php:637
+#: includes/admin-navigation.php:314
+#: includes/settings.php:591
 msgid "Documents"
 msgstr ""
 
-#: includes/admin-navigation.php:338
+#: includes/admin-navigation.php:318
 msgid "Manage documents and other archive material."
 msgstr ""
 
-#: includes/admin-navigation.php:371
+#: includes/admin-navigation.php:351
 msgid "Manage people, relationships, and genealogical data."
 msgstr ""
 
-#: includes/admin-navigation.php:379
+#: includes/admin-navigation.php:359
 #: includes/contributions-admin.php:1031
 #: includes/navigation.php:266
 #: includes/persons.php:14
-#: includes/settings.php:619
+#: includes/settings.php:573
 #: templates/family-archive.php:734
 #: templates/person-overview.php:59
 msgid "People"
 msgstr ""
 
-#: includes/admin-navigation.php:383
+#: includes/admin-navigation.php:363
 msgid "Manage the people represented in the family archive."
 msgstr ""
 
-#: includes/admin-navigation.php:395
-#: includes/parent-relations.php:277
-#: includes/parent-relations.php:281
-#: includes/parent-relations.php:612
+#: includes/admin-navigation.php:375
+#: includes/parent-relations.php:340
+#: includes/parent-relations.php:344
+#: includes/parent-relations.php:675
 msgid "Parent relationships"
 msgstr ""
 
-#: includes/admin-navigation.php:399
+#: includes/admin-navigation.php:379
 msgid "Review and classify parent relationships."
 msgstr ""
 
-#: includes/admin-navigation.php:411
-#: includes/hidden-people-admin.php:15
-#: includes/hidden-people-admin.php:19
-#: includes/hidden-people-admin.php:289
-msgid "Hidden people"
+#: includes/admin-navigation.php:391
+#: includes/gedcom-import-admin.php:32
+#: includes/gedcom-import-admin.php:36
+#: includes/gedcom-import-admin.php:2275
+#: includes/gedcom-import-admin.php:3124
+msgid "Import GEDCOM"
 msgstr ""
 
-#: includes/admin-navigation.php:415
-msgid "Review people hidden from the active archive."
+#: includes/admin-navigation.php:395
+msgid "Preview and import genealogical data from a GEDCOM file."
 msgstr ""
 
-#: includes/admin-navigation.php:455
+#: includes/admin-navigation.php:429
 msgid "Review material and suggestions submitted by family members."
 msgstr ""
 
-#: includes/admin-navigation.php:463
+#: includes/admin-navigation.php:437
 #: includes/contributions-admin.php:18
 #: includes/contributions-admin.php:22
 #: includes/contributions-admin.php:126
@@ -279,51 +230,51 @@ msgstr ""
 msgid "Submitted material"
 msgstr ""
 
-#: includes/admin-navigation.php:467
+#: includes/admin-navigation.php:441
 msgid "Review material submitted to the archive."
 msgstr ""
 
-#: includes/admin-navigation.php:479
+#: includes/admin-navigation.php:453
 #: includes/photo-identifications-admin.php:18
 #: includes/photo-identifications-admin.php:22
 #: includes/photo-identifications-admin.php:158
 msgid "Photo identification suggestions"
 msgstr ""
 
-#: includes/admin-navigation.php:483
+#: includes/admin-navigation.php:457
 msgid "Review suggestions about people shown in photographs."
 msgstr ""
 
-#: includes/admin-navigation.php:495
+#: includes/admin-navigation.php:469
 #: includes/stories-admin.php:18
 #: includes/stories-admin.php:22
 #: includes/stories-admin.php:374
 msgid "Story submissions"
 msgstr ""
 
-#: includes/admin-navigation.php:499
+#: includes/admin-navigation.php:473
 msgid "Review stories suggested by family members."
 msgstr ""
 
-#: includes/admin-navigation.php:511
+#: includes/admin-navigation.php:485
 #: includes/review-admin.php:15
 #: includes/review-admin.php:19
 #: includes/review-admin.php:260
 msgid "Review requests"
 msgstr ""
 
-#: includes/admin-navigation.php:515
+#: includes/admin-navigation.php:489
 msgid "Review archive items awaiting editorial review."
 msgstr ""
 
-#: includes/admin-navigation.php:527
+#: includes/admin-navigation.php:501
 #: includes/users-admin.php:18
 #: includes/users-admin.php:22
-#: includes/users-admin.php:740
+#: includes/users-admin.php:655
 msgid "Family accounts"
 msgstr ""
 
-#: includes/admin-navigation.php:531
+#: includes/admin-navigation.php:505
 msgid "Manage accounts and access for family members."
 msgstr ""
 
@@ -508,7 +459,7 @@ msgstr ""
 
 #: includes/albums.php:1069
 #: includes/persons.php:18
-#: includes/settings.php:658
+#: includes/settings.php:612
 #: includes/stories-admin.php:613
 #: templates/archive-overview.php:171
 #: templates/photo-overview.php:97
@@ -629,7 +580,7 @@ msgid "Document types"
 msgstr ""
 
 #: includes/archive.php:68
-#: includes/settings.php:682
+#: includes/settings.php:636
 #: templates/archive-overview.php:114
 msgid "Document type"
 msgstr ""
@@ -763,7 +714,7 @@ msgid "Approximate date"
 msgstr ""
 
 #: includes/contributions-admin.php:360
-#: includes/person-names.php:1497
+#: includes/person-names.php:1321
 #: includes/stories-admin.php:694
 #: templates/archive.php:951
 #: templates/archive.php:960
@@ -795,10 +746,10 @@ msgstr ""
 
 #: includes/contributions-admin.php:405
 #: includes/contributions-admin.php:1007
-#: includes/person-names.php:1521
+#: includes/person-names.php:1345
 #: includes/photo-identifications-admin.php:214
 #: includes/stories-admin.php:778
-#: includes/users-admin.php:1017
+#: includes/users-admin.php:971
 msgid "Status"
 msgstr ""
 
@@ -851,13 +802,14 @@ msgstr ""
 #: includes/photos.php:15
 #: includes/photos.php:17
 #: includes/review-admin.php:416
-#: includes/settings.php:664
+#: includes/settings.php:618
 #: templates/photo.php:70
 msgid "Photo"
 msgstr ""
 
 #: includes/contributions-admin.php:850
 #: includes/person-archive.php:67
+#: includes/person-removal-admin.php:755
 #: includes/person-timeline.php:278
 #: includes/review-admin.php:424
 msgid "Archive material"
@@ -900,14 +852,16 @@ msgid "Reject"
 msgstr ""
 
 #: includes/contributions-admin.php:1441
-#: includes/hidden-people-admin.php:83
-#: includes/parent-relations.php:312
+#: includes/gedcom-import-admin.php:2029
+#: includes/parent-relations.php:375
+#: includes/person-removal-admin.php:606
+#: includes/person-removal-admin.php:933
 #: includes/photo-identifications-admin.php:881
 #: includes/review-admin.php:92
 #: includes/stories-admin.php:137
-#: includes/users-admin.php:201
-#: includes/users-admin.php:418
-#: includes/users-admin.php:532
+#: includes/users-admin.php:143
+#: includes/users-admin.php:334
+#: includes/users-admin.php:447
 msgid "You do not have permission to perform this action."
 msgstr ""
 
@@ -921,7 +875,7 @@ msgstr ""
 
 #: includes/contributions-admin.php:1549
 #: includes/photo-identifications-admin.php:1056
-#: includes/users-admin.php:640
+#: includes/users-admin.php:555
 msgid "Invalid action."
 msgstr ""
 
@@ -970,7 +924,7 @@ msgid "No submitted material found"
 msgstr ""
 
 #: includes/contributions.php:103
-#: includes/settings.php:676
+#: includes/settings.php:630
 #: templates/archive.php:330
 msgid "Document"
 msgstr ""
@@ -980,8 +934,8 @@ msgid "Video"
 msgstr ""
 
 #: includes/contributions.php:115
-#: includes/parent-relations.php:1190
-#: includes/person-names.php:889
+#: includes/parent-relations.php:1253
+#: includes/person-names.php:713
 msgid "Other"
 msgstr ""
 
@@ -990,7 +944,9 @@ msgid "Not sure"
 msgstr ""
 
 #: includes/contributions.php:139
-#: includes/person-names.php:895
+#: includes/gedcom-import-admin.php:2769
+#: includes/gedcom-import-admin.php:2786
+#: includes/person-names.php:719
 msgid "Unknown"
 msgstr ""
 
@@ -1098,92 +1054,649 @@ msgstr ""
 msgid "The file could not be uploaded."
 msgstr ""
 
-#: includes/hidden-people-admin.php:54
-#: includes/hidden-people-admin.php:174
-#: includes/parent-relations.php:456
-#: templates/person.php:68
-msgid "The genealogy provider is not available."
+#: includes/events.php:211
+#: includes/events.php:373
+msgid "Invalid genealogy import source."
 msgstr ""
 
-#: includes/hidden-people-admin.php:123
-msgid "Invalid person."
+#: includes/events.php:250
+msgid "Could not deactivate previously imported genealogy events."
 msgstr ""
 
-#: includes/hidden-people-admin.php:155
-#: includes/review-admin.php:132
-#: includes/review.php:333
-msgid "The request could not be verified."
+#: includes/events.php:398
+msgid "A genealogy event must belong to exactly one person or family."
 msgstr ""
 
-#: includes/hidden-people-admin.php:193
-msgid "The genealogy provider could not be updated."
+#: includes/events.php:415
+msgid "The genealogy event references an invalid person."
 msgstr ""
 
-#: includes/hidden-people-admin.php:306
-msgid "The person has been made visible again and the archive has been synchronized."
+#: includes/events.php:447
+msgid "The genealogy event references an invalid family."
 msgstr ""
 
-#: includes/hidden-people-admin.php:336
-msgid "These people are marked as hidden by the active genealogy provider."
+#: includes/events.php:460
+msgid "The genealogy event type is missing."
 msgstr ""
 
-#: includes/hidden-people-admin.php:345
-msgid "The person and all linked material are preserved. Hidden status only controls whether the person is shown in the archive."
+#: includes/events.php:472
+msgid "The genealogy event source identity is missing."
 msgstr ""
 
-#: includes/hidden-people-admin.php:360
-msgid "There are no hidden people."
+#: includes/events.php:489
+msgid "The genealogy event source key is invalid."
 msgstr ""
 
-#: includes/hidden-people-admin.php:377
-#: includes/users-admin.php:1014
-#: templates/person-overview.php:109
-msgid "Name"
+#: includes/events.php:515
+msgid "The genealogy event source identity belongs to another import source."
 msgstr ""
 
-#: includes/hidden-people-admin.php:378
-#: includes/person-timeline.php:53
-#: templates/person.php:852
-msgid "Born"
+#: includes/events.php:622
+msgid "Could not update the imported genealogy event."
 msgstr ""
 
-#: includes/hidden-people-admin.php:379
-msgid "External ID"
+#: includes/events.php:675
+msgid "Could not create the imported genealogy event."
 msgstr ""
 
-#: includes/hidden-people-admin.php:380
-msgid "Living"
+#: includes/gedcom-event-writer.php:522
+#, php-format
+msgid "Could not resolve the GEDCOM event owner %s."
 msgstr ""
 
-#: includes/hidden-people-admin.php:381
-#: includes/photo-identifications-admin.php:215
-msgid "Action"
+#: includes/gedcom-event-writer.php:543
+#, php-format
+msgid "The GEDCOM event owner %s has no native JFA identity."
 msgstr ""
 
-#: includes/hidden-people-admin.php:527
-#: includes/person-names.php:1602
-msgid "Yes"
+#: includes/gedcom-event-writer.php:613
+#, php-format
+msgid "Could not resolve the GEDCOM event family %s."
 msgstr ""
 
-#: includes/hidden-people-admin.php:531
-#: includes/person-names.php:1606
-msgid "No"
+#: includes/gedcom-event-writer.php:651
+#, php-format
+msgid "The GEDCOM event family %s has no native JFA identity."
 msgstr ""
 
-#: includes/hidden-people-admin.php:594
-msgid "Make visible again"
+#: includes/gedcom-event-writer.php:702
+msgid "The normalized GEDCOM event is invalid."
+msgstr ""
+
+#: includes/gedcom-event-writer.php:735
+#, php-format
+msgid "Unsupported GEDCOM event type: %s."
+msgstr ""
+
+#: includes/gedcom-event-writer.php:771
+msgid "Could not create the GEDCOM event identity."
+msgstr ""
+
+#: includes/gedcom-event-writer.php:848
+msgid "The GEDCOM event owner type is invalid."
+msgstr ""
+
+#: includes/gedcom-event-writer.php:890
+#: includes/gedcom-import-planner.php:172
+#: includes/gedcom-relation-writer.php:426
+msgid "The normalized GEDCOM document is invalid."
+msgstr ""
+
+#: includes/gedcom-event-writer.php:908
+#: includes/gedcom-importer.php:283
+#: includes/gedcom-importer.php:960
+#: includes/gedcom-name-writer.php:98
+#: includes/gedcom-person-writer.php:224
+#: includes/gedcom-relation-writer.php:444
+#: includes/genealogy-imports.php:630
+#: includes/genealogy-imports.php:1071
+#: includes/genealogy-imports.php:2006
+#: includes/genealogy-imports.php:2570
+#: includes/genealogy-imports.php:2838
+msgid "The import source does not exist."
+msgstr ""
+
+#: includes/gedcom-event-writer.php:1016
+msgid "A preflighted GEDCOM event owner could not be found."
+msgstr ""
+
+#: includes/gedcom-event-writer.php:1119
+msgid "A preflighted GEDCOM event family could not be found."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:255
+msgid "The GEDCOM file could not be uploaded."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:285
+msgid "Please select a file with the .ged extension."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:311
+msgid "The uploaded GEDCOM file could not be verified."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:333
+msgid "The GEDCOM file is empty."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:353
+#, php-format
+msgid "The GEDCOM file is larger than the current upload limit of %s."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:382
+msgid "The temporary directory is not writable."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:406
+msgid "The GEDCOM file could not be moved to temporary storage."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:674
+#, php-format
+msgid "The GEDCOM file contains %d parsing or normalization errors."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:719
+msgid "The selected GEDCOM import source does not exist."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:751
+msgid "GEDCOM import"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:862
+#: includes/genealogy-imports.php:1380
+msgid "The import source has no stable identity."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:1463
+#: includes/gedcom-import-admin.php:1700
+msgid "You do not have permission to import genealogy data."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:1732
+msgid "The GEDCOM preview has expired. Please select the file again."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:1779
+msgid "The temporary GEDCOM file is no longer available. Please select the file again."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:1810
+msgid "Please confirm that you want to perform a full reimport of the selected source."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:1833
+msgid "This preview contains conflicts or errors and cannot be imported."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:1870
+#, php-format
+msgid "The GEDCOM import failed: %s"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2073
+msgid "The GEDCOM preview was discarded."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2285
+msgid "Import people and basic family relationships from a GEDCOM file into Family Archive."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2294
+msgid "Family Archive uses GEDCOM as an import bridge. Continue editing the full family tree in your genealogy program and reimport it here when needed."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2343
+msgid "GEDCOM import completed."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2360
+#: includes/gedcom-import-admin.php:2525
+#: includes/gedcom-import-admin.php:2749
+#: includes/person-removal-admin.php:535
+msgid "Import source"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2370
+msgid "People created"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2380
+msgid "People updated"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2390
+msgid "Names created"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2400
+msgid "Names updated"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2410
+#: includes/gedcom-import-admin.php:2899
+msgid "Families"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2420
+#: includes/gedcom-import-admin.php:2925
+msgid "Parent-child relationships"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2440
+msgid "1. Select GEDCOM file"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2483
+msgid "GEDCOM file"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2503
+#, php-format
+msgid "The file is kept only temporarily. Current upload limit: %s."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2549
+msgid "New import source"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2631
+msgid "Choose the same source when reimporting an updated export. Choose New import source only for a separate genealogy source."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2646
+msgid "Preview import"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2710
+msgid "2. Preview"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2725
+msgid "File"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2735
+msgid "File size"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2759
+msgid "Source program"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2776
+msgid "Source program version"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2793
+msgid "GEDCOM version"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2803
+msgid "Detected dialect"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2819
+msgid "Planned changes"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2834
+msgid "People in file"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2847
+msgid "People to create"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2860
+msgid "People to update"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2873
+msgid "Identity conflicts"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2886
+#: includes/person-names.php:1075
+msgid "Names"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2912
+msgid "Family memberships"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2938
+msgid "Warnings"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2951
+msgid "Errors"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2982
+msgid "This is a full reimport of an existing source."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:2992
+msgid "Imported records that no longer exist in the selected GEDCOM file are preserved in Family Archive but marked inactive for this source."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:3002
+#, php-format
+msgid "Missing from the new file: %1$d people, %2$d names, %3$d families."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:3045
+msgid "This file cannot be imported until the reported conflicts or errors have been resolved."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:3058
+msgid "3. Import"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:3111
+msgid "I understand that this is a full reimport of the selected source."
+msgstr ""
+
+#: includes/gedcom-import-admin.php:3174
+msgid "Discard preview"
+msgstr ""
+
+#: includes/gedcom-import-admin.php:3191
+msgid "The temporary GEDCOM file is automatically removed after two hours if you do not continue."
+msgstr ""
+
+#: includes/gedcom-import-planner.php:195
+#: includes/genealogy-imports.php:1832
+msgid "The import source ID is invalid."
+msgstr ""
+
+#: includes/gedcom-importer.php:159
+msgid "The GEDCOM import failed."
+msgstr ""
+
+#: includes/gedcom-importer.php:306
+msgid "The GEDCOM import plan contains person identity conflicts."
+msgstr ""
+
+#: includes/gedcom-importer.php:322
+msgid "The GEDCOM document contains errors and cannot be imported."
+msgstr ""
+
+#: includes/gedcom-importer.php:347
+msgid "The GEDCOM import transaction could not be started."
+msgstr ""
+
+#: includes/gedcom-importer.php:630
+#, php-format
+msgid "%d genealogy relationship errors occurred during import."
+msgstr ""
+
+#: includes/gedcom-importer.php:695
+#, php-format
+msgid "%d genealogy event errors occurred during import."
+msgstr ""
+
+#: includes/gedcom-importer.php:841
+msgid "The GEDCOM import could not be committed."
+msgstr ""
+
+#: includes/gedcom-name-writer.php:80
+msgid "The GEDCOM person could not be used for name import."
+msgstr ""
+
+#: includes/gedcom-name-writer.php:120
+#: includes/gedcom-person-writer.php:246
+msgid "The GEDCOM person has no stable xref."
+msgstr ""
+
+#: includes/gedcom-name-writer.php:158
+msgid "The JFA person is not linked to this GEDCOM source identity."
+msgstr ""
+
+#: includes/gedcom-name-writer.php:366
+#, php-format
+msgid "GEDCOM name %s could not be saved."
+msgstr ""
+
+#: includes/gedcom-normalizer.php:1463
+msgid "The GEDCOM document could not be normalized."
+msgstr ""
+
+#: includes/gedcom-person-writer.php:166
+#, php-format
+msgid "Unnamed person %s"
+msgstr ""
+
+#: includes/gedcom-person-writer.php:175
+msgid "Unnamed person"
+msgstr ""
+
+#: includes/gedcom-person-writer.php:206
+msgid "The normalized GEDCOM person is invalid."
+msgstr ""
+
+#: includes/gedcom-person-writer.php:277
+msgid "The GEDCOM person source identity could not be created."
+msgstr ""
+
+#: includes/gedcom-person-writer.php:324
+msgid "The GEDCOM xref matches an existing person, but its persistent identity has changed."
+msgstr ""
+
+#: includes/gedcom-person-writer.php:353
+msgid "The persistent GEDCOM identity matches more than one existing source link."
+msgstr ""
+
+#: includes/gedcom-person-writer.php:415
+msgid "The source identity points to a JFA person that no longer exists."
+msgstr ""
+
+#: includes/gedcom-person-writer.php:438
+msgid "This JFA person has multiple active import sources and requires an explicit merge policy before source data can be updated."
+msgstr ""
+
+#: includes/gedcom-person-writer.php:494
+msgid "The JFA person could not be created."
+msgstr ""
+
+#: includes/gedcom-person-writer.php:586
+msgid "The persistent GEDCOM person identity could not be saved."
+msgstr ""
+
+#: includes/gedcom-person-writer.php:640
+msgid "The native JFA person data could not be saved."
+msgstr ""
+
+#: includes/gedcom-reader.php:1582
+msgid "The GEDCOM file could not be read."
+msgstr ""
+
+#: includes/gedcom-reader.php:1600
+msgid "The GEDCOM file could not be loaded."
+msgstr ""
+
+#: includes/gedcom-relation-writer.php:260
+msgid "At least one GEDCOM family has no stable xref."
+msgstr ""
+
+#: includes/gedcom-relation-writer.php:299
+#, php-format
+msgid "%d GEDCOM person references do not yet have JFA source links."
+msgstr ""
+
+#: includes/genealogy-imports.php:555
+msgid "The source link to migrate does not exist."
+msgstr ""
+
+#: includes/genealogy-imports.php:612
+msgid "The source link identity could not be migrated."
+msgstr ""
+
+#: includes/genealogy-imports.php:651
+msgid "The new source identity could not be created."
+msgstr ""
+
+#: includes/genealogy-imports.php:674
+msgid "The new source identity already belongs to another source link."
+msgstr ""
+
+#: includes/genealogy-imports.php:759
+#, php-format
+msgid "The source identity could not be migrated: %s"
+msgstr ""
+
+#: includes/genealogy-imports.php:1083
+#: includes/genealogy-imports.php:2582
+msgid "The source person ID is missing."
+msgstr ""
+
+#: includes/genealogy-imports.php:1105
+msgid "The exclusion source identity could not be created."
+msgstr ""
+
+#: includes/genealogy-imports.php:1126
+msgid "The source identity is still linked to a JFA person and cannot be excluded yet."
+msgstr ""
+
+#: includes/genealogy-imports.php:1198
+#, php-format
+msgid "The import exclusion could not be updated: %s"
+msgstr ""
+
+#: includes/genealogy-imports.php:1256
+#, php-format
+msgid "The import exclusion could not be saved: %s"
+msgstr ""
+
+#: includes/genealogy-imports.php:1318
+#, php-format
+msgid "The import exclusion could not be deleted: %s"
+msgstr ""
+
+#: includes/genealogy-imports.php:1356
+msgid "The GEDCOM exclusion filter received invalid input."
+msgstr ""
+
+#: includes/genealogy-imports.php:1848
+msgid "An import source with this ID already exists."
+msgstr ""
+
+#: includes/genealogy-imports.php:1867
+msgid "The import source needs a name."
+msgstr ""
+
+#: includes/genealogy-imports.php:1952
+#, php-format
+msgid "The import source could not be saved: %s"
+msgstr ""
+
+#: includes/genealogy-imports.php:2018
+msgid "The GEDCOM document is invalid."
+msgstr ""
+
+#: includes/genealogy-imports.php:2109
+msgid "The GEDCOM file hash is invalid."
+msgstr ""
+
+#: includes/genealogy-imports.php:2139
+msgid "The import report could not be encoded."
+msgstr ""
+
+#: includes/genealogy-imports.php:2360
+#, php-format
+msgid "The import run could not be saved: %s"
+msgstr ""
+
+#: includes/genealogy-imports.php:2552
+msgid "The JFA person does not exist."
+msgstr ""
+
+#: includes/genealogy-imports.php:2603
+msgid "The source identity could not be created."
+msgstr ""
+
+#: includes/genealogy-imports.php:2633
+#, php-format
+msgid "The source identity is already linked to JFA person %d."
+msgstr ""
+
+#: includes/genealogy-imports.php:2722
+#, php-format
+msgid "The source link could not be updated: %s"
+msgstr ""
+
+#: includes/genealogy-imports.php:2791
+#, php-format
+msgid "The source link could not be saved: %s"
+msgstr ""
+
+#: includes/genealogy-imports.php:2882
+#, php-format
+msgid "The source links could not be updated: %s"
+msgstr ""
+
+#: includes/installer.php:492
+msgid "The legacy genealogy provider setting could not be removed."
+msgstr ""
+
+#: includes/installer.php:525
+msgid "The private storage strategy could not be initialized."
+msgstr ""
+
+#: includes/installer.php:587
+#, php-format
+msgid "The persistent person identity column could not be installed: %s"
+msgstr ""
+
+#: includes/installer.php:621
+#, php-format
+msgid "The persistent person identity index could not be installed: %s"
+msgstr ""
+
+#: includes/installer.php:662
+#, php-format
+msgid "The persistent family identity column could not be installed: %s"
+msgstr ""
+
+#: includes/installer.php:696
+#, php-format
+msgid "The persistent family identity index could not be installed: %s"
+msgstr ""
+
+#: includes/installer.php:768
+#, php-format
+msgid "Existing persistent person identities could not be migrated: %s"
+msgstr ""
+
+#: includes/installer.php:840
+#, php-format
+msgid "Existing persistent family identities could not be migrated: %s"
+msgstr ""
+
+#: includes/installer.php:898
+#, php-format
+msgid "The persistent exclusion identity column could not be installed: %s"
+msgstr ""
+
+#: includes/installer.php:932
+#, php-format
+msgid "The persistent exclusion identity index could not be installed: %s"
 msgstr ""
 
 #: includes/navigation.php:294
-#: includes/settings.php:643
+#: includes/settings.php:597
 #: templates/family-archive.php:802
-#: templates/person.php:1305
+#: templates/person.php:1395
 #: templates/tree.php:56
 msgid "Family tree"
 msgstr ""
 
 #: includes/navigation.php:304
-#: includes/settings.php:649
+#: includes/settings.php:603
 msgid "Contribute"
 msgstr ""
 
@@ -1206,255 +1719,288 @@ msgstr ""
 msgid "Log out"
 msgstr ""
 
-#: includes/parent-relations.php:124
+#: includes/parent-relations.php:187
+#: includes/tree.php:599
 msgid "Foster parent"
 msgstr ""
 
-#: includes/parent-relations.php:130
+#: includes/parent-relations.php:193
 msgid "Foster parents"
 msgstr ""
 
-#: includes/parent-relations.php:136
+#: includes/parent-relations.php:199
 msgid "Foster father"
 msgstr ""
 
-#: includes/parent-relations.php:142
+#: includes/parent-relations.php:205
 msgid "Foster mother"
 msgstr ""
 
-#: includes/parent-relations.php:153
+#: includes/parent-relations.php:216
+#: includes/tree.php:605
 msgid "Adoptive parent"
 msgstr ""
 
-#: includes/parent-relations.php:159
+#: includes/parent-relations.php:222
 msgid "Adoptive parents"
 msgstr ""
 
-#: includes/parent-relations.php:165
+#: includes/parent-relations.php:228
 msgid "Adoptive father"
 msgstr ""
 
-#: includes/parent-relations.php:171
+#: includes/parent-relations.php:234
 msgid "Adoptive mother"
 msgstr ""
 
-#: includes/parent-relations.php:182
-#: includes/parent-relations.php:1173
+#: includes/parent-relations.php:245
+#: includes/parent-relations.php:1236
+#: includes/tree.php:611
 msgid "Stepparent"
 msgstr ""
 
-#: includes/parent-relations.php:188
+#: includes/parent-relations.php:251
 msgid "Stepparents"
 msgstr ""
 
-#: includes/parent-relations.php:194
+#: includes/parent-relations.php:257
 msgid "Stepfather"
 msgstr ""
 
-#: includes/parent-relations.php:200
+#: includes/parent-relations.php:263
 msgid "Stepmother"
 msgstr ""
 
-#: includes/parent-relations.php:211
+#: includes/parent-relations.php:274
 msgid "Other parent relationship"
 msgstr ""
 
-#: includes/parent-relations.php:217
+#: includes/parent-relations.php:280
 msgid "Other parent relationships"
 msgstr ""
 
-#: includes/parent-relations.php:223
-#: includes/parent-relations.php:229
-#: includes/tree.php:712
-#: includes/tree.php:718
+#: includes/parent-relations.php:286
+#: includes/parent-relations.php:292
+#: includes/tree.php:617
+#: includes/tree.php:625
+#: includes/tree.php:930
+#: includes/tree.php:951
 msgid "Parent"
 msgstr ""
 
-#: includes/parent-relations.php:240
+#: includes/parent-relations.php:303
 msgid "Additional parent relationship"
 msgstr ""
 
-#: includes/parent-relations.php:246
+#: includes/parent-relations.php:309
 msgid "Additional parent relationships"
 msgstr ""
 
-#: includes/parent-relations.php:252
-#: includes/tree.php:907
+#: includes/parent-relations.php:315
 msgid "Father"
 msgstr ""
 
-#: includes/parent-relations.php:258
-#: includes/tree.php:928
+#: includes/parent-relations.php:321
 msgid "Mother"
 msgstr ""
 
-#: includes/parent-relations.php:398
+#: includes/parent-relations.php:461
 msgid "Invalid relationship details."
 msgstr ""
 
-#: includes/parent-relations.php:621
-msgid "You can classify additional parent families here, such as foster or adoptive families. The family connections themselves are managed by the active genealogy provider."
+#: includes/parent-relations.php:519
+msgid "The genealogy data layer is not available."
 msgstr ""
 
-#: includes/parent-relations.php:636
+#: includes/parent-relations.php:684
+msgid "You can classify additional parent families here, such as foster or adoptive families. The family connections themselves are managed by Family Archive."
+msgstr ""
+
+#: includes/parent-relations.php:699
 msgid "The relationship type has been saved."
 msgstr ""
 
-#: includes/parent-relations.php:669
+#: includes/parent-relations.php:732
 msgid "There are no people with multiple parent families."
 msgstr ""
 
-#: includes/parent-relations.php:966
-#: templates/person.php:1085
+#: includes/parent-relations.php:1029
+#: templates/person.php:1175
 msgid "Family"
 msgstr ""
 
-#: includes/parent-relations.php:984
+#: includes/parent-relations.php:1047
 msgid "Primary parent family"
 msgstr ""
 
-#: includes/parent-relations.php:1001
+#: includes/parent-relations.php:1064
 msgid "Parent 1:"
 msgstr ""
 
-#: includes/parent-relations.php:1022
+#: includes/parent-relations.php:1085
 msgid "Parent 2:"
 msgstr ""
 
-#: includes/parent-relations.php:1101
+#: includes/parent-relations.php:1164
 msgid "Relationship type:"
 msgstr ""
 
-#: includes/parent-relations.php:1122
+#: includes/parent-relations.php:1185
 msgid "Not specified"
 msgstr ""
 
-#: includes/parent-relations.php:1139
+#: includes/parent-relations.php:1202
 msgid "Foster"
 msgstr ""
 
-#: includes/parent-relations.php:1156
+#: includes/parent-relations.php:1219
 msgid "Adoptive"
 msgstr ""
 
-#: includes/parent-relations.php:1202
+#: includes/parent-relations.php:1265
 msgid "Save"
 msgstr ""
 
-#: includes/person-names.php:859
+#: includes/person-names.php:683
 msgid "Birth name"
 msgstr ""
 
-#: includes/person-names.php:865
+#: includes/person-names.php:689
 msgid "Name after marriage"
 msgstr ""
 
-#: includes/person-names.php:871
+#: includes/person-names.php:695
 msgid "Changed name"
 msgstr ""
 
-#: includes/person-names.php:877
+#: includes/person-names.php:701
 msgid "Used name"
 msgstr ""
 
-#: includes/person-names.php:883
+#: includes/person-names.php:707
 msgid "Alias"
 msgstr ""
 
-#: includes/person-names.php:1166
+#: includes/person-names.php:990
 msgid "e.g. 1957"
 msgstr ""
 
-#: includes/person-names.php:1190
+#: includes/person-names.php:1014
 msgid "e.g. 1984"
 msgstr ""
 
-#: includes/person-names.php:1251
-msgid "Names"
-msgstr ""
-
-#: includes/person-names.php:1314
+#: includes/person-names.php:1138
 msgid "JFA names are curated archive data. Imported names are kept separately and cannot overwrite your corrections."
 msgstr ""
 
-#: includes/person-names.php:1323
+#: includes/person-names.php:1147
 msgid "Names in JFA"
 msgstr ""
 
-#: includes/person-names.php:1344
+#: includes/person-names.php:1168
 msgid "Use the imported/default name as display name"
 msgstr ""
 
-#: includes/person-names.php:1358
+#: includes/person-names.php:1182
 msgid "Given names"
 msgstr ""
 
-#: includes/person-names.php:1366
+#: includes/person-names.php:1190
 msgid "Surname"
 msgstr ""
 
-#: includes/person-names.php:1374
+#: includes/person-names.php:1198
 msgid "Name type"
 msgstr ""
 
-#: includes/person-names.php:1382
+#: includes/person-names.php:1206
 msgid "Valid from"
 msgstr ""
 
-#: includes/person-names.php:1390
+#: includes/person-names.php:1214
 msgid "Valid to"
 msgstr ""
 
-#: includes/person-names.php:1398
+#: includes/person-names.php:1222
 msgid "Display"
 msgstr ""
 
-#: includes/person-names.php:1406
+#: includes/person-names.php:1230
 #: includes/photo-identifications-admin.php:628
 #: includes/photo-identifications-admin.php:754
 #: includes/stories-admin.php:943
 msgid "Delete"
 msgstr ""
 
-#: includes/person-names.php:1446
+#: includes/person-names.php:1270
 msgid "Add another name"
 msgstr ""
 
-#: includes/person-names.php:1456
+#: includes/person-names.php:1280
 msgid "Dates may be approximate text for now, for example “circa 1957”."
 msgstr ""
 
-#: includes/person-names.php:1466
+#: includes/person-names.php:1290
 msgid "Imported name information"
 msgstr ""
 
-#: includes/person-names.php:1477
+#: includes/person-names.php:1301
 msgid "These rows are read-only source data. JFA does not assume that the source name type is correct."
 msgstr ""
 
-#: includes/person-names.php:1489
+#: includes/person-names.php:1313
 msgid "Imported name"
 msgstr ""
 
-#: includes/person-names.php:1505
+#: includes/person-names.php:1329
 msgid "Source type"
 msgstr ""
 
-#: includes/person-names.php:1513
+#: includes/person-names.php:1337
 msgid "Primary in source"
 msgstr ""
 
-#: includes/person-names.php:1620
-#: includes/users-admin.php:1105
+#: includes/person-names.php:1426
+msgid "Yes"
+msgstr ""
+
+#: includes/person-names.php:1430
+msgid "No"
+msgstr ""
+
+#: includes/person-names.php:1444
+#: includes/users-admin.php:1043
 msgid "Active"
 msgstr ""
 
-#: includes/person-names.php:1624
+#: includes/person-names.php:1448
 msgid "No longer present in source"
 msgstr ""
 
-#: includes/person-names.php:1641
+#: includes/person-names.php:1465
 msgid "No imported name information is available."
+msgstr ""
+
+#: includes/person-names.php:2344
+msgid "The imported-name source is invalid."
+msgstr ""
+
+#: includes/person-names.php:2387
+#, php-format
+msgid "The imported names could not be updated: %s"
+msgstr ""
+
+#: includes/person-names.php:2523
+msgid "The imported name identity could not be migrated."
+msgstr ""
+
+#: includes/person-names.php:2551
+msgid "The new imported name identity already exists."
+msgstr ""
+
+#: includes/person-names.php:2595
+#, php-format
+msgid "The imported name identity could not be migrated: %s"
 msgstr ""
 
 #. translators: %s: photo date or time period.
@@ -1475,8 +2021,167 @@ msgstr ""
 msgid "View all photos"
 msgstr ""
 
+#: includes/person-removal-admin.php:85
+#: includes/person-removal-admin.php:89
+#: includes/person-removal-admin.php:713
+msgid "Remove person from archive"
+msgstr ""
+
+#: includes/person-removal-admin.php:113
+msgid "Photographs"
+msgstr ""
+
+#: includes/person-removal-admin.php:119
+msgid "Documents and archive items"
+msgstr ""
+
+#: includes/person-removal-admin.php:125
+msgid "Album image identifications"
+msgstr ""
+
+#: includes/person-removal-admin.php:131
+msgid "Stories"
+msgstr ""
+
+#: includes/person-removal-admin.php:137
+msgid "Photo identification decisions"
+msgstr ""
+
+#: includes/person-removal-admin.php:163
+msgid "Archive membership"
+msgstr ""
+
+#: includes/person-removal-admin.php:201
+msgid "Save the person before managing archive membership."
+msgstr ""
+
+#: includes/person-removal-admin.php:229
+#, php-format
+msgid "This person is connected to %d archive item."
+msgid_plural "This person is connected to %d archive items."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/person-removal-admin.php:246
+msgid "Archive material must be reviewed before the person can be removed."
+msgstr ""
+
+#: includes/person-removal-admin.php:257
+msgid "This person can be removed from the family archive."
+msgstr ""
+
+#: includes/person-removal-admin.php:280
+msgid "Review removal"
+msgstr ""
+
+#: includes/person-removal-admin.php:337
+#: includes/person-removal-admin.php:904
+msgid "Remove from archive"
+msgstr ""
+
+#: includes/person-removal-admin.php:488
+msgid "This person has no linked import identity. No import exclusion is required."
+msgstr ""
+
+#: includes/person-removal-admin.php:585
+msgid "Family Archive will remember these source identities as excluded so that the person is not recreated automatically by a later import from the same source."
+msgstr ""
+
+#: includes/person-removal-admin.php:652
+#: includes/person-removal-admin.php:991
+#: includes/review-admin.php:132
+#: includes/review.php:333
+msgid "The request could not be verified."
+msgstr ""
+
+#: includes/person-removal-admin.php:673
+#: includes/stories.php:152
+#: templates/person.php:90
+msgid "The person could not be found."
+msgstr ""
+
+#: includes/person-removal-admin.php:742
+msgid "Archive material was added or changed after the confirmation page was opened. Review the references again before removing this person."
+msgstr ""
+
+#: includes/person-removal-admin.php:772
+msgid "Import identities"
+msgstr ""
+
+#: includes/person-removal-admin.php:797
+msgid "This person cannot be removed yet."
+msgstr ""
+
+#: includes/person-removal-admin.php:807
+msgid "The person is still connected to archive material. Move or remove those person associations first; Family Archive will not detach or delete material automatically."
+msgstr ""
+
+#: includes/person-removal-admin.php:823
+msgid "This action permanently removes the person profile and its genealogical links from Family Archive."
+msgstr ""
+
+#: includes/person-removal-admin.php:833
+msgid "If the person came from an import source, that source identity will be remembered as excluded so that a later reimport does not recreate the person automatically."
+msgstr ""
+
+#: includes/person-removal-admin.php:891
+msgid "Cancel"
+msgstr ""
+
+#: includes/person-removal-admin.php:958
+msgid "Invalid person."
+msgstr ""
+
+#: includes/person-removal-admin.php:1113
+msgid "The person has been removed from Family Archive."
+msgstr ""
+
+#: includes/person-removal.php:399
+#, php-format
+msgid "The person could not be removed because a database operation failed: %s"
+msgstr ""
+
+#: includes/person-removal.php:443
+msgid "The person does not exist."
+msgstr ""
+
+#: includes/person-removal.php:476
+#, php-format
+msgid "This person is still connected to %d archive items and cannot be removed yet."
+msgstr ""
+
+#: includes/person-removal.php:584
+msgid "The person removal transaction could not be started."
+msgstr ""
+
+#: includes/person-removal.php:644
+msgid "The person could not be removed."
+msgstr ""
+
+#: includes/person-removal.php:732
+msgid "The person has an invalid import source link."
+msgstr ""
+
+#: includes/person-removal.php:850
+#, php-format
+msgid "The person relationships could not be removed: %s"
+msgstr ""
+
+#: includes/person-removal.php:1039
+msgid "The person profile could not be deleted."
+msgstr ""
+
+#: includes/person-removal.php:1059
+msgid "The person removal transaction could not be committed."
+msgstr ""
+
+#: includes/person-timeline.php:53
+#: templates/person.php:942
+msgid "Born"
+msgstr ""
+
 #: includes/person-timeline.php:179
-#: templates/person.php:880
+#: templates/person.php:970
 msgid "Died"
 msgstr ""
 
@@ -1538,6 +2243,10 @@ msgstr ""
 #: includes/photo-identifications-admin.php:211
 #: includes/photo-identifications.php:618
 msgid "Comment"
+msgstr ""
+
+#: includes/photo-identifications-admin.php:215
+msgid "Action"
 msgstr ""
 
 #: includes/photo-identifications-admin.php:357
@@ -1714,38 +2423,58 @@ msgstr ""
 msgid "Select all people who have been reliably identified in the photo."
 msgstr ""
 
-#: includes/private-media.php:519
+#: includes/private-media.php:523
 msgid "You do not have permission to access this file."
 msgstr ""
 
-#: includes/private-media.php:542
-#: includes/private-media.php:601
+#: includes/private-media.php:546
+#: includes/private-media.php:605
 msgid "The file could not be found."
 msgstr ""
 
-#: includes/private-uploads.php:400
+#: includes/private-uploads.php:402
 msgid "Family Archive private storage is exposed."
 msgstr ""
 
-#: includes/private-uploads.php:410
+#: includes/private-uploads.php:412
 msgid "Files in the private archive directory can be accessed directly from the web. Do not store sensitive family material until the web server blocks direct access to this directory."
 msgstr ""
 
-#: includes/private-uploads.php:423
-#: includes/private-uploads.php:464
+#: includes/private-uploads.php:425
+#: includes/private-uploads.php:511
 msgid "Check private storage again"
 msgstr ""
 
-#: includes/private-uploads.php:441
+#: includes/private-uploads.php:452
+msgid "Automatic private storage verification could not be completed."
+msgstr ""
+
+#: includes/private-uploads.php:460
+msgid "Family Archive private storage is not writable."
+msgstr ""
+
+#: includes/private-uploads.php:466
 msgid "Family Archive could not verify private storage protection."
 msgstr ""
 
-#: includes/private-uploads.php:451
-msgid "The plugin could not confirm that direct web access to the private archive directory is blocked. Check the web server configuration before storing sensitive family material."
+#: includes/private-uploads.php:482
+msgid "The server did not allow the automatic direct-access test to complete. This does not mean that private files are exposed, but Family Archive could not verify the protection automatically from this server."
 msgstr ""
 
-#: includes/private-uploads.php:492
+#: includes/private-uploads.php:490
+msgid "WordPress cannot write to the private archive directory. Check the ownership and permissions of the WordPress uploads directory before adding archive material."
+msgstr ""
+
+#: includes/private-uploads.php:496
+msgid "The plugin could not determine whether direct web access to the private archive directory is blocked. Check the web server configuration before storing sensitive family material."
+msgstr ""
+
+#: includes/private-uploads.php:539
 msgid "You do not have permission to perform this check."
+msgstr ""
+
+#: includes/providers/class-jfa-native-genealogy-provider.php:40
+msgid "Family Archive (native)"
 msgstr ""
 
 #: includes/review-admin.php:149
@@ -1782,7 +2511,7 @@ msgid "Reason"
 msgstr ""
 
 #: includes/review-admin.php:344
-#: includes/users-admin.php:1018
+#: includes/users-admin.php:972
 msgid "Actions"
 msgstr ""
 
@@ -1844,60 +2573,48 @@ msgstr ""
 msgid "Example: My face is visible in the photo and I do not want it to be published."
 msgstr ""
 
-#: includes/settings.php:572
-#: includes/settings.php:576
+#: includes/settings.php:529
+#: includes/settings.php:533
 msgid "Settings"
 msgstr ""
 
-#: includes/settings.php:613
+#: includes/settings.php:567
 msgid "Archive home"
 msgstr ""
 
-#: includes/settings.php:631
+#: includes/settings.php:585
 msgid "Albums"
 msgstr ""
 
-#: includes/settings.php:670
+#: includes/settings.php:624
 msgid "Album"
 msgstr ""
 
-#: includes/settings.php:693
+#: includes/settings.php:647
 msgid "Family Archive Settings"
 msgstr ""
 
-#: includes/settings.php:716
+#: includes/settings.php:670
 msgid "Archive name"
 msgstr ""
 
-#: includes/settings.php:742
-msgid "Genealogy provider"
-msgstr ""
-
-#: includes/settings.php:815
-msgid "No genealogy providers registered"
-msgstr ""
-
-#: includes/settings.php:828
-msgid "Choose which registered genealogy provider Family Archive should use."
-msgstr ""
-
-#: includes/settings.php:840
+#: includes/settings.php:696
 msgid "Contributions"
 msgstr ""
 
-#: includes/settings.php:864
+#: includes/settings.php:720
 msgid "Allow family members to submit material."
 msgstr ""
 
-#: includes/settings.php:877
+#: includes/settings.php:733
 msgid "Routes"
 msgstr ""
 
-#: includes/settings.php:885
+#: includes/settings.php:741
 msgid "These slugs control the public archive routes."
 msgstr ""
 
-#: includes/settings.php:954
+#: includes/settings.php:810
 msgid "Content URLs"
 msgstr ""
 
@@ -1944,7 +2661,7 @@ msgstr ""
 #: includes/stories-admin.php:806
 #: includes/stories.php:103
 #: includes/stories.php:797
-#: templates/person.php:1220
+#: templates/person.php:1310
 msgid "Story"
 msgstr ""
 
@@ -1979,11 +2696,6 @@ msgstr ""
 
 #: includes/stories.php:85
 msgid "Family story"
-msgstr ""
-
-#: includes/stories.php:152
-#: templates/person.php:90
-msgid "The person could not be found."
 msgstr ""
 
 #: includes/stories.php:238
@@ -2071,173 +2783,180 @@ msgstr ""
 msgid "· information from %s"
 msgstr ""
 
-#: includes/tree.php:706
+#: includes/system-status-admin.php:180
+msgid "System Health"
+msgstr ""
+
+#: includes/system-status-admin.php:261
+msgid "Installation"
+msgstr ""
+
+#: includes/system-status-admin.php:305
+msgid "Private storage"
+msgstr ""
+
+#: includes/tree.php:737
 msgid "Additional parents"
 msgstr ""
 
-#: includes/tree.php:911
-msgid "Paternal grandfather"
+#: includes/tree.php:934
+#: includes/tree.php:938
+#: includes/tree.php:955
+#: includes/tree.php:959
+#: includes/tree.php:1015
+#: includes/tree.php:1019
+#: includes/tree.php:1036
+#: includes/tree.php:1040
+msgid "Grandparent"
 msgstr ""
 
-#: includes/tree.php:915
-msgid "Paternal grandmother"
-msgstr ""
-
-#: includes/tree.php:932
-msgid "Maternal grandfather"
-msgstr ""
-
-#: includes/tree.php:936
-msgid "Maternal grandmother"
-msgstr ""
-
-#: includes/tree.php:951
-#: templates/person.php:947
+#: includes/tree.php:974
+#: templates/person.php:1037
 #: templates/tree.php:440
 msgid "Parents"
 msgstr ""
 
-#. translators: %s: parent relationship label, e.g. Foster.
-#: includes/tree.php:994
-#: includes/tree.php:1023
-#, php-format
-msgid "%s's father"
-msgstr ""
-
-#. translators: %s: parent relationship label, e.g. Foster.
-#: includes/tree.php:1002
-#: includes/tree.php:1031
-#, php-format
-msgid "%s's mother"
-msgstr ""
-
-#: includes/tree.php:1567
+#: includes/tree.php:1572
 #: templates/tree.php:82
 #: templates/tree.php:841
 msgid "View from here"
 msgstr ""
 
-#: includes/users-admin.php:131
-#: includes/users-admin.php:437
+#: includes/users-admin.php:353
 msgid "Invalid user."
 msgstr ""
 
-#: includes/users-admin.php:467
+#: includes/users-admin.php:383
 msgid "Invalid family account."
 msgstr ""
 
-#: includes/users-admin.php:562
+#: includes/users-admin.php:477
 msgid "Invalid user account."
 msgstr ""
 
-#: includes/users-admin.php:585
+#: includes/users-admin.php:500
 msgid "The user does not exist."
 msgstr ""
 
-#: includes/users-admin.php:601
+#: includes/users-admin.php:516
 msgid "Administrator accounts cannot be changed here."
 msgstr ""
 
-#: includes/users-admin.php:760
+#. translators: %s: family member name.
+#: includes/users-admin.php:687
+#, php-format
+msgid "A new password has been generated for %s."
+msgstr ""
+
+#: includes/users-admin.php:696
 msgid "The family account has been created."
 msgstr ""
 
 #. translators: %s: family member name.
-#: includes/users-admin.php:772
+#: includes/users-admin.php:709
 #, php-format
-msgid "Send the link below to %s. They can use it to choose their own password."
+msgid "Give these sign-in details to %s. The password is shown only this time."
 msgstr ""
 
-#: includes/users-admin.php:810
-msgid "Test password link"
-msgstr ""
-
-#. translators: %s: family member name.
-#: includes/users-admin.php:835
-#, php-format
-msgid "A new password link has been created for %s."
-msgstr ""
-
-#: includes/users-admin.php:875
-msgid "The account was created, but the password link could not be created. Generate a new link from the account actions below."
-msgstr ""
-
-#: includes/users-admin.php:893
-msgid "The account has been disabled."
-msgstr ""
-
-#: includes/users-admin.php:911
-msgid "The account has been enabled again."
-msgstr ""
-
-#: includes/users-admin.php:927
-msgid "The username is already in use."
-msgstr ""
-
-#: includes/users-admin.php:943
-msgid "The email address is already in use."
-msgstr ""
-
-#: includes/users-admin.php:959
-msgid "Enter a valid email address."
-msgstr ""
-
-#: includes/users-admin.php:975
-msgid "The account could not be created. Check the details and try again."
-msgstr ""
-
-#: includes/users-admin.php:988
-msgid "Existing family accounts"
-msgstr ""
-
-#: includes/users-admin.php:1000
-msgid "There are no family accounts yet."
-msgstr ""
-
-#: includes/users-admin.php:1015
-#: includes/users-admin.php:1358
+#: includes/users-admin.php:723
+#: includes/users-admin.php:969
+#: includes/users-admin.php:1296
 msgid "Username"
 msgstr ""
 
-#: includes/users-admin.php:1016
-#: includes/users-admin.php:1380
+#: includes/users-admin.php:747
+#: templates/family-archive.php:416
+msgid "Password"
+msgstr ""
+
+#: includes/users-admin.php:771
+msgid "Sign-in page"
+msgstr ""
+
+#: includes/users-admin.php:794
+msgid "Copy the details now. Family Archive does not store the readable password permanently and cannot show it again later."
+msgstr ""
+
+#: includes/users-admin.php:823
+msgid "The new password was shown only once and is no longer available. Generate another password if needed."
+msgstr ""
+
+#: includes/users-admin.php:828
+msgid "The account was created successfully. The password was shown only once and is no longer available. Generate a new password if needed."
+msgstr ""
+
+#: includes/users-admin.php:847
+msgid "The account has been disabled."
+msgstr ""
+
+#: includes/users-admin.php:865
+msgid "The account has been enabled again."
+msgstr ""
+
+#: includes/users-admin.php:881
+msgid "The username is already in use."
+msgstr ""
+
+#: includes/users-admin.php:897
+msgid "The email address is already in use."
+msgstr ""
+
+#: includes/users-admin.php:913
+msgid "Enter a valid email address."
+msgstr ""
+
+#: includes/users-admin.php:929
+msgid "The account could not be created. Check the details and try again."
+msgstr ""
+
+#: includes/users-admin.php:942
+msgid "Existing family accounts"
+msgstr ""
+
+#: includes/users-admin.php:954
+msgid "There are no family accounts yet."
+msgstr ""
+
+#: includes/users-admin.php:968
+#: templates/person-overview.php:109
+msgid "Name"
+msgstr ""
+
+#: includes/users-admin.php:970
+#: includes/users-admin.php:1318
 msgid "Email"
 msgstr ""
 
-#: includes/users-admin.php:1084
+#: includes/users-admin.php:1033
 msgid "Disabled"
 msgstr ""
 
-#: includes/users-admin.php:1096
-msgid "Waiting for password"
-msgstr ""
-
-#: includes/users-admin.php:1173
+#: includes/users-admin.php:1111
 msgid "Disable"
 msgstr ""
 
-#: includes/users-admin.php:1189
+#: includes/users-admin.php:1127
 msgid "Enable"
 msgstr ""
 
-#: includes/users-admin.php:1241
-msgid "Generate password link"
+#: includes/users-admin.php:1179
+msgid "Generate new password"
 msgstr ""
 
-#: includes/users-admin.php:1270
-#: includes/users-admin.php:1402
+#: includes/users-admin.php:1208
+#: includes/users-admin.php:1340
 msgid "Create family account"
 msgstr ""
 
-#: includes/users-admin.php:1279
-msgid "Enter the person’s details. After the account is created, you will receive a link they can use to choose their own password."
+#: includes/users-admin.php:1217
+msgid "Enter the person’s details. Family Archive will create the account and generate a password that you can give to them directly."
 msgstr ""
 
-#: includes/users-admin.php:1318
+#: includes/users-admin.php:1256
 msgid "First name"
 msgstr ""
 
-#: includes/users-admin.php:1338
+#: includes/users-admin.php:1276
 msgid "Last name"
 msgstr ""
 
@@ -2329,7 +3048,7 @@ msgid "Title or text"
 msgstr ""
 
 #: templates/archive-overview.php:180
-#: templates/person.php:739
+#: templates/person.php:829
 #: templates/photo-overview.php:106
 msgid "All people"
 msgstr ""
@@ -2527,10 +3246,6 @@ msgstr ""
 msgid "Username or email address"
 msgstr ""
 
-#: templates/family-archive.php:416
-msgid "Password"
-msgstr ""
-
 #: templates/family-archive.php:434
 msgid "Keep me logged in"
 msgstr ""
@@ -2689,27 +3404,31 @@ msgstr ""
 msgid "The person’s genealogy identity could not be found."
 msgstr ""
 
-#: templates/person.php:781
+#: templates/person.php:68
+msgid "The genealogy provider is not available."
+msgstr ""
+
+#: templates/person.php:871
 msgid "Person profile"
 msgstr ""
 
-#: templates/person.php:985
+#: templates/person.php:1075
 msgid "Father:"
 msgstr ""
 
-#: templates/person.php:1031
+#: templates/person.php:1121
 msgid "Mother:"
 msgstr ""
 
-#: templates/person.php:1107
+#: templates/person.php:1197
 msgid "Partner:"
 msgstr ""
 
-#: templates/person.php:1143
+#: templates/person.php:1233
 msgid "Children:"
 msgstr ""
 
-#: templates/person.php:1327
+#: templates/person.php:1417
 msgid "View person in family tree"
 msgstr ""
 

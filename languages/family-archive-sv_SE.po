@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Family Archive 0.4.0-rc1\n"
+"Project-Id-Version: Family Archive 0.5.0-dev\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/family-archive\n"
-"POT-Creation-Date: 2026-08-20T05:42:17+00:00\n"
+"POT-Creation-Date: 2026-08-23T17:13:52+00:00\n"
 "PO-Revision-Date: 2026-08-16 16:52+0000\n"
 "Last-Translator: Jimmi\n"
 "Language-Team: Swedish\n"
@@ -15,20 +15,24 @@ msgstr ""
 "X-Domain: family-archive\n"
 
 #. Plugin Name of the plugin
-#: family-archive.php family-archive.php:79 family-archive.php:83
-#: family-archive.php:244 includes/navigation.php:259
+#: family-archive.php family-archive.php:97 family-archive.php:101
+#: family-archive.php:158 includes/navigation.php:259
 msgid "Family Archive"
 msgstr "Family Archive"
 
 #. Plugin URI of the plugin
 #: family-archive.php
 msgid "https://codeberg.org/Jimmi/family-archive"
-msgstr ""
+msgstr "https://codeberg.org/Jimmi/family-archive"
 
 #. Description of the plugin
 #: family-archive.php
-msgid "Private family archive with genealogy, photos, documents, stories, and contributions."
-msgstr "Privat familjearkiv med släktforskning, fotografier, dokument, berättelser och bidrag."
+msgid ""
+"Private family archive with genealogy, photos, documents, stories, and "
+"contributions."
+msgstr ""
+"Privat familjearkiv med släktforskning, fotografier, dokument, berättelser "
+"och bidrag."
 
 #. Author of the plugin
 #: family-archive.php
@@ -38,93 +42,37 @@ msgstr "Jimmi"
 #. Author URI of the plugin
 #: family-archive.php
 msgid "https://codeberg.org/Jimmi"
-msgstr ""
+msgstr "https://codeberg.org/Jimmi"
 
-#: family-archive.php:152
-msgid "Synchronization could not be started."
-msgstr "Synkroniseringen kunde inte startas."
+#: family-archive.php:171
+msgid "Genealogy engine:"
+msgstr "Släktforskningsmotor:"
 
-#: family-archive.php:157
-msgid "The selected genealogy provider is not available."
-msgstr "Den valda släktforskningsleverantören är inte tillgänglig."
-
-#: family-archive.php:172
-msgid "Synchronization complete."
-msgstr "Synkroniseringen är klar."
-
-#. translators: %d: number of active people.
-#: family-archive.php:179
-#, php-format
-msgid "%d active people."
-msgstr "%d aktiva personer."
-
-#. translators: %d: number of newly created profiles.
-#: family-archive.php:188
-#, php-format
-msgid "%d new profiles were created."
-msgstr "%d nya profiler skapades."
-
-#. translators: %d: number of updated existing profiles.
-#: family-archive.php:197
-#, php-format
-msgid "%d existing profiles were updated."
-msgstr "%d befintliga profiler uppdaterades."
-
-#. translators: %d: number of reactivated profiles.
-#: family-archive.php:206
-#, php-format
-msgid "%d profiles were reactivated."
-msgstr "%d profiler återaktiverades."
-
-#. translators: %d: number of profiles hidden because their person is hidden or missing.
-#: family-archive.php:215
-#, php-format
-msgid "%d profiles were hidden because the person is hidden or missing from the provider."
-msgstr "%d profiler doldes eftersom personen är dold eller saknas hos leverantören."
-
-#. translators: %d: number of errors.
-#: family-archive.php:224
-#, php-format
-msgid "%d errors."
-msgstr "%d fel."
-
-#: family-archive.php:231
-msgid "No profiles, photos, archive items, or stories were deleted."
-msgstr "Inga profiler, fotografier, arkivobjekt eller berättelser raderades."
-
-#: family-archive.php:260
-msgid "Genealogy provider:"
-msgstr "Släktforskningsleverantör:"
-
-#: family-archive.php:273
+#: family-archive.php:184
 msgid "Available"
 msgstr "Tillgänglig"
 
-#: family-archive.php:282 includes/photo-identifications.php:340
+#: family-archive.php:193 includes/photo-identifications.php:340
 msgid "Not available"
 msgstr "Inte tillgängligt"
 
-#: family-archive.php:295
-msgid "No genealogy provider is configured."
-msgstr "Ingen släktforskningsleverantör är konfigurerad."
-
-#: family-archive.php:315
-msgid "Synchronize people"
-msgstr "Synkronisera personer"
+#: family-archive.php:206
+msgid "The native genealogy engine is not available."
+msgstr "Den inbyggda släktforskningsmotorn är inte tillgänglig."
 
 #. translators: 1: current image number, 2: total number of images.
-#: family-archive.php:635
+#: family-archive.php:521
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d av %2$d"
 
-#: family-archive.php:641 templates/photo-overview.php:423
+#: family-archive.php:527 templates/photo-overview.php:423
 msgid "People:"
 msgstr "Personer:"
 
 #: includes/access.php:157
-msgid "This person is no longer part of the active family tree."
-msgstr "Den här personen ingår inte längre i det aktiva släktträdet."
+msgid "This person is not published in the family archive."
+msgstr "Den här personen är inte publicerad i familjearkivet."
 
 #: includes/access.php:161
 msgid "Person unavailable"
@@ -148,147 +96,154 @@ msgstr "Sidan hittades inte"
 
 #: includes/access.php:658
 msgid "Too many failed login attempts. Please try again in about 15 minutes."
-msgstr "För många misslyckade inloggningsförsök. Försök igen om cirka 15 minuter."
+msgstr ""
+"För många misslyckade inloggningsförsök. Försök igen om cirka 15 minuter."
 
 #: includes/admin-navigation.php:26 includes/admin-navigation.php:30
 msgid "Overview"
 msgstr "Översikt"
 
 #: includes/admin-navigation.php:42 includes/admin-navigation.php:46
-#: includes/admin-navigation.php:292 includes/review-admin.php:339
+#: includes/admin-navigation.php:272 includes/review-admin.php:339
 msgid "Material"
 msgstr "Material"
 
 #: includes/admin-navigation.php:58 includes/admin-navigation.php:62
-#: includes/admin-navigation.php:367
+#: includes/admin-navigation.php:347
 msgid "People & Genealogy"
 msgstr "Personer & släktforskning"
 
 #: includes/admin-navigation.php:74 includes/admin-navigation.php:78
-#: includes/admin-navigation.php:451
+#: includes/admin-navigation.php:425
 msgid "Contributions & Review"
 msgstr "Bidrag & granskning"
 
-#: includes/admin-navigation.php:204
+#: includes/admin-navigation.php:90 includes/admin-navigation.php:94
+#: includes/system-status-admin.php:172
+msgid "System Status"
+msgstr "Systemstatus"
+
+#: includes/admin-navigation.php:184
 msgid "Open"
 msgstr "Öppna"
 
-#: includes/admin-navigation.php:296
+#: includes/admin-navigation.php:276
 msgid "Manage the photos, albums, and documents in the family archive."
 msgstr "Hantera fotografier, album och dokument i familjearkivet."
 
-#: includes/admin-navigation.php:304 includes/navigation.php:273
+#: includes/admin-navigation.php:284 includes/navigation.php:273
 #: includes/person-photos.php:115 includes/photo-overview.php:94
-#: includes/photos.php:14 includes/photos.php:16 includes/settings.php:625
+#: includes/photos.php:14 includes/photos.php:16 includes/settings.php:579
 #: templates/family-archive.php:751 templates/photo-overview.php:48
 msgid "Photos"
 msgstr "Fotografier"
 
-#: includes/admin-navigation.php:308
+#: includes/admin-navigation.php:288
 msgid "Manage individual photographs and their metadata."
 msgstr "Hantera enskilda fotografier och deras metadata."
 
-#: includes/admin-navigation.php:319 includes/albums.php:26
+#: includes/admin-navigation.php:299 includes/albums.php:26
 #: includes/albums.php:28 includes/navigation.php:280
 #: templates/album-overview.php:38 templates/family-archive.php:768
 msgid "Photo albums"
 msgstr "Fotoalbum"
 
-#: includes/admin-navigation.php:323
+#: includes/admin-navigation.php:303
 msgid "Manage albums and the photographs they contain."
 msgstr "Hantera album och fotografierna de innehåller."
 
-#: includes/admin-navigation.php:334 includes/settings.php:637
+#: includes/admin-navigation.php:314 includes/settings.php:591
 msgid "Documents"
 msgstr "Dokument"
 
-#: includes/admin-navigation.php:338
+#: includes/admin-navigation.php:318
 msgid "Manage documents and other archive material."
 msgstr "Hantera dokument och annat arkivmaterial."
 
-#: includes/admin-navigation.php:371
+#: includes/admin-navigation.php:351
 msgid "Manage people, relationships, and genealogical data."
 msgstr "Hantera personer, relationer och genealogiska uppgifter."
 
-#: includes/admin-navigation.php:379 includes/contributions-admin.php:1031
+#: includes/admin-navigation.php:359 includes/contributions-admin.php:1031
 #: includes/navigation.php:266 includes/persons.php:14
-#: includes/settings.php:619 templates/family-archive.php:734
+#: includes/settings.php:573 templates/family-archive.php:734
 #: templates/person-overview.php:59
 msgid "People"
 msgstr "Personer"
 
-#: includes/admin-navigation.php:383
+#: includes/admin-navigation.php:363
 msgid "Manage the people represented in the family archive."
 msgstr "Hantera personer som finns representerade i familjearkivet."
 
-#: includes/admin-navigation.php:395 includes/parent-relations.php:277
-#: includes/parent-relations.php:281 includes/parent-relations.php:612
+#: includes/admin-navigation.php:375 includes/parent-relations.php:340
+#: includes/parent-relations.php:344 includes/parent-relations.php:675
 msgid "Parent relationships"
 msgstr "Föräldrarelationer"
 
-#: includes/admin-navigation.php:399
+#: includes/admin-navigation.php:379
 msgid "Review and classify parent relationships."
 msgstr "Granska och klassificera föräldrarelationer."
 
-#: includes/admin-navigation.php:411 includes/hidden-people-admin.php:15
-#: includes/hidden-people-admin.php:19 includes/hidden-people-admin.php:289
-msgid "Hidden people"
-msgstr "Dolda personer"
+#: includes/admin-navigation.php:391 includes/gedcom-import-admin.php:32
+#: includes/gedcom-import-admin.php:36 includes/gedcom-import-admin.php:2275
+#: includes/gedcom-import-admin.php:3124
+msgid "Import GEDCOM"
+msgstr "Importera GEDCOM"
 
-#: includes/admin-navigation.php:415
-msgid "Review people hidden from the active archive."
-msgstr "Granska personer som är dolda i det aktiva arkivet."
+#: includes/admin-navigation.php:395
+msgid "Preview and import genealogical data from a GEDCOM file."
+msgstr "Förhandsgranska och importera släktforskningsdata från en GEDCOM-fil."
 
-#: includes/admin-navigation.php:455
+#: includes/admin-navigation.php:429
 msgid "Review material and suggestions submitted by family members."
 msgstr "Granska material och förslag som skickats in av familjemedlemmar."
 
-#: includes/admin-navigation.php:463 includes/contributions-admin.php:18
+#: includes/admin-navigation.php:437 includes/contributions-admin.php:18
 #: includes/contributions-admin.php:22 includes/contributions-admin.php:126
 #: includes/contributions.php:26 includes/contributions.php:34
 #: includes/contributions.php:38
 msgid "Submitted material"
 msgstr "Inskickat material"
 
-#: includes/admin-navigation.php:467
+#: includes/admin-navigation.php:441
 msgid "Review material submitted to the archive."
 msgstr "Granska material som skickats in till arkivet."
 
-#: includes/admin-navigation.php:479
+#: includes/admin-navigation.php:453
 #: includes/photo-identifications-admin.php:18
 #: includes/photo-identifications-admin.php:22
 #: includes/photo-identifications-admin.php:158
 msgid "Photo identification suggestions"
 msgstr "Identifieringsförslag för fotografier"
 
-#: includes/admin-navigation.php:483
+#: includes/admin-navigation.php:457
 msgid "Review suggestions about people shown in photographs."
 msgstr "Granska förslag om personer som visas på fotografier."
 
-#: includes/admin-navigation.php:495 includes/stories-admin.php:18
+#: includes/admin-navigation.php:469 includes/stories-admin.php:18
 #: includes/stories-admin.php:22 includes/stories-admin.php:374
 msgid "Story submissions"
 msgstr "Berättelseförslag"
 
-#: includes/admin-navigation.php:499
+#: includes/admin-navigation.php:473
 msgid "Review stories suggested by family members."
 msgstr "Granska berättelser som föreslagits av familjemedlemmar."
 
-#: includes/admin-navigation.php:511 includes/review-admin.php:15
+#: includes/admin-navigation.php:485 includes/review-admin.php:15
 #: includes/review-admin.php:19 includes/review-admin.php:260
 msgid "Review requests"
 msgstr "Granskningsbegäranden"
 
-#: includes/admin-navigation.php:515
+#: includes/admin-navigation.php:489
 msgid "Review archive items awaiting editorial review."
 msgstr "Granska arkivobjekt som väntar på redaktionell granskning."
 
-#: includes/admin-navigation.php:527 includes/users-admin.php:18
-#: includes/users-admin.php:22 includes/users-admin.php:740
+#: includes/admin-navigation.php:501 includes/users-admin.php:18
+#: includes/users-admin.php:22 includes/users-admin.php:655
 msgid "Family accounts"
 msgstr "Familjekonton"
 
-#: includes/admin-navigation.php:531
+#: includes/admin-navigation.php:505
 msgid "Manage accounts and access for family members."
 msgstr "Hantera konton och åtkomst för familjemedlemmar."
 
@@ -393,8 +348,14 @@ msgid "Add images"
 msgstr "Lägg till bilder"
 
 #: includes/albums.php:660
-msgid "You can select multiple images at once. Drag the images to change their order. Removing an image here only removes it from the album; the original file is not deleted."
-msgstr "Du kan välja flera bilder samtidigt. Dra bilderna för att ändra ordningen. Om du tar bort en bild här tas den bara bort från albumet; originalfilen raderas inte."
+msgid ""
+"You can select multiple images at once. Drag the images to change their "
+"order. Removing an image here only removes it from the album; the original "
+"file is not deleted."
+msgstr ""
+"Du kan välja flera bilder samtidigt. Dra bilderna för att ändra ordningen. "
+"Om du tar bort en bild här tas den bara bort från albumet; originalfilen "
+"raderas inte."
 
 #: includes/albums.php:965
 msgid "· 0 selected"
@@ -456,7 +417,7 @@ msgstr "Avmarkera alla"
 msgid "Example: Karin"
 msgstr "Exempel: Karin"
 
-#: includes/albums.php:1069 includes/persons.php:18 includes/settings.php:658
+#: includes/albums.php:1069 includes/persons.php:18 includes/settings.php:612
 #: includes/stories-admin.php:613 templates/archive-overview.php:171
 #: templates/photo-overview.php:97
 msgid "Person"
@@ -567,7 +528,7 @@ msgstr "Inga arkivobjekt hittades i papperskorgen"
 msgid "Document types"
 msgstr "Dokumenttyper"
 
-#: includes/archive.php:68 includes/settings.php:682
+#: includes/archive.php:68 includes/settings.php:636
 #: templates/archive-overview.php:114
 msgid "Document type"
 msgstr "Dokumenttyp"
@@ -652,8 +613,13 @@ msgid "Add files"
 msgstr "Lägg till filer"
 
 #: includes/archive.php:581
-msgid "All files belong to the same document sequence regardless of file type. Drag the rows to change their order. You can also give each part its own page description."
-msgstr "Alla filer hör till samma dokumentföljd oavsett filtyp. Dra raderna för att ändra ordningen. Du kan också ge varje del en egen sidbeskrivning."
+msgid ""
+"All files belong to the same document sequence regardless of file type. Drag "
+"the rows to change their order. You can also give each part its own page "
+"description."
+msgstr ""
+"Alla filer hör till samma dokumentföljd oavsett filtyp. Dra raderna för att "
+"ändra ordningen. Du kan också ge varje del en egen sidbeskrivning."
 
 #: includes/archive.php:908
 msgid "Add files to document"
@@ -689,7 +655,7 @@ msgstr "Beskrivning"
 msgid "Approximate date"
 msgstr "Ungefärligt datum"
 
-#: includes/contributions-admin.php:360 includes/person-names.php:1497
+#: includes/contributions-admin.php:360 includes/person-names.php:1321
 #: includes/stories-admin.php:694 templates/archive.php:951
 #: templates/archive.php:960 templates/photo.php:323
 msgid "Source"
@@ -713,8 +679,8 @@ msgid "Time"
 msgstr "Tid"
 
 #: includes/contributions-admin.php:405 includes/contributions-admin.php:1007
-#: includes/person-names.php:1521 includes/photo-identifications-admin.php:214
-#: includes/stories-admin.php:778 includes/users-admin.php:1017
+#: includes/person-names.php:1345 includes/photo-identifications-admin.php:214
+#: includes/stories-admin.php:778 includes/users-admin.php:971
 msgid "Status"
 msgstr "Status"
 
@@ -760,12 +726,13 @@ msgstr "Publicera som"
 #: includes/photo-identifications-admin.php:209
 #: includes/photo-identifications.php:165 includes/photos.php:15
 #: includes/photos.php:17 includes/review-admin.php:416
-#: includes/settings.php:664 templates/photo.php:70
+#: includes/settings.php:618 templates/photo.php:70
 msgid "Photo"
 msgstr "Fotografi"
 
 #: includes/contributions-admin.php:850 includes/person-archive.php:67
-#: includes/person-timeline.php:278 includes/review-admin.php:424
+#: includes/person-removal-admin.php:755 includes/person-timeline.php:278
+#: includes/review-admin.php:424
 msgid "Archive material"
 msgstr "Arkivmaterial"
 
@@ -803,11 +770,12 @@ msgstr "Är du säker på att du vill avvisa det här materialet?"
 msgid "Reject"
 msgstr "Avvisa"
 
-#: includes/contributions-admin.php:1441 includes/hidden-people-admin.php:83
-#: includes/parent-relations.php:312
+#: includes/contributions-admin.php:1441 includes/gedcom-import-admin.php:2029
+#: includes/parent-relations.php:375 includes/person-removal-admin.php:606
+#: includes/person-removal-admin.php:933
 #: includes/photo-identifications-admin.php:881 includes/review-admin.php:92
-#: includes/stories-admin.php:137 includes/users-admin.php:201
-#: includes/users-admin.php:418 includes/users-admin.php:532
+#: includes/stories-admin.php:137 includes/users-admin.php:143
+#: includes/users-admin.php:334 includes/users-admin.php:447
 msgid "You do not have permission to perform this action."
 msgstr "Du har inte behörighet att utföra den här åtgärden."
 
@@ -819,7 +787,7 @@ msgid "Access denied"
 msgstr "Åtkomst nekad"
 
 #: includes/contributions-admin.php:1549
-#: includes/photo-identifications-admin.php:1056 includes/users-admin.php:640
+#: includes/photo-identifications-admin.php:1056 includes/users-admin.php:555
 msgid "Invalid action."
 msgstr "Ogiltig åtgärd."
 
@@ -848,8 +816,11 @@ msgid "The archive item could not be created."
 msgstr "Arkivobjektet kunde inte skapas."
 
 #: includes/contributions-admin.php:1945
-msgid "Choose whether the material should be published as a photo or archive material."
-msgstr "Välj om materialet ska publiceras som ett fotografi eller som arkivmaterial."
+msgid ""
+"Choose whether the material should be published as a photo or archive "
+"material."
+msgstr ""
+"Välj om materialet ska publiceras som ett fotografi eller som arkivmaterial."
 
 #: includes/contributions.php:30
 msgid "Submitted item"
@@ -867,7 +838,7 @@ msgstr "Sök inskickat material"
 msgid "No submitted material found"
 msgstr "Inget inskickat material hittades"
 
-#: includes/contributions.php:103 includes/settings.php:676
+#: includes/contributions.php:103 includes/settings.php:630
 #: templates/archive.php:330
 msgid "Document"
 msgstr "Dokument"
@@ -876,8 +847,8 @@ msgstr "Dokument"
 msgid "Video"
 msgstr "Video"
 
-#: includes/contributions.php:115 includes/parent-relations.php:1190
-#: includes/person-names.php:889
+#: includes/contributions.php:115 includes/parent-relations.php:1253
+#: includes/person-names.php:713
 msgid "Other"
 msgstr "Annat"
 
@@ -885,7 +856,8 @@ msgstr "Annat"
 msgid "Not sure"
 msgstr "Osäker"
 
-#: includes/contributions.php:139 includes/person-names.php:895
+#: includes/contributions.php:139 includes/gedcom-import-admin.php:2769
+#: includes/gedcom-import-admin.php:2786 includes/person-names.php:719
 msgid "Unknown"
 msgstr "Okänd"
 
@@ -984,82 +956,652 @@ msgstr "Bidraget kunde inte sparas."
 msgid "The file could not be uploaded."
 msgstr "Filen kunde inte laddas upp."
 
-#: includes/hidden-people-admin.php:54 includes/hidden-people-admin.php:174
-#: includes/parent-relations.php:456 templates/person.php:68
-msgid "The genealogy provider is not available."
-msgstr "Släktforskningsleverantören är inte tillgänglig."
+#: includes/events.php:211 includes/events.php:373
+msgid "Invalid genealogy import source."
+msgstr "Ogiltig importkälla för släktforskning."
 
-#: includes/hidden-people-admin.php:123
-msgid "Invalid person."
-msgstr "Ogiltig person."
+#: includes/events.php:250
+msgid "Could not deactivate previously imported genealogy events."
+msgstr "Det gick inte att inaktivera tidigare importerade genealogiska händelser."
 
-#: includes/hidden-people-admin.php:155 includes/review-admin.php:132
-#: includes/review.php:333
-msgid "The request could not be verified."
-msgstr "Begäran kunde inte verifieras."
+#: includes/events.php:398
+msgid "A genealogy event must belong to exactly one person or family."
+msgstr "En genealogisk händelse måste höra till exakt en person eller familj."
 
-#: includes/hidden-people-admin.php:193
-msgid "The genealogy provider could not be updated."
-msgstr "Släktforskningsleverantören kunde inte uppdateras."
+#: includes/events.php:415
+msgid "The genealogy event references an invalid person."
+msgstr "Den genealogiska händelsen refererar till en ogiltig person."
 
-#: includes/hidden-people-admin.php:306
-msgid "The person has been made visible again and the archive has been synchronized."
-msgstr "Personen har gjorts synlig igen och arkivet har synkroniserats."
+#: includes/events.php:447
+msgid "The genealogy event references an invalid family."
+msgstr "Den genealogiska händelsen refererar till en ogiltig familj."
 
-#: includes/hidden-people-admin.php:336
-msgid "These people are marked as hidden by the active genealogy provider."
-msgstr "De här personerna är markerade som dolda av den aktiva släktforskningsleverantören."
+#: includes/events.php:460
+msgid "The genealogy event type is missing."
+msgstr "Typ för den genealogiska händelsen saknas."
 
-#: includes/hidden-people-admin.php:345
-msgid "The person and all linked material are preserved. Hidden status only controls whether the person is shown in the archive."
-msgstr "Personen och allt kopplat material bevaras. Dold status styr bara om personen visas i arkivet."
+#: includes/events.php:472
+msgid "The genealogy event source identity is missing."
+msgstr "Källidentitet för den genealogiska händelsen saknas."
 
-#: includes/hidden-people-admin.php:360
-msgid "There are no hidden people."
-msgstr "Det finns inga dolda personer."
+#: includes/events.php:489
+msgid "The genealogy event source key is invalid."
+msgstr "Källnyckeln för den genealogiska händelsen är ogiltig."
 
-#: includes/hidden-people-admin.php:377 includes/users-admin.php:1014
-#: templates/person-overview.php:109
-msgid "Name"
+#: includes/events.php:515
+msgid "The genealogy event source identity belongs to another import source."
+msgstr "Källidentiteten för den genealogiska händelsen tillhör en annan importkälla."
+
+#: includes/events.php:622
+msgid "Could not update the imported genealogy event."
+msgstr "Det gick inte att uppdatera den importerade genealogiska händelsen."
+
+#: includes/events.php:675
+msgid "Could not create the imported genealogy event."
+msgstr "Det gick inte att skapa den importerade genealogiska händelsen."
+
+#: includes/gedcom-event-writer.php:522
+#, php-format
+msgid "Could not resolve the GEDCOM event owner %s."
+msgstr "Det gick inte att fastställa ägaren %s för GEDCOM-händelsen."
+
+#: includes/gedcom-event-writer.php:543
+#, php-format
+msgid "The GEDCOM event owner %s has no native JFA identity."
+msgstr "Ägaren %s för GEDCOM-händelsen har ingen inbyggd JFA-identitet."
+
+#: includes/gedcom-event-writer.php:613
+#, php-format
+msgid "Could not resolve the GEDCOM event family %s."
+msgstr "Det gick inte att fastställa familjen %s för GEDCOM-händelsen."
+
+#: includes/gedcom-event-writer.php:651
+#, php-format
+msgid "The GEDCOM event family %s has no native JFA identity."
+msgstr "Familjen %s för GEDCOM-händelsen har ingen inbyggd JFA-identitet."
+
+#: includes/gedcom-event-writer.php:702
+msgid "The normalized GEDCOM event is invalid."
+msgstr "Den normaliserade GEDCOM-händelsen är ogiltig."
+
+#: includes/gedcom-event-writer.php:735
+#, php-format
+msgid "Unsupported GEDCOM event type: %s."
+msgstr "GEDCOM-händelsetypen stöds inte: %s."
+
+#: includes/gedcom-event-writer.php:771
+msgid "Could not create the GEDCOM event identity."
+msgstr "Det gick inte att skapa identiteten för GEDCOM-händelsen."
+
+#: includes/gedcom-event-writer.php:848
+msgid "The GEDCOM event owner type is invalid."
+msgstr "Ägartypen för GEDCOM-händelsen är ogiltig."
+
+#: includes/gedcom-event-writer.php:890 includes/gedcom-import-planner.php:172
+#: includes/gedcom-relation-writer.php:426
+msgid "The normalized GEDCOM document is invalid."
+msgstr "Det normaliserade GEDCOM-dokumentet är ogiltigt."
+
+#: includes/gedcom-event-writer.php:908 includes/gedcom-importer.php:283
+#: includes/gedcom-importer.php:960 includes/gedcom-name-writer.php:98
+#: includes/gedcom-person-writer.php:224
+#: includes/gedcom-relation-writer.php:444 includes/genealogy-imports.php:630
+#: includes/genealogy-imports.php:1071 includes/genealogy-imports.php:2006
+#: includes/genealogy-imports.php:2570 includes/genealogy-imports.php:2838
+msgid "The import source does not exist."
+msgstr "Importkällan finns inte."
+
+#: includes/gedcom-event-writer.php:1016
+msgid "A preflighted GEDCOM event owner could not be found."
+msgstr "Det gick inte att hitta ägaren för en förhandskontrollerad GEDCOM-händelse."
+
+#: includes/gedcom-event-writer.php:1119
+msgid "A preflighted GEDCOM event family could not be found."
+msgstr "Det gick inte att hitta familjen för en förhandskontrollerad GEDCOM-händelse."
+
+#: includes/gedcom-import-admin.php:255
+msgid "The GEDCOM file could not be uploaded."
+msgstr "GEDCOM-filen kunde inte laddas upp."
+
+#: includes/gedcom-import-admin.php:285
+msgid "Please select a file with the .ged extension."
+msgstr "Välj en fil med filändelsen .ged."
+
+#: includes/gedcom-import-admin.php:311
+msgid "The uploaded GEDCOM file could not be verified."
+msgstr "Den uppladdade GEDCOM-filen kunde inte verifieras."
+
+#: includes/gedcom-import-admin.php:333
+msgid "The GEDCOM file is empty."
+msgstr "GEDCOM-filen är tom."
+
+#: includes/gedcom-import-admin.php:353
+#, php-format
+msgid "The GEDCOM file is larger than the current upload limit of %s."
+msgstr "GEDCOM-filen är större än den aktuella uppladdningsgränsen på %s."
+
+#: includes/gedcom-import-admin.php:382
+msgid "The temporary directory is not writable."
+msgstr "Den tillfälliga katalogen är inte skrivbar."
+
+#: includes/gedcom-import-admin.php:406
+msgid "The GEDCOM file could not be moved to temporary storage."
+msgstr "GEDCOM-filen kunde inte flyttas till den tillfälliga lagringen."
+
+#: includes/gedcom-import-admin.php:674
+#, php-format
+msgid "The GEDCOM file contains %d parsing or normalization errors."
+msgstr "GEDCOM-filen innehåller %d tolknings- eller normaliseringsfel."
+
+#: includes/gedcom-import-admin.php:719
+msgid "The selected GEDCOM import source does not exist."
+msgstr "Den valda importkällan för GEDCOM finns inte."
+
+#: includes/gedcom-import-admin.php:751
+msgid "GEDCOM import"
+msgstr "GEDCOM-import"
+
+#: includes/gedcom-import-admin.php:862 includes/genealogy-imports.php:1380
+msgid "The import source has no stable identity."
+msgstr "Importkällan saknar en stabil identitet."
+
+#: includes/gedcom-import-admin.php:1463 includes/gedcom-import-admin.php:1700
+msgid "You do not have permission to import genealogy data."
+msgstr "Du har inte behörighet att importera släktforskningsdata."
+
+#: includes/gedcom-import-admin.php:1732
+msgid "The GEDCOM preview has expired. Please select the file again."
+msgstr "Förhandsgranskningen av GEDCOM har löpt ut. Välj filen igen."
+
+#: includes/gedcom-import-admin.php:1779
+msgid ""
+"The temporary GEDCOM file is no longer available. Please select the file "
+"again."
+msgstr "Den tillfälliga GEDCOM-filen är inte längre tillgänglig. Välj filen igen."
+
+#: includes/gedcom-import-admin.php:1810
+msgid ""
+"Please confirm that you want to perform a full reimport of the selected "
+"source."
+msgstr "Bekräfta att du vill göra en fullständig återimport från den valda källan."
+
+#: includes/gedcom-import-admin.php:1833
+msgid "This preview contains conflicts or errors and cannot be imported."
+msgstr "Den här förhandsgranskningen innehåller konflikter eller fel och kan inte importeras."
+
+#: includes/gedcom-import-admin.php:1870
+#, php-format
+msgid "The GEDCOM import failed: %s"
+msgstr "GEDCOM-importen misslyckades: %s"
+
+#: includes/gedcom-import-admin.php:2073
+msgid "The GEDCOM preview was discarded."
+msgstr "Förhandsgranskningen av GEDCOM avbröts."
+
+#: includes/gedcom-import-admin.php:2285
+msgid ""
+"Import people and basic family relationships from a GEDCOM file into Family "
+"Archive."
+msgstr "Importera personer och grundläggande familjerelationer från en GEDCOM-fil till Family Archive."
+
+#: includes/gedcom-import-admin.php:2294
+msgid ""
+"Family Archive uses GEDCOM as an import bridge. Continue editing the full "
+"family tree in your genealogy program and reimport it here when needed."
+msgstr "Family Archive använder GEDCOM som en importbrygga. Fortsätt redigera hela släktträdet i ditt släktforskningsprogram och återimportera det här vid behov."
+
+#: includes/gedcom-import-admin.php:2343
+msgid "GEDCOM import completed."
+msgstr "GEDCOM-importen är klar."
+
+#: includes/gedcom-import-admin.php:2360 includes/gedcom-import-admin.php:2525
+#: includes/gedcom-import-admin.php:2749 includes/person-removal-admin.php:535
+msgid "Import source"
+msgstr "Importkälla"
+
+#: includes/gedcom-import-admin.php:2370
+msgid "People created"
+msgstr "Personer skapade"
+
+#: includes/gedcom-import-admin.php:2380
+msgid "People updated"
+msgstr "Personer uppdaterade"
+
+#: includes/gedcom-import-admin.php:2390
+msgid "Names created"
+msgstr "Namn skapade"
+
+#: includes/gedcom-import-admin.php:2400
+msgid "Names updated"
+msgstr "Namn uppdaterade"
+
+#: includes/gedcom-import-admin.php:2410 includes/gedcom-import-admin.php:2899
+msgid "Families"
+msgstr "Familjer"
+
+#: includes/gedcom-import-admin.php:2420 includes/gedcom-import-admin.php:2925
+msgid "Parent-child relationships"
+msgstr "Förälder–barn-relationer"
+
+#: includes/gedcom-import-admin.php:2440
+msgid "1. Select GEDCOM file"
+msgstr "1. Välj GEDCOM-fil"
+
+#: includes/gedcom-import-admin.php:2483
+msgid "GEDCOM file"
+msgstr "GEDCOM-fil"
+
+#: includes/gedcom-import-admin.php:2503
+#, php-format
+msgid "The file is kept only temporarily. Current upload limit: %s."
+msgstr "Filen sparas bara tillfälligt. Aktuell uppladdningsgräns: %s."
+
+#: includes/gedcom-import-admin.php:2549
+msgid "New import source"
+msgstr "Ny importkälla"
+
+#: includes/gedcom-import-admin.php:2631
+msgid ""
+"Choose the same source when reimporting an updated export. Choose New import "
+"source only for a separate genealogy source."
+msgstr "Välj samma källa när du återimporterar en uppdaterad export. Välj Ny importkälla endast för en separat släktforskningskälla."
+
+#: includes/gedcom-import-admin.php:2646
+msgid "Preview import"
+msgstr "Förhandsgranska import"
+
+#: includes/gedcom-import-admin.php:2710
+msgid "2. Preview"
+msgstr "2. Förhandsgranska"
+
+#: includes/gedcom-import-admin.php:2725
+msgid "File"
+msgstr "Fil"
+
+#: includes/gedcom-import-admin.php:2735
+msgid "File size"
+msgstr "Filstorlek"
+
+#: includes/gedcom-import-admin.php:2759
+msgid "Source program"
+msgstr "Källprogram"
+
+#: includes/gedcom-import-admin.php:2776
+msgid "Source program version"
+msgstr "Version av källprogram"
+
+#: includes/gedcom-import-admin.php:2793
+msgid "GEDCOM version"
+msgstr "GEDCOM-version"
+
+#: includes/gedcom-import-admin.php:2803
+msgid "Detected dialect"
+msgstr "Identifierad variant"
+
+#: includes/gedcom-import-admin.php:2819
+msgid "Planned changes"
+msgstr "Planerade ändringar"
+
+#: includes/gedcom-import-admin.php:2834
+msgid "People in file"
+msgstr "Personer i filen"
+
+#: includes/gedcom-import-admin.php:2847
+msgid "People to create"
+msgstr "Personer att skapa"
+
+#: includes/gedcom-import-admin.php:2860
+msgid "People to update"
+msgstr "Personer att uppdatera"
+
+#: includes/gedcom-import-admin.php:2873
+msgid "Identity conflicts"
+msgstr "Identitetskonflikter"
+
+#: includes/gedcom-import-admin.php:2886 includes/person-names.php:1075
+msgid "Names"
 msgstr "Namn"
 
-#: includes/hidden-people-admin.php:378 includes/person-timeline.php:53
-#: templates/person.php:852
-msgid "Born"
-msgstr "Född"
+#: includes/gedcom-import-admin.php:2912
+msgid "Family memberships"
+msgstr "Familjemedlemskap"
 
-#: includes/hidden-people-admin.php:379
-msgid "External ID"
-msgstr "Externt ID"
+#: includes/gedcom-import-admin.php:2938
+msgid "Warnings"
+msgstr "Varningar"
 
-#: includes/hidden-people-admin.php:380
-msgid "Living"
-msgstr "Levande"
+#: includes/gedcom-import-admin.php:2951
+msgid "Errors"
+msgstr "Fel"
 
-#: includes/hidden-people-admin.php:381
-#: includes/photo-identifications-admin.php:215
-msgid "Action"
-msgstr "Åtgärd"
+#: includes/gedcom-import-admin.php:2982
+msgid "This is a full reimport of an existing source."
+msgstr "Det här är en fullständig återimport av en befintlig källa."
 
-#: includes/hidden-people-admin.php:527 includes/person-names.php:1602
-msgid "Yes"
-msgstr "Ja"
+#: includes/gedcom-import-admin.php:2992
+msgid ""
+"Imported records that no longer exist in the selected GEDCOM file are "
+"preserved in Family Archive but marked inactive for this source."
+msgstr "Importerade poster som inte längre finns i den valda GEDCOM-filen bevaras i Family Archive men markeras som inaktiva för den här källan."
 
-#: includes/hidden-people-admin.php:531 includes/person-names.php:1606
-msgid "No"
-msgstr "Nej"
+#: includes/gedcom-import-admin.php:3002
+#, php-format
+msgid "Missing from the new file: %1$d people, %2$d names, %3$d families."
+msgstr "Saknas i den nya filen: %1$d personer, %2$d namn, %3$d familjer."
 
-#: includes/hidden-people-admin.php:594
-msgid "Make visible again"
-msgstr "Gör synlig igen"
+#: includes/gedcom-import-admin.php:3045
+msgid ""
+"This file cannot be imported until the reported conflicts or errors have "
+"been resolved."
+msgstr "Filen kan inte importeras förrän de rapporterade konflikterna eller felen har åtgärdats."
 
-#: includes/navigation.php:294 includes/settings.php:643
-#: templates/family-archive.php:802 templates/person.php:1305
+#: includes/gedcom-import-admin.php:3058
+msgid "3. Import"
+msgstr "3. Importera"
+
+#: includes/gedcom-import-admin.php:3111
+msgid "I understand that this is a full reimport of the selected source."
+msgstr "Jag förstår att detta är en fullständig återimport av den valda källan."
+
+#: includes/gedcom-import-admin.php:3174
+msgid "Discard preview"
+msgstr "Kassera förhandsgranskning"
+
+#: includes/gedcom-import-admin.php:3191
+msgid ""
+"The temporary GEDCOM file is automatically removed after two hours if you do "
+"not continue."
+msgstr "Den tillfälliga GEDCOM-filen tas automatiskt bort efter två timmar om du inte fortsätter."
+
+#: includes/gedcom-import-planner.php:195 includes/genealogy-imports.php:1832
+msgid "The import source ID is invalid."
+msgstr "Importkällans ID är ogiltigt."
+
+#: includes/gedcom-importer.php:159
+msgid "The GEDCOM import failed."
+msgstr "GEDCOM-importen misslyckades."
+
+#: includes/gedcom-importer.php:306
+msgid "The GEDCOM import plan contains person identity conflicts."
+msgstr "Importplanen för GEDCOM innehåller identitetskonflikter för personer."
+
+#: includes/gedcom-importer.php:322
+msgid "The GEDCOM document contains errors and cannot be imported."
+msgstr "GEDCOM-dokumentet innehåller fel och kan inte importeras."
+
+#: includes/gedcom-importer.php:347
+msgid "The GEDCOM import transaction could not be started."
+msgstr "Transaktionen för GEDCOM-importen kunde inte startas."
+
+#: includes/gedcom-importer.php:630
+#, php-format
+msgid "%d genealogy relationship errors occurred during import."
+msgstr "%d fel i genealogiska relationer inträffade under importen."
+
+#: includes/gedcom-importer.php:695
+#, php-format
+msgid "%d genealogy event errors occurred during import."
+msgstr "%d fel i genealogiska händelser inträffade under importen."
+
+#: includes/gedcom-importer.php:841
+msgid "The GEDCOM import could not be committed."
+msgstr "GEDCOM-importen kunde inte slutföras."
+
+#: includes/gedcom-name-writer.php:80
+msgid "The GEDCOM person could not be used for name import."
+msgstr "GEDCOM-personen kunde inte användas för namnimport."
+
+#: includes/gedcom-name-writer.php:120 includes/gedcom-person-writer.php:246
+msgid "The GEDCOM person has no stable xref."
+msgstr "GEDCOM-personen saknar en stabil XREF."
+
+#: includes/gedcom-name-writer.php:158
+msgid "The JFA person is not linked to this GEDCOM source identity."
+msgstr "JFA-personen är inte kopplad till den här GEDCOM-källidentiteten."
+
+#: includes/gedcom-name-writer.php:366
+#, php-format
+msgid "GEDCOM name %s could not be saved."
+msgstr "GEDCOM-namnet %s kunde inte sparas."
+
+#: includes/gedcom-normalizer.php:1463
+msgid "The GEDCOM document could not be normalized."
+msgstr "GEDCOM-dokumentet kunde inte normaliseras."
+
+#: includes/gedcom-person-writer.php:166
+#, php-format
+msgid "Unnamed person %s"
+msgstr "Namnlös person %s"
+
+#: includes/gedcom-person-writer.php:175
+msgid "Unnamed person"
+msgstr "Namnlös person"
+
+#: includes/gedcom-person-writer.php:206
+msgid "The normalized GEDCOM person is invalid."
+msgstr "Den normaliserade GEDCOM-personen är ogiltig."
+
+#: includes/gedcom-person-writer.php:277
+msgid "The GEDCOM person source identity could not be created."
+msgstr "Källidentiteten för GEDCOM-personen kunde inte skapas."
+
+#: includes/gedcom-person-writer.php:324
+msgid ""
+"The GEDCOM xref matches an existing person, but its persistent identity has "
+"changed."
+msgstr "GEDCOM-XREF matchar en befintlig person, men den beständiga identiteten har ändrats."
+
+#: includes/gedcom-person-writer.php:353
+msgid ""
+"The persistent GEDCOM identity matches more than one existing source link."
+msgstr "Den beständiga GEDCOM-identiteten matchar mer än en befintlig källänk."
+
+#: includes/gedcom-person-writer.php:415
+msgid "The source identity points to a JFA person that no longer exists."
+msgstr "Källidentiteten pekar på en JFA-person som inte längre finns."
+
+#: includes/gedcom-person-writer.php:438
+msgid ""
+"This JFA person has multiple active import sources and requires an explicit "
+"merge policy before source data can be updated."
+msgstr "Den här JFA-personen har flera aktiva importkällor och kräver en uttrycklig sammanfogningspolicy innan källdata kan uppdateras."
+
+#: includes/gedcom-person-writer.php:494
+msgid "The JFA person could not be created."
+msgstr "JFA-personen kunde inte skapas."
+
+#: includes/gedcom-person-writer.php:586
+msgid "The persistent GEDCOM person identity could not be saved."
+msgstr "Den beständiga GEDCOM-personidentiteten kunde inte sparas."
+
+#: includes/gedcom-person-writer.php:640
+msgid "The native JFA person data could not be saved."
+msgstr "Den inbyggda JFA-persondatan kunde inte sparas."
+
+#: includes/gedcom-reader.php:1582
+msgid "The GEDCOM file could not be read."
+msgstr "GEDCOM-filen kunde inte läsas."
+
+#: includes/gedcom-reader.php:1600
+msgid "The GEDCOM file could not be loaded."
+msgstr "GEDCOM-filen kunde inte läsas in."
+
+#: includes/gedcom-relation-writer.php:260
+msgid "At least one GEDCOM family has no stable xref."
+msgstr "Minst en GEDCOM-familj saknar en stabil XREF."
+
+#: includes/gedcom-relation-writer.php:299
+#, php-format
+msgid "%d GEDCOM person references do not yet have JFA source links."
+msgstr "%d GEDCOM-personreferenser saknar fortfarande JFA-källänkar."
+
+#: includes/genealogy-imports.php:555
+msgid "The source link to migrate does not exist."
+msgstr "Källänken som ska migreras finns inte."
+
+#: includes/genealogy-imports.php:612
+msgid "The source link identity could not be migrated."
+msgstr "Källänkens identitet kunde inte migreras."
+
+#: includes/genealogy-imports.php:651
+msgid "The new source identity could not be created."
+msgstr "Den nya källidentiteten kunde inte skapas."
+
+#: includes/genealogy-imports.php:674
+msgid "The new source identity already belongs to another source link."
+msgstr "Den nya källidentiteten tillhör redan en annan källänk."
+
+#: includes/genealogy-imports.php:759
+#, php-format
+msgid "The source identity could not be migrated: %s"
+msgstr "Källidentiteten kunde inte migreras: %s"
+
+#: includes/genealogy-imports.php:1083 includes/genealogy-imports.php:2582
+msgid "The source person ID is missing."
+msgstr "Källpersonens ID saknas."
+
+#: includes/genealogy-imports.php:1105
+msgid "The exclusion source identity could not be created."
+msgstr "Källidentiteten för undantaget kunde inte skapas."
+
+#: includes/genealogy-imports.php:1126
+msgid ""
+"The source identity is still linked to a JFA person and cannot be excluded "
+"yet."
+msgstr "Källidentiteten är fortfarande kopplad till en JFA-person och kan ännu inte undantas."
+
+#: includes/genealogy-imports.php:1198
+#, php-format
+msgid "The import exclusion could not be updated: %s"
+msgstr "Importundantaget kunde inte uppdateras: %s"
+
+#: includes/genealogy-imports.php:1256
+#, php-format
+msgid "The import exclusion could not be saved: %s"
+msgstr "Importundantaget kunde inte sparas: %s"
+
+#: includes/genealogy-imports.php:1318
+#, php-format
+msgid "The import exclusion could not be deleted: %s"
+msgstr "Importundantaget kunde inte tas bort: %s"
+
+#: includes/genealogy-imports.php:1356
+msgid "The GEDCOM exclusion filter received invalid input."
+msgstr "GEDCOM-filtret för undantag fick ogiltiga indata."
+
+#: includes/genealogy-imports.php:1848
+msgid "An import source with this ID already exists."
+msgstr "Det finns redan en importkälla med detta ID."
+
+#: includes/genealogy-imports.php:1867
+msgid "The import source needs a name."
+msgstr "Importkällan behöver ett namn."
+
+#: includes/genealogy-imports.php:1952
+#, php-format
+msgid "The import source could not be saved: %s"
+msgstr "Importkällan kunde inte sparas: %s"
+
+#: includes/genealogy-imports.php:2018
+msgid "The GEDCOM document is invalid."
+msgstr "GEDCOM-dokumentet är ogiltigt."
+
+#: includes/genealogy-imports.php:2109
+msgid "The GEDCOM file hash is invalid."
+msgstr "GEDCOM-filens hashvärde är ogiltigt."
+
+#: includes/genealogy-imports.php:2139
+msgid "The import report could not be encoded."
+msgstr "Importrapporten kunde inte kodas."
+
+#: includes/genealogy-imports.php:2360
+#, php-format
+msgid "The import run could not be saved: %s"
+msgstr "Importkörningen kunde inte sparas: %s"
+
+#: includes/genealogy-imports.php:2552
+msgid "The JFA person does not exist."
+msgstr "JFA-personen finns inte."
+
+#: includes/genealogy-imports.php:2603
+msgid "The source identity could not be created."
+msgstr "Källidentiteten kunde inte skapas."
+
+#: includes/genealogy-imports.php:2633
+#, php-format
+msgid "The source identity is already linked to JFA person %d."
+msgstr "Källidentiteten är redan kopplad till JFA-person %d."
+
+#: includes/genealogy-imports.php:2722
+#, php-format
+msgid "The source link could not be updated: %s"
+msgstr "Källänken kunde inte uppdateras: %s"
+
+#: includes/genealogy-imports.php:2791
+#, php-format
+msgid "The source link could not be saved: %s"
+msgstr "Källänken kunde inte sparas: %s"
+
+#: includes/genealogy-imports.php:2882
+#, php-format
+msgid "The source links could not be updated: %s"
+msgstr "Källänkarna kunde inte uppdateras: %s"
+
+#: includes/installer.php:492
+msgid "The legacy genealogy provider setting could not be removed."
+msgstr "Den äldre inställningen för släktforskningsleverantör kunde inte tas bort."
+
+#: includes/installer.php:525
+msgid "The private storage strategy could not be initialized."
+msgstr "Strategin för privat lagring kunde inte initieras."
+
+#: includes/installer.php:587
+#, php-format
+msgid "The persistent person identity column could not be installed: %s"
+msgstr "Kolumnen för beständig personidentitet kunde inte installeras: %s"
+
+#: includes/installer.php:621
+#, php-format
+msgid "The persistent person identity index could not be installed: %s"
+msgstr "Indexet för beständig personidentitet kunde inte installeras: %s"
+
+#: includes/installer.php:662
+#, php-format
+msgid "The persistent family identity column could not be installed: %s"
+msgstr "Kolumnen för beständig familjeidentitet kunde inte installeras: %s"
+
+#: includes/installer.php:696
+#, php-format
+msgid "The persistent family identity index could not be installed: %s"
+msgstr "Indexet för beständig familjeidentitet kunde inte installeras: %s"
+
+#: includes/installer.php:768
+#, php-format
+msgid "Existing persistent person identities could not be migrated: %s"
+msgstr "Befintliga beständiga personidentiteter kunde inte migreras: %s"
+
+#: includes/installer.php:840
+#, php-format
+msgid "Existing persistent family identities could not be migrated: %s"
+msgstr "Befintliga beständiga familjeidentiteter kunde inte migreras: %s"
+
+#: includes/installer.php:898
+#, php-format
+msgid "The persistent exclusion identity column could not be installed: %s"
+msgstr "Kolumnen för beständig undantagsidentitet kunde inte installeras: %s"
+
+#: includes/installer.php:932
+#, php-format
+msgid "The persistent exclusion identity index could not be installed: %s"
+msgstr "Indexet för beständig undantagsidentitet kunde inte installeras: %s"
+
+#: includes/navigation.php:294 includes/settings.php:597
+#: templates/family-archive.php:802 templates/person.php:1395
 #: templates/tree.php:56
 msgid "Family tree"
 msgstr "Släktträd"
 
-#: includes/navigation.php:304 includes/settings.php:649
+#: includes/navigation.php:304 includes/settings.php:603
 msgid "Contribute"
 msgstr "Bidra"
 
@@ -1081,258 +1623,290 @@ msgstr "Meny"
 msgid "Log out"
 msgstr "Logga ut"
 
-#: includes/parent-relations.php:124
+#: includes/parent-relations.php:187 includes/tree.php:599
 msgid "Foster parent"
 msgstr "Fosterförälder"
 
-#: includes/parent-relations.php:130
+#: includes/parent-relations.php:193
 msgid "Foster parents"
 msgstr "Fosterföräldrar"
 
-#: includes/parent-relations.php:136
+#: includes/parent-relations.php:199
 msgid "Foster father"
 msgstr "Fosterfar"
 
-#: includes/parent-relations.php:142
+#: includes/parent-relations.php:205
 msgid "Foster mother"
 msgstr "Fostermor"
 
-#: includes/parent-relations.php:153
+#: includes/parent-relations.php:216 includes/tree.php:605
 msgid "Adoptive parent"
 msgstr "Adoptivförälder"
 
-#: includes/parent-relations.php:159
+#: includes/parent-relations.php:222
 msgid "Adoptive parents"
 msgstr "Adoptivföräldrar"
 
-#: includes/parent-relations.php:165
+#: includes/parent-relations.php:228
 msgid "Adoptive father"
 msgstr "Adoptivfar"
 
-#: includes/parent-relations.php:171
+#: includes/parent-relations.php:234
 msgid "Adoptive mother"
 msgstr "Adoptivmor"
 
-#: includes/parent-relations.php:182 includes/parent-relations.php:1173
+#: includes/parent-relations.php:245 includes/parent-relations.php:1236
+#: includes/tree.php:611
 msgid "Stepparent"
 msgstr "Styförälder"
 
-#: includes/parent-relations.php:188
+#: includes/parent-relations.php:251
 msgid "Stepparents"
 msgstr "Styföräldrar"
 
-#: includes/parent-relations.php:194
+#: includes/parent-relations.php:257
 msgid "Stepfather"
 msgstr "Styvfar"
 
-#: includes/parent-relations.php:200
+#: includes/parent-relations.php:263
 msgid "Stepmother"
 msgstr "Styvmor"
 
-#: includes/parent-relations.php:211
+#: includes/parent-relations.php:274
 msgid "Other parent relationship"
 msgstr "Annan föräldrarelation"
 
-#: includes/parent-relations.php:217
+#: includes/parent-relations.php:280
 msgid "Other parent relationships"
 msgstr "Andra föräldrarelationer"
 
-#: includes/parent-relations.php:223 includes/parent-relations.php:229
-#: includes/tree.php:712 includes/tree.php:718
+#: includes/parent-relations.php:286 includes/parent-relations.php:292
+#: includes/tree.php:617 includes/tree.php:625 includes/tree.php:930
+#: includes/tree.php:951
 msgid "Parent"
 msgstr "Förälder"
 
-#: includes/parent-relations.php:240
+#: includes/parent-relations.php:303
 msgid "Additional parent relationship"
 msgstr "Ytterligare föräldrarelation"
 
-#: includes/parent-relations.php:246
+#: includes/parent-relations.php:309
 msgid "Additional parent relationships"
 msgstr "Ytterligare föräldrarelationer"
 
-#: includes/parent-relations.php:252 includes/tree.php:907
+#: includes/parent-relations.php:315
 msgid "Father"
 msgstr "Far"
 
-#: includes/parent-relations.php:258 includes/tree.php:928
+#: includes/parent-relations.php:321
 msgid "Mother"
 msgstr "Mor"
 
-#: includes/parent-relations.php:398
+#: includes/parent-relations.php:461
 msgid "Invalid relationship details."
 msgstr "Ogiltiga relationsuppgifter."
 
-#: includes/parent-relations.php:621
-msgid "You can classify additional parent families here, such as foster or adoptive families. The family connections themselves are managed by the active genealogy provider."
-msgstr "Här kan du klassificera ytterligare föräldrafamiljer, till exempel foster- eller adoptivfamiljer. Själva familjekopplingarna hanteras av den aktiva släktforskningsleverantören."
+#: includes/parent-relations.php:519
+msgid "The genealogy data layer is not available."
+msgstr "Datalagret för släktforskning är inte tillgängligt."
 
-#: includes/parent-relations.php:636
+#: includes/parent-relations.php:684
+msgid ""
+"You can classify additional parent families here, such as foster or adoptive "
+"families. The family connections themselves are managed by Family Archive."
+msgstr "Här kan du klassificera ytterligare föräldrafamiljer, till exempel foster- eller adoptivfamiljer. Själva familjekopplingarna hanteras av Family Archive."
+
+#: includes/parent-relations.php:699
 msgid "The relationship type has been saved."
 msgstr "Relationstypen har sparats."
 
-#: includes/parent-relations.php:669
+#: includes/parent-relations.php:732
 msgid "There are no people with multiple parent families."
 msgstr "Det finns inga personer med flera föräldrafamiljer."
 
-#: includes/parent-relations.php:966 templates/person.php:1085
+#: includes/parent-relations.php:1029 templates/person.php:1175
 msgid "Family"
 msgstr "Familj"
 
-#: includes/parent-relations.php:984
+#: includes/parent-relations.php:1047
 msgid "Primary parent family"
 msgstr "Primär föräldrafamilj"
 
-#: includes/parent-relations.php:1001
+#: includes/parent-relations.php:1064
 msgid "Parent 1:"
 msgstr "Förälder 1:"
 
-#: includes/parent-relations.php:1022
+#: includes/parent-relations.php:1085
 msgid "Parent 2:"
 msgstr "Förälder 2:"
 
-#: includes/parent-relations.php:1101
+#: includes/parent-relations.php:1164
 msgid "Relationship type:"
 msgstr "Relationstyp:"
 
-#: includes/parent-relations.php:1122
+#: includes/parent-relations.php:1185
 msgid "Not specified"
 msgstr "Inte angivet"
 
-#: includes/parent-relations.php:1139
+#: includes/parent-relations.php:1202
 msgid "Foster"
 msgstr "Foster"
 
-#: includes/parent-relations.php:1156
+#: includes/parent-relations.php:1219
 msgid "Adoptive"
 msgstr "Adoptiv"
 
-#: includes/parent-relations.php:1202
+#: includes/parent-relations.php:1265
 msgid "Save"
 msgstr "Spara"
 
-#: includes/person-names.php:859
-
+#: includes/person-names.php:683
 msgid "Birth name"
 msgstr "Födelsenamn"
 
-#: includes/person-names.php:865
+#: includes/person-names.php:689
 msgid "Name after marriage"
 msgstr "Namn efter giftermål"
 
-#: includes/person-names.php:871
-
+#: includes/person-names.php:695
 msgid "Changed name"
 msgstr "Namnändring"
 
-#: includes/person-names.php:877
-
+#: includes/person-names.php:701
 msgid "Used name"
 msgstr "Använt namn"
 
-#: includes/person-names.php:883
+#: includes/person-names.php:707
 msgid "Alias"
 msgstr "Alias"
 
-#: includes/person-names.php:1166
+#: includes/person-names.php:990
 msgid "e.g. 1957"
 msgstr "t.ex. 1957"
 
-#: includes/person-names.php:1190
+#: includes/person-names.php:1014
 msgid "e.g. 1984"
 msgstr "t.ex. 1984"
 
-#: includes/person-names.php:1251
+#: includes/person-names.php:1138
+msgid ""
+"JFA names are curated archive data. Imported names are kept separately and "
+"cannot overwrite your corrections."
+msgstr ""
+"Namnen i JFA är kuraterade arkivuppgifter. Importerade namn sparas separat "
+"och kan inte skriva över dina rättelser."
 
-msgid "Names"
-msgstr "Namn"
-
-#: includes/person-names.php:1314
-msgid "JFA names are curated archive data. Imported names are kept separately and cannot overwrite your corrections."
-msgstr "Namnen i JFA är kuraterade arkivuppgifter. Importerade namn sparas separat och kan inte skriva över dina rättelser."
-
-#: includes/person-names.php:1323
+#: includes/person-names.php:1147
 msgid "Names in JFA"
 msgstr "Namn i JFA"
 
-#: includes/person-names.php:1344
+#: includes/person-names.php:1168
 msgid "Use the imported/default name as display name"
 msgstr "Använd det importerade standardnamnet som visningsnamn"
 
-#: includes/person-names.php:1358
-
+#: includes/person-names.php:1182
 msgid "Given names"
 msgstr "Förnamn"
 
-#: includes/person-names.php:1366
-
+#: includes/person-names.php:1190
 msgid "Surname"
 msgstr "Efternamn"
 
-#: includes/person-names.php:1374
-
+#: includes/person-names.php:1198
 msgid "Name type"
 msgstr "Namntyp"
 
-#: includes/person-names.php:1382
+#: includes/person-names.php:1206
 msgid "Valid from"
 msgstr "Gäller från"
 
-#: includes/person-names.php:1390
-
+#: includes/person-names.php:1214
 msgid "Valid to"
 msgstr "Gäller till"
 
-#: includes/person-names.php:1398
+#: includes/person-names.php:1222
 msgid "Display"
 msgstr "Visningsnamn"
 
-#: includes/person-names.php:1406 includes/photo-identifications-admin.php:628
+#: includes/person-names.php:1230 includes/photo-identifications-admin.php:628
 #: includes/photo-identifications-admin.php:754 includes/stories-admin.php:943
 msgid "Delete"
 msgstr "Ta bort"
 
-#: includes/person-names.php:1446
+#: includes/person-names.php:1270
 msgid "Add another name"
 msgstr "Lägg till ett namn"
 
-#: includes/person-names.php:1456
+#: includes/person-names.php:1280
 msgid "Dates may be approximate text for now, for example “circa 1957”."
-msgstr "Datum kan tills vidare anges ungefärligt som text, till exempel ”cirka 1957”."
+msgstr ""
+"Datum kan tills vidare anges ungefärligt som text, till exempel ”cirka 1957”."
 
-#: includes/person-names.php:1466
-
+#: includes/person-names.php:1290
 msgid "Imported name information"
 msgstr "Importerade namnuppgifter"
 
-#: includes/person-names.php:1477
-msgid "These rows are read-only source data. JFA does not assume that the source name type is correct."
-msgstr "Dessa rader är skrivskyddade källuppgifter. JFA utgår inte från att källans namntyp är korrekt."
+#: includes/person-names.php:1301
+msgid ""
+"These rows are read-only source data. JFA does not assume that the source "
+"name type is correct."
+msgstr ""
+"Dessa rader är skrivskyddade källuppgifter. JFA utgår inte från att källans "
+"namntyp är korrekt."
 
-#: includes/person-names.php:1489
-
+#: includes/person-names.php:1313
 msgid "Imported name"
 msgstr "Importerat namn"
 
-#: includes/person-names.php:1505
-
+#: includes/person-names.php:1329
 msgid "Source type"
 msgstr "Namntyp i källan"
 
-#: includes/person-names.php:1513
+#: includes/person-names.php:1337
 msgid "Primary in source"
 msgstr "Primärt namn i källan"
 
-#: includes/person-names.php:1620 includes/users-admin.php:1105
+#: includes/person-names.php:1426
+msgid "Yes"
+msgstr "Ja"
+
+#: includes/person-names.php:1430
+msgid "No"
+msgstr "Nej"
+
+#: includes/person-names.php:1444 includes/users-admin.php:1043
 msgid "Active"
 msgstr "Aktiv"
 
-#: includes/person-names.php:1624
+#: includes/person-names.php:1448
 msgid "No longer present in source"
 msgstr "Finns inte längre i källan"
 
-#: includes/person-names.php:1641
+#: includes/person-names.php:1465
 msgid "No imported name information is available."
 msgstr "Det finns inga importerade namnuppgifter."
+
+#: includes/person-names.php:2344
+msgid "The imported-name source is invalid."
+msgstr "Källan för det importerade namnet är ogiltig."
+
+#: includes/person-names.php:2387
+#, php-format
+msgid "The imported names could not be updated: %s"
+msgstr "De importerade namnen kunde inte uppdateras: %s"
+
+#: includes/person-names.php:2523
+msgid "The imported name identity could not be migrated."
+msgstr "Identiteten för det importerade namnet kunde inte migreras."
+
+#: includes/person-names.php:2551
+msgid "The new imported name identity already exists."
+msgstr "Den nya identiteten för det importerade namnet finns redan."
+
+#: includes/person-names.php:2595
+#, php-format
+msgid "The imported name identity could not be migrated: %s"
+msgstr "Identiteten för det importerade namnet kunde inte migreras: %s"
 
 #. translators: %s: photo date or time period.
 #: includes/person-photos.php:171 templates/photo.php:90
@@ -1350,7 +1924,174 @@ msgstr "Plats: %s"
 msgid "View all photos"
 msgstr "Visa alla fotografier"
 
-#: includes/person-timeline.php:179 templates/person.php:880
+#: includes/person-removal-admin.php:85 includes/person-removal-admin.php:89
+#: includes/person-removal-admin.php:713
+msgid "Remove person from archive"
+msgstr "Ta bort person från arkivet"
+
+#: includes/person-removal-admin.php:113
+msgid "Photographs"
+msgstr "Fotografier"
+
+#: includes/person-removal-admin.php:119
+msgid "Documents and archive items"
+msgstr "Dokument och arkivobjekt"
+
+#: includes/person-removal-admin.php:125
+msgid "Album image identifications"
+msgstr "Identifieringar av albumbilder"
+
+#: includes/person-removal-admin.php:131
+msgid "Stories"
+msgstr "Berättelser"
+
+#: includes/person-removal-admin.php:137
+msgid "Photo identification decisions"
+msgstr "Beslut om fotoidentifieringar"
+
+#: includes/person-removal-admin.php:163
+msgid "Archive membership"
+msgstr "Arkivtillhörighet"
+
+#: includes/person-removal-admin.php:201
+msgid "Save the person before managing archive membership."
+msgstr "Spara personen innan du hanterar arkivtillhörigheten."
+
+#: includes/person-removal-admin.php:229
+#, php-format
+msgid "This person is connected to %d archive item."
+msgid_plural "This person is connected to %d archive items."
+msgstr[0] "Den här personen är kopplad till %d arkivobjekt."
+msgstr[1] "Den här personen är kopplad till %d arkivobjekt."
+
+#: includes/person-removal-admin.php:246
+msgid "Archive material must be reviewed before the person can be removed."
+msgstr "Arkivmaterialet måste granskas innan personen kan tas bort."
+
+#: includes/person-removal-admin.php:257
+msgid "This person can be removed from the family archive."
+msgstr "Den här personen kan tas bort från familjearkivet."
+
+#: includes/person-removal-admin.php:280
+msgid "Review removal"
+msgstr "Granska borttagning"
+
+#: includes/person-removal-admin.php:337 includes/person-removal-admin.php:904
+msgid "Remove from archive"
+msgstr "Ta bort från arkivet"
+
+#: includes/person-removal-admin.php:488
+msgid ""
+"This person has no linked import identity. No import exclusion is required."
+msgstr "Den här personen har ingen kopplad importidentitet. Inget importundantag behövs."
+
+#: includes/person-removal-admin.php:585
+msgid ""
+"Family Archive will remember these source identities as excluded so that the "
+"person is not recreated automatically by a later import from the same source."
+msgstr "Family Archive kommer att komma ihåg dessa källidentiteter som undantagna så att personen inte återskapas automatiskt vid en senare import från samma källa."
+
+#: includes/person-removal-admin.php:652 includes/person-removal-admin.php:991
+#: includes/review-admin.php:132 includes/review.php:333
+msgid "The request could not be verified."
+msgstr "Begäran kunde inte verifieras."
+
+#: includes/person-removal-admin.php:673 includes/stories.php:152
+#: templates/person.php:90
+msgid "The person could not be found."
+msgstr "Personen kunde inte hittas."
+
+#: includes/person-removal-admin.php:742
+msgid ""
+"Archive material was added or changed after the confirmation page was "
+"opened. Review the references again before removing this person."
+msgstr "Arkivmaterial lades till eller ändrades efter att bekräftelsesidan öppnades. Granska kopplingarna igen innan du tar bort personen."
+
+#: includes/person-removal-admin.php:772
+msgid "Import identities"
+msgstr "Importidentiteter"
+
+#: includes/person-removal-admin.php:797
+msgid "This person cannot be removed yet."
+msgstr "Den här personen kan inte tas bort ännu."
+
+#: includes/person-removal-admin.php:807
+msgid ""
+"The person is still connected to archive material. Move or remove those "
+"person associations first; Family Archive will not detach or delete material "
+"automatically."
+msgstr "Personen är fortfarande kopplad till arkivmaterial. Flytta eller ta bort personkopplingarna först; Family Archive kopplar inte loss eller raderar material automatiskt."
+
+#: includes/person-removal-admin.php:823
+msgid ""
+"This action permanently removes the person profile and its genealogical "
+"links from Family Archive."
+msgstr "Den här åtgärden tar permanent bort personprofilen och dess genealogiska kopplingar från Family Archive."
+
+#: includes/person-removal-admin.php:833
+msgid ""
+"If the person came from an import source, that source identity will be "
+"remembered as excluded so that a later reimport does not recreate the person "
+"automatically."
+msgstr "Om personen kom från en importkälla kommer den källidentiteten att kommas ihåg som undantagen så att en senare återimport inte återskapar personen automatiskt."
+
+#: includes/person-removal-admin.php:891
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: includes/person-removal-admin.php:958
+msgid "Invalid person."
+msgstr "Ogiltig person."
+
+#: includes/person-removal-admin.php:1113
+msgid "The person has been removed from Family Archive."
+msgstr "Personen har tagits bort från Family Archive."
+
+#: includes/person-removal.php:399
+#, php-format
+msgid "The person could not be removed because a database operation failed: %s"
+msgstr "Personen kunde inte tas bort eftersom en databasåtgärd misslyckades: %s"
+
+#: includes/person-removal.php:443
+msgid "The person does not exist."
+msgstr "Personen finns inte."
+
+#: includes/person-removal.php:476
+#, php-format
+msgid ""
+"This person is still connected to %d archive items and cannot be removed yet."
+msgstr "Den här personen är fortfarande kopplad till %d arkivobjekt och kan inte tas bort ännu."
+
+#: includes/person-removal.php:584
+msgid "The person removal transaction could not be started."
+msgstr "Transaktionen för borttagning av personen kunde inte startas."
+
+#: includes/person-removal.php:644
+msgid "The person could not be removed."
+msgstr "Personen kunde inte tas bort."
+
+#: includes/person-removal.php:732
+msgid "The person has an invalid import source link."
+msgstr "Personen har en ogiltig länk till en importkälla."
+
+#: includes/person-removal.php:850
+#, php-format
+msgid "The person relationships could not be removed: %s"
+msgstr "Personens relationer kunde inte tas bort: %s"
+
+#: includes/person-removal.php:1039
+msgid "The person profile could not be deleted."
+msgstr "Personprofilen kunde inte tas bort."
+
+#: includes/person-removal.php:1059
+msgid "The person removal transaction could not be committed."
+msgstr "Transaktionen för borttagning av personen kunde inte slutföras."
+
+#: includes/person-timeline.php:53 templates/person.php:942
+msgid "Born"
+msgstr "Född"
+
+#: includes/person-timeline.php:179 templates/person.php:970
 msgid "Died"
 msgstr "Död"
 
@@ -1391,8 +2132,12 @@ msgid "Approved"
 msgstr "Godkänt"
 
 #: includes/photo-identifications-admin.php:168
-msgid "Suggestions from family members who recognize people in photos are shown here."
-msgstr "Förslag från familjemedlemmar som känner igen personer på fotografier visas här."
+msgid ""
+"Suggestions from family members who recognize people in photos are shown "
+"here."
+msgstr ""
+"Förslag från familjemedlemmar som känner igen personer på fotografier visas "
+"här."
 
 #: includes/photo-identifications-admin.php:177
 msgid "A suggestion never changes information in the archive automatically."
@@ -1410,6 +2155,10 @@ msgstr "Föreslaget namn"
 #: includes/photo-identifications.php:618
 msgid "Comment"
 msgstr "Kommentar"
+
+#: includes/photo-identifications-admin.php:215
+msgid "Action"
+msgstr "Åtgärd"
 
 #: includes/photo-identifications-admin.php:357 includes/photos.php:22
 msgid "View photo"
@@ -1448,8 +2197,12 @@ msgid "Linked to:"
 msgstr "Kopplad till:"
 
 #: includes/photo-identifications-admin.php:745
-msgid "Are you sure you want to delete this identification suggestion? Any existing photo-to-person link will be preserved."
-msgstr "Är du säker på att du vill ta bort det här identifieringsförslaget? En eventuell befintlig koppling mellan fotografiet och personen bevaras."
+msgid ""
+"Are you sure you want to delete this identification suggestion? Any existing "
+"photo-to-person link will be preserved."
+msgstr ""
+"Är du säker på att du vill ta bort det här identifieringsförslaget? En "
+"eventuell befintlig koppling mellan fotografiet och personen bevaras."
 
 #: includes/photo-identifications-admin.php:914
 msgid "The identification suggestion could not be found."
@@ -1510,12 +2263,18 @@ msgid "Thank you! Your identification suggestion has been submitted."
 msgstr "Tack! Ditt identifieringsförslag har skickats in."
 
 #: includes/photo-identifications.php:503
-msgid "The suggestion will be reviewed before any information is changed in the archive."
+msgid ""
+"The suggestion will be reviewed before any information is changed in the "
+"archive."
 msgstr "Förslaget granskas innan någon information ändras i arkivet."
 
 #: includes/photo-identifications.php:514
-msgid "Do you recognize someone in the photo? Submit a suggestion. The information will be reviewed before it is added to the archive."
-msgstr "Känner du igen någon på fotografiet? Skicka in ett förslag. Informationen granskas innan den läggs till i arkivet."
+msgid ""
+"Do you recognize someone in the photo? Submit a suggestion. The information "
+"will be reviewed before it is added to the archive."
+msgstr ""
+"Känner du igen någon på fotografiet? Skicka in ett förslag. Informationen "
+"granskas innan den läggs till i arkivet."
 
 #: includes/photo-identifications.php:574
 msgid "Who do you think this person is?"
@@ -1526,8 +2285,12 @@ msgid "Example: Anna Anderson"
 msgstr "Exempel: Anna Andersson"
 
 #: includes/photo-identifications.php:639
-msgid "Example: I think this is Elsa on the far left. I recognize her from another photo."
-msgstr "Exempel: Jag tror att det är Elsa längst till vänster. Jag känner igen henne från ett annat fotografi."
+msgid ""
+"Example: I think this is Elsa on the far left. I recognize her from another "
+"photo."
+msgstr ""
+"Exempel: Jag tror att det är Elsa längst till vänster. Jag känner igen henne "
+"från ett annat fotografi."
 
 #: includes/photo-identifications.php:656
 msgid "Submit identification suggestion"
@@ -1581,37 +2344,72 @@ msgstr "Exempel: Anna-Karins fotoalbum"
 msgid "Select all people who have been reliably identified in the photo."
 msgstr "Välj alla personer som med säkerhet har identifierats på fotografiet."
 
-#: includes/private-media.php:519
+#: includes/private-media.php:523
 msgid "You do not have permission to access this file."
 msgstr "Du har inte behörighet att komma åt den här filen."
 
-#: includes/private-media.php:542 includes/private-media.php:601
+#: includes/private-media.php:546 includes/private-media.php:605
 msgid "The file could not be found."
 msgstr "Filen kunde inte hittas."
 
-#: includes/private-uploads.php:400
+#: includes/private-uploads.php:402
 msgid "Family Archive private storage is exposed."
 msgstr "Family Archives privata lagring är oskyddad."
 
-#: includes/private-uploads.php:410
-msgid "Files in the private archive directory can be accessed directly from the web. Do not store sensitive family material until the web server blocks direct access to this directory."
-msgstr "Filer i den privata arkivkatalogen kan nås direkt från webben. Lagra inte känsligt familjematerial förrän webbservern blockerar direkt åtkomst till katalogen."
+#: includes/private-uploads.php:412
+msgid ""
+"Files in the private archive directory can be accessed directly from the "
+"web. Do not store sensitive family material until the web server blocks "
+"direct access to this directory."
+msgstr ""
+"Filer i den privata arkivkatalogen kan nås direkt från webben. Lagra inte "
+"känsligt familjematerial förrän webbservern blockerar direkt åtkomst till "
+"katalogen."
 
-#: includes/private-uploads.php:423 includes/private-uploads.php:464
+#: includes/private-uploads.php:425 includes/private-uploads.php:511
 msgid "Check private storage again"
 msgstr "Kontrollera privat lagring igen"
 
-#: includes/private-uploads.php:441
+#: includes/private-uploads.php:452
+msgid "Automatic private storage verification could not be completed."
+msgstr "Den automatiska verifieringen av privat lagring kunde inte slutföras."
+
+#: includes/private-uploads.php:460
+msgid "Family Archive private storage is not writable."
+msgstr "Family Archives privata lagring är inte skrivbar."
+
+#: includes/private-uploads.php:466
 msgid "Family Archive could not verify private storage protection."
 msgstr "Family Archive kunde inte verifiera skyddet för den privata lagringen."
 
-#: includes/private-uploads.php:451
-msgid "The plugin could not confirm that direct web access to the private archive directory is blocked. Check the web server configuration before storing sensitive family material."
-msgstr "Tillägget kunde inte bekräfta att direkt webbåtkomst till den privata arkivkatalogen är blockerad. Kontrollera webbserverns konfiguration innan du lagrar känsligt familjematerial."
+#: includes/private-uploads.php:482
+msgid ""
+"The server did not allow the automatic direct-access test to complete. This "
+"does not mean that private files are exposed, but Family Archive could not "
+"verify the protection automatically from this server."
+msgstr "Servern tillät inte att det automatiska testet av direktåtkomst slutfördes. Det betyder inte att privata filer är exponerade, men Family Archive kunde inte verifiera skyddet automatiskt från den här servern."
 
-#: includes/private-uploads.php:492
+#: includes/private-uploads.php:490
+msgid ""
+"WordPress cannot write to the private archive directory. Check the ownership "
+"and permissions of the WordPress uploads directory before adding archive "
+"material."
+msgstr "WordPress kan inte skriva till den privata arkivkatalogen. Kontrollera ägarskap och behörigheter för WordPress uppladdningskatalog innan du lägger till arkivmaterial."
+
+#: includes/private-uploads.php:496
+msgid ""
+"The plugin could not determine whether direct web access to the private "
+"archive directory is blocked. Check the web server configuration before "
+"storing sensitive family material."
+msgstr "Tillägget kunde inte avgöra om direkt webbåtkomst till den privata arkivkatalogen är blockerad. Kontrollera webbserverns konfiguration innan du lagrar känsligt familjematerial."
+
+#: includes/private-uploads.php:539
 msgid "You do not have permission to perform this check."
 msgstr "Du har inte behörighet att utföra den här kontrollen."
+
+#: includes/providers/class-jfa-native-genealogy-provider.php:40
+msgid "Family Archive (native)"
+msgstr "Family Archive (inbyggd)"
 
 #: includes/review-admin.php:149
 msgid "Invalid material."
@@ -1631,7 +2429,8 @@ msgstr "Materialet förblir dolt. Ingenting har raderats."
 
 #: includes/review-admin.php:307
 msgid "Photos and archive material submitted for review are shown here."
-msgstr "Fotografier och arkivmaterial som skickats in för granskning visas här."
+msgstr ""
+"Fotografier och arkivmaterial som skickats in för granskning visas här."
 
 #: includes/review-admin.php:322
 msgid "There are no pending review requests."
@@ -1645,7 +2444,7 @@ msgstr "Begärt av"
 msgid "Reason"
 msgstr "Anledning"
 
-#: includes/review-admin.php:344 includes/users-admin.php:1018
+#: includes/review-admin.php:344 includes/users-admin.php:972
 msgid "Actions"
 msgstr "Åtgärder"
 
@@ -1694,70 +2493,68 @@ msgid "Request review"
 msgstr "Begär granskning"
 
 #: includes/review.php:507
-msgid "If the material contains something that feels too private, inappropriate, or should be hidden, you can request a review. The material will be temporarily hidden until an administrator has reviewed it."
-msgstr "Om materialet innehåller något som känns för privat, olämpligt eller bör döljas kan du begära en granskning. Materialet döljs tillfälligt tills en administratör har granskat det."
+msgid ""
+"If the material contains something that feels too private, inappropriate, or "
+"should be hidden, you can request a review. The material will be temporarily "
+"hidden until an administrator has reviewed it."
+msgstr ""
+"Om materialet innehåller något som känns för privat, olämpligt eller bör "
+"döljas kan du begära en granskning. Materialet döljs tillfälligt tills en "
+"administratör har granskat det."
 
 #: includes/review.php:560
 msgid "Why should this material be reviewed?"
 msgstr "Varför bör det här materialet granskas?"
 
 #: includes/review.php:581
-msgid "Example: My face is visible in the photo and I do not want it to be published."
-msgstr "Exempel: Mitt ansikte syns på fotografiet och jag vill inte att det publiceras."
+msgid ""
+"Example: My face is visible in the photo and I do not want it to be "
+"published."
+msgstr ""
+"Exempel: Mitt ansikte syns på fotografiet och jag vill inte att det "
+"publiceras."
 
-#: includes/settings.php:572 includes/settings.php:576
+#: includes/settings.php:529 includes/settings.php:533
 msgid "Settings"
 msgstr "Inställningar"
 
-#: includes/settings.php:613
+#: includes/settings.php:567
 msgid "Archive home"
 msgstr "Arkivets startsida"
 
-#: includes/settings.php:631
+#: includes/settings.php:585
 msgid "Albums"
 msgstr "Album"
 
-#: includes/settings.php:670
+#: includes/settings.php:624
 msgid "Album"
 msgstr "Album"
 
-#: includes/settings.php:693
+#: includes/settings.php:647
 msgid "Family Archive Settings"
 msgstr "Inställningar för Family Archive"
 
-#: includes/settings.php:716
+#: includes/settings.php:670
 msgid "Archive name"
 msgstr "Arkivets namn"
 
-#: includes/settings.php:742
-msgid "Genealogy provider"
-msgstr "Släktforskningsleverantör"
-
-#: includes/settings.php:815
-msgid "No genealogy providers registered"
-msgstr "Inga släktforskningsleverantörer registrerade"
-
-#: includes/settings.php:828
-msgid "Choose which registered genealogy provider Family Archive should use."
-msgstr "Välj vilken registrerad släktforskningsleverantör Family Archive ska använda."
-
-#: includes/settings.php:840
+#: includes/settings.php:696
 msgid "Contributions"
 msgstr "Bidrag"
 
-#: includes/settings.php:864
+#: includes/settings.php:720
 msgid "Allow family members to submit material."
 msgstr "Tillåt familjemedlemmar att skicka in material."
 
-#: includes/settings.php:877
+#: includes/settings.php:733
 msgid "Routes"
 msgstr "Rutter"
 
-#: includes/settings.php:885
+#: includes/settings.php:741
 msgid "These slugs control the public archive routes."
 msgstr "Dessa sluggar styr arkivets publika rutter."
 
-#: includes/settings.php:954
+#: includes/settings.php:810
 msgid "Content URLs"
 msgstr "Innehålls-URL:er"
 
@@ -1774,8 +2571,10 @@ msgid "The story has been approved."
 msgstr "Berättelsen har godkänts."
 
 #: includes/stories-admin.php:408
-msgid "The story has been rejected. The submission has been retained for history."
-msgstr "Berättelsen har avvisats. Det inskickade förslaget har sparats för historik."
+msgid ""
+"The story has been rejected. The submission has been retained for history."
+msgstr ""
+"Berättelsen har avvisats. Det inskickade förslaget har sparats för historik."
 
 #: includes/stories-admin.php:425
 msgid "The story has been deleted."
@@ -1802,7 +2601,7 @@ msgid "The person no longer exists."
 msgstr "Personen finns inte längre."
 
 #: includes/stories-admin.php:806 includes/stories.php:103
-#: includes/stories.php:797 templates/person.php:1220
+#: includes/stories.php:797 templates/person.php:1310
 msgid "Story"
 msgstr "Berättelse"
 
@@ -1816,7 +2615,9 @@ msgstr "Vill du avvisa den här berättelsen?"
 
 #: includes/stories-admin.php:934
 msgid "Are you sure you want to delete this story? This cannot be undone."
-msgstr "Är du säker på att du vill ta bort den här berättelsen? Det går inte att ångra."
+msgstr ""
+"Är du säker på att du vill ta bort den här berättelsen? Det går inte att "
+"ångra."
 
 #: includes/stories.php:29 includes/stories.php:925
 msgid "Memories and stories"
@@ -1837,10 +2638,6 @@ msgstr "Berättat för mig"
 #: includes/stories.php:85
 msgid "Family story"
 msgstr "Familjeberättelse"
-
-#: includes/stories.php:152 templates/person.php:90
-msgid "The person could not be found."
-msgstr "Personen kunde inte hittas."
 
 #: includes/stories.php:238
 msgid "Write the story or memory."
@@ -1871,12 +2668,14 @@ msgid "Thank you! Your contribution has been submitted."
 msgstr "Tack! Ditt bidrag har skickats in."
 
 #: includes/stories.php:602
-msgid "The story will be reviewed before it is published in the family archive."
+msgid ""
+"The story will be reviewed before it is published in the family archive."
 msgstr "Berättelsen granskas innan den publiceras i familjearkivet."
 
 #: includes/stories.php:613
 msgid "Do you have a memory or story about this person? Feel free to share it."
-msgstr "Har du ett minne eller en berättelse om den här personen? Dela gärna med dig."
+msgstr ""
+"Har du ett minne eller en berättelse om den här personen? Dela gärna med dig."
 
 #: includes/stories.php:622
 msgid "The contribution will be reviewed before it is published."
@@ -1926,163 +2725,174 @@ msgstr "· inskickat av %s"
 msgid "· information from %s"
 msgstr "· uppgift från %s"
 
-#: includes/tree.php:706
+#: includes/system-status-admin.php:180
+msgid "System Health"
+msgstr "Systemhälsa"
+
+#: includes/system-status-admin.php:261
+msgid "Installation"
+msgstr "Installation"
+
+#: includes/system-status-admin.php:305
+msgid "Private storage"
+msgstr "Privat lagring"
+
+#: includes/tree.php:737
 msgid "Additional parents"
 msgstr "Ytterligare föräldrar"
 
-#: includes/tree.php:911
-msgid "Paternal grandfather"
-msgstr "Farfar"
+#: includes/tree.php:934 includes/tree.php:938 includes/tree.php:955
+#: includes/tree.php:959 includes/tree.php:1015 includes/tree.php:1019
+#: includes/tree.php:1036 includes/tree.php:1040
+msgid "Grandparent"
+msgstr "Mor- eller farförälder"
 
-#: includes/tree.php:915
-msgid "Paternal grandmother"
-msgstr "Farmor"
-
-#: includes/tree.php:932
-msgid "Maternal grandfather"
-msgstr "Morfar"
-
-#: includes/tree.php:936
-msgid "Maternal grandmother"
-msgstr "Mormor"
-
-#: includes/tree.php:951 templates/person.php:947 templates/tree.php:440
+#: includes/tree.php:974 templates/person.php:1037 templates/tree.php:440
 msgid "Parents"
 msgstr "Föräldrar"
 
-#. translators: %s: parent relationship label, e.g. Foster.
-#: includes/tree.php:994 includes/tree.php:1023
-#, php-format
-msgid "%s's father"
-msgstr "%sfar"
-
-#. translators: %s: parent relationship label, e.g. Foster.
-#: includes/tree.php:1002 includes/tree.php:1031
-#, php-format
-msgid "%s's mother"
-msgstr "%smor"
-
-#: includes/tree.php:1567 templates/tree.php:82 templates/tree.php:841
+#: includes/tree.php:1572 templates/tree.php:82 templates/tree.php:841
 msgid "View from here"
 msgstr "Visa härifrån"
 
-#: includes/users-admin.php:131 includes/users-admin.php:437
+#: includes/users-admin.php:353
 msgid "Invalid user."
 msgstr "Ogiltig användare."
 
-#: includes/users-admin.php:467
+#: includes/users-admin.php:383
 msgid "Invalid family account."
 msgstr "Ogiltigt familjekonto."
 
-#: includes/users-admin.php:562
+#: includes/users-admin.php:477
 msgid "Invalid user account."
 msgstr "Ogiltigt användarkonto."
 
-#: includes/users-admin.php:585
+#: includes/users-admin.php:500
 msgid "The user does not exist."
 msgstr "Användaren finns inte."
 
-#: includes/users-admin.php:601
+#: includes/users-admin.php:516
 msgid "Administrator accounts cannot be changed here."
 msgstr "Administratörskonton kan inte ändras här."
 
-#: includes/users-admin.php:760
+#. translators: %s: family member name.
+#: includes/users-admin.php:687
+#, php-format
+msgid "A new password has been generated for %s."
+msgstr "Ett nytt lösenord har skapats för %s."
+
+#: includes/users-admin.php:696
 msgid "The family account has been created."
 msgstr "Familjekontot har skapats."
 
 #. translators: %s: family member name.
-#: includes/users-admin.php:772
+#: includes/users-admin.php:709
 #, php-format
-msgid "Send the link below to %s. They can use it to choose their own password."
-msgstr "Skicka länken nedan till %s. Personen kan använda den för att välja sitt eget lösenord."
+msgid "Give these sign-in details to %s. The password is shown only this time."
+msgstr "Ge dessa inloggningsuppgifter till %s. Lösenordet visas bara den här gången."
 
-#: includes/users-admin.php:810
-msgid "Test password link"
-msgstr "Testa lösenordslänk"
-
-#. translators: %s: family member name.
-#: includes/users-admin.php:835
-#, php-format
-msgid "A new password link has been created for %s."
-msgstr "En ny lösenordslänk har skapats för %s."
-
-#: includes/users-admin.php:875
-msgid "The account was created, but the password link could not be created. Generate a new link from the account actions below."
-msgstr "Kontot skapades, men lösenordslänken kunde inte skapas. Skapa en ny länk via kontoåtgärderna nedan."
-
-#: includes/users-admin.php:893
-msgid "The account has been disabled."
-msgstr "Kontot har inaktiverats."
-
-#: includes/users-admin.php:911
-msgid "The account has been enabled again."
-msgstr "Kontot har aktiverats igen."
-
-#: includes/users-admin.php:927
-msgid "The username is already in use."
-msgstr "Användarnamnet används redan."
-
-#: includes/users-admin.php:943
-msgid "The email address is already in use."
-msgstr "E-postadressen används redan."
-
-#: includes/users-admin.php:959
-msgid "Enter a valid email address."
-msgstr "Ange en giltig e-postadress."
-
-#: includes/users-admin.php:975
-msgid "The account could not be created. Check the details and try again."
-msgstr "Kontot kunde inte skapas. Kontrollera uppgifterna och försök igen."
-
-#: includes/users-admin.php:988
-msgid "Existing family accounts"
-msgstr "Befintliga familjekonton"
-
-#: includes/users-admin.php:1000
-msgid "There are no family accounts yet."
-msgstr "Det finns inga familjekonton ännu."
-
-#: includes/users-admin.php:1015 includes/users-admin.php:1358
+#: includes/users-admin.php:723 includes/users-admin.php:969
+#: includes/users-admin.php:1296
 msgid "Username"
 msgstr "Användarnamn"
 
-#: includes/users-admin.php:1016 includes/users-admin.php:1380
+#: includes/users-admin.php:747 templates/family-archive.php:416
+msgid "Password"
+msgstr "Lösenord"
+
+#: includes/users-admin.php:771
+msgid "Sign-in page"
+msgstr "Inloggningssida"
+
+#: includes/users-admin.php:794
+msgid ""
+"Copy the details now. Family Archive does not store the readable password "
+"permanently and cannot show it again later."
+msgstr "Kopiera uppgifterna nu. Family Archive lagrar inte det läsbara lösenordet permanent och kan inte visa det igen senare."
+
+#: includes/users-admin.php:823
+msgid ""
+"The new password was shown only once and is no longer available. Generate "
+"another password if needed."
+msgstr "Det nya lösenordet visades bara en gång och är inte längre tillgängligt. Skapa ett nytt lösenord vid behov."
+
+#: includes/users-admin.php:828
+msgid ""
+"The account was created successfully. The password was shown only once and "
+"is no longer available. Generate a new password if needed."
+msgstr "Kontot skapades. Lösenordet visades bara en gång och är inte längre tillgängligt. Skapa ett nytt lösenord vid behov."
+
+#: includes/users-admin.php:847
+msgid "The account has been disabled."
+msgstr "Kontot har inaktiverats."
+
+#: includes/users-admin.php:865
+msgid "The account has been enabled again."
+msgstr "Kontot har aktiverats igen."
+
+#: includes/users-admin.php:881
+msgid "The username is already in use."
+msgstr "Användarnamnet används redan."
+
+#: includes/users-admin.php:897
+msgid "The email address is already in use."
+msgstr "E-postadressen används redan."
+
+#: includes/users-admin.php:913
+msgid "Enter a valid email address."
+msgstr "Ange en giltig e-postadress."
+
+#: includes/users-admin.php:929
+msgid "The account could not be created. Check the details and try again."
+msgstr "Kontot kunde inte skapas. Kontrollera uppgifterna och försök igen."
+
+#: includes/users-admin.php:942
+msgid "Existing family accounts"
+msgstr "Befintliga familjekonton"
+
+#: includes/users-admin.php:954
+msgid "There are no family accounts yet."
+msgstr "Det finns inga familjekonton ännu."
+
+#: includes/users-admin.php:968 templates/person-overview.php:109
+msgid "Name"
+msgstr "Namn"
+
+#: includes/users-admin.php:970 includes/users-admin.php:1318
 msgid "Email"
 msgstr "E-post"
 
-#: includes/users-admin.php:1084
+#: includes/users-admin.php:1033
 msgid "Disabled"
 msgstr "Inaktiverat"
 
-#: includes/users-admin.php:1096
-msgid "Waiting for password"
-msgstr "Väntar på lösenord"
-
-#: includes/users-admin.php:1173
+#: includes/users-admin.php:1111
 msgid "Disable"
 msgstr "Inaktivera"
 
-#: includes/users-admin.php:1189
+#: includes/users-admin.php:1127
 msgid "Enable"
 msgstr "Aktivera"
 
-#: includes/users-admin.php:1241
-msgid "Generate password link"
-msgstr "Skapa lösenordslänk"
+#: includes/users-admin.php:1179
+msgid "Generate new password"
+msgstr "Skapa nytt lösenord"
 
-#: includes/users-admin.php:1270 includes/users-admin.php:1402
+#: includes/users-admin.php:1208 includes/users-admin.php:1340
 msgid "Create family account"
 msgstr "Skapa familjekonto"
 
-#: includes/users-admin.php:1279
-msgid "Enter the person’s details. After the account is created, you will receive a link they can use to choose their own password."
-msgstr "Ange personens uppgifter. När kontot har skapats får du en länk som personen kan använda för att välja sitt eget lösenord."
+#: includes/users-admin.php:1217
+msgid ""
+"Enter the person’s details. Family Archive will create the account and "
+"generate a password that you can give to them directly."
+msgstr "Ange personens uppgifter. Family Archive skapar kontot och genererar ett lösenord som du kan ge direkt till personen."
 
-#: includes/users-admin.php:1318
+#: includes/users-admin.php:1256
 msgid "First name"
 msgstr "Förnamn"
 
-#: includes/users-admin.php:1338
+#: includes/users-admin.php:1276
 msgid "Last name"
 msgstr "Efternamn"
 
@@ -2091,8 +2901,10 @@ msgid "Browse the collections"
 msgstr "Bläddra bland samlingarna"
 
 #: templates/album-overview.php:47
-msgid "Browse albums, photo series, and slide collections from the family archive."
-msgstr "Bläddra bland album, fotoserier och diabildssamlingar i familjearkivet."
+msgid ""
+"Browse albums, photo series, and slide collections from the family archive."
+msgstr ""
+"Bläddra bland album, fotoserier och diabildssamlingar i familjearkivet."
 
 #. translators: %s: number of images.
 #: templates/album-overview.php:145 templates/album-overview.php:263
@@ -2153,8 +2965,11 @@ msgid "Explore the archive"
 msgstr "Utforska arkivet"
 
 #: templates/archive-overview.php:70
-msgid "Documents, records, newspaper material, and other items from the family archive."
-msgstr "Dokument, handlingar, tidningsmaterial och andra objekt från familjearkivet."
+msgid ""
+"Documents, records, newspaper material, and other items from the family "
+"archive."
+msgstr ""
+"Dokument, handlingar, tidningsmaterial och andra objekt från familjearkivet."
 
 #: templates/archive-overview.php:93 templates/person-overview.php:126
 #: templates/photo-overview.php:76
@@ -2165,7 +2980,7 @@ msgstr "Sök"
 msgid "Title or text"
 msgstr "Titel eller text"
 
-#: templates/archive-overview.php:180 templates/person.php:739
+#: templates/archive-overview.php:180 templates/person.php:829
 #: templates/photo-overview.php:106
 msgid "All people"
 msgstr "Alla personer"
@@ -2267,8 +3082,12 @@ msgid "Contribute material"
 msgstr "Bidra med material"
 
 #: templates/contribution.php:30
-msgid "Do you have photos, documents, videos, or other material that belongs in the family archive? You can submit it here for an administrator to review."
-msgstr "Har du fotografier, dokument, videor eller annat material som hör hemma i familjearkivet? Du kan skicka in det här för granskning av en administratör."
+msgid ""
+"Do you have photos, documents, videos, or other material that belongs in the "
+"family archive? You can submit it here for an administrator to review."
+msgstr ""
+"Har du fotografier, dokument, videor eller annat material som hör hemma i "
+"familjearkivet? Du kan skicka in det här för granskning av en administratör."
 
 #: templates/contribution.php:39
 msgid "No material is published automatically."
@@ -2335,8 +3154,12 @@ msgid "kept together in one place."
 msgstr "samlad på ett och samma ställe."
 
 #: templates/family-archive.php:318
-msgid "Photos, documents, stories, and family relationships from several generations — preserved for the family."
-msgstr "Fotografier, dokument, berättelser och familjerelationer från flera generationer — bevarade för familjen."
+msgid ""
+"Photos, documents, stories, and family relationships from several "
+"generations — preserved for the family."
+msgstr ""
+"Fotografier, dokument, berättelser och familjerelationer från flera "
+"generationer — bevarade för familjen."
 
 #: templates/family-archive.php:357
 msgid "Welcome"
@@ -2353,10 +3176,6 @@ msgstr "Arkivet är privat och endast tillgängligt för användare med ett kont
 #: templates/family-archive.php:399
 msgid "Username or email address"
 msgstr "Användarnamn eller e-postadress"
-
-#: templates/family-archive.php:416
-msgid "Password"
-msgstr "Lösenord"
 
 #: templates/family-archive.php:434
 msgid "Keep me logged in"
@@ -2375,8 +3194,12 @@ msgid "Access unavailable"
 msgstr "Åtkomst saknas"
 
 #: templates/family-archive.php:519
-msgid "Your account is signed in but does not have access to the family archive. Contact the administrator if the account should be activated."
-msgstr "Du är inloggad, men kontot har inte åtkomst till familjearkivet. Kontakta administratören om kontot ska aktiveras."
+msgid ""
+"Your account is signed in but does not have access to the family archive. "
+"Contact the administrator if the account should be activated."
+msgstr ""
+"Du är inloggad, men kontot har inte åtkomst till familjearkivet. Kontakta "
+"administratören om kontot ska aktiveras."
 
 #: templates/family-archive.php:535
 msgid "Log out →"
@@ -2405,8 +3228,12 @@ msgid "Alive and close."
 msgstr "Levande och nära."
 
 #: templates/family-archive.php:629
-msgid "Explore people, photos, documents, and family relationships — and discover stories that might otherwise be lost over time."
-msgstr "Utforska personer, fotografier, dokument och familjerelationer — och upptäck berättelser som annars riskerar att gå förlorade med tiden."
+msgid ""
+"Explore people, photos, documents, and family relationships — and discover "
+"stories that might otherwise be lost over time."
+msgstr ""
+"Utforska personer, fotografier, dokument och familjerelationer — och upptäck "
+"berättelser som annars riskerar att gå förlorade med tiden."
 
 #: templates/family-archive.php:641
 msgid "Explore people"
@@ -2465,16 +3292,24 @@ msgid "The family archive grows stronger together."
 msgstr "Familjearkivet blir rikare tillsammans."
 
 #: templates/family-archive.php:890
-msgid "If you have photos, documents, videos, or information that belongs here, you can submit it for review."
-msgstr "Om du har fotografier, dokument, videor eller information som hör hemma här kan du skicka in det för granskning."
+msgid ""
+"If you have photos, documents, videos, or information that belongs here, you "
+"can submit it for review."
+msgstr ""
+"Om du har fotografier, dokument, videor eller information som hör hemma här "
+"kan du skicka in det för granskning."
 
 #: templates/person-overview.php:50
 msgid "Explore the family"
 msgstr "Utforska familjen"
 
 #: templates/person-overview.php:68
-msgid "Search people in the family tree and open a profile to explore photos, stories, family relationships, and archive material."
-msgstr "Sök efter personer i släktträdet och öppna en profil för att utforska fotografier, berättelser, familjerelationer och arkivmaterial."
+msgid ""
+"Search people in the family tree and open a profile to explore photos, "
+"stories, family relationships, and archive material."
+msgstr ""
+"Sök efter personer i släktträdet och öppna en profil för att utforska "
+"fotografier, berättelser, familjerelationer och arkivmaterial."
 
 #: templates/person-overview.php:143
 msgid "Clear"
@@ -2514,27 +3349,31 @@ msgstr "Det finns inga aktiva personer att visa."
 msgid "The person’s genealogy identity could not be found."
 msgstr "Personens släktforskningsidentitet kunde inte hittas."
 
-#: templates/person.php:781
+#: templates/person.php:68
+msgid "The genealogy provider is not available."
+msgstr "Släktforskningsleverantören är inte tillgänglig."
+
+#: templates/person.php:871
 msgid "Person profile"
 msgstr "Personprofil"
 
-#: templates/person.php:985
+#: templates/person.php:1075
 msgid "Father:"
 msgstr "Far:"
 
-#: templates/person.php:1031
+#: templates/person.php:1121
 msgid "Mother:"
 msgstr "Mor:"
 
-#: templates/person.php:1107
+#: templates/person.php:1197
 msgid "Partner:"
 msgstr "Partner:"
 
-#: templates/person.php:1143
+#: templates/person.php:1233
 msgid "Children:"
 msgstr "Barn:"
 
-#: templates/person.php:1327
+#: templates/person.php:1417
 msgid "View person in family tree"
 msgstr "Visa personen i släktträdet"
 
@@ -2579,8 +3418,12 @@ msgid "EXPLORE THE FAMILY"
 msgstr "UTFORSKA FAMILJEN"
 
 #: templates/tree.php:65
-msgid "Choose a starting person and navigate through family relationships. Click a person card to open their profile."
-msgstr "Välj en startperson och navigera genom familjerelationerna. Klicka på ett personkort för att öppna personens profil."
+msgid ""
+"Choose a starting person and navigate through family relationships. Click a "
+"person card to open their profile."
+msgstr ""
+"Välj en startperson och navigera genom familjerelationerna. Klicka på ett "
+"personkort för att öppna personens profil."
 
 #. translators: %s: the "View from here" action.
 #: templates/tree.php:77
@@ -2645,5 +3488,148 @@ msgstr "Så navigerar du:"
 #. translators: %s: the "View from here" action.
 #: templates/tree.php:836
 #, php-format
-msgid "Click a person card to open their profile with stories, photos, and archive material. Click %s to center the family tree on that person."
-msgstr "Klicka på ett personkort för att öppna personens profil med berättelser, fotografier och arkivmaterial. Klicka på %s för att centrera släktträdet på den personen."
+msgid ""
+"Click a person card to open their profile with stories, photos, and archive "
+"material. Click %s to center the family tree on that person."
+msgstr ""
+"Klicka på ett personkort för att öppna personens profil med berättelser, "
+"fotografier och arkivmaterial. Klicka på %s för att centrera släktträdet på "
+"den personen."
+
+#~ msgid "Synchronization could not be started."
+#~ msgstr "Synkroniseringen kunde inte startas."
+
+#~ msgid "The selected genealogy provider is not available."
+#~ msgstr "Den valda släktforskningsleverantören är inte tillgänglig."
+
+#~ msgid "Synchronization complete."
+#~ msgstr "Synkroniseringen är klar."
+
+#, php-format
+#~ msgid "%d active people."
+#~ msgstr "%d aktiva personer."
+
+#, php-format
+#~ msgid "%d new profiles were created."
+#~ msgstr "%d nya profiler skapades."
+
+#, php-format
+#~ msgid "%d existing profiles were updated."
+#~ msgstr "%d befintliga profiler uppdaterades."
+
+#, php-format
+#~ msgid "%d profiles were reactivated."
+#~ msgstr "%d profiler återaktiverades."
+
+#, php-format
+#~ msgid ""
+#~ "%d profiles were hidden because the person is hidden or missing from the "
+#~ "provider."
+#~ msgstr ""
+#~ "%d profiler doldes eftersom personen är dold eller saknas hos "
+#~ "leverantören."
+
+#, php-format
+#~ msgid "%d errors."
+#~ msgstr "%d fel."
+
+#~ msgid "No profiles, photos, archive items, or stories were deleted."
+#~ msgstr ""
+#~ "Inga profiler, fotografier, arkivobjekt eller berättelser raderades."
+
+#~ msgid "Synchronize people"
+#~ msgstr "Synkronisera personer"
+
+#~ msgid "Hidden people"
+#~ msgstr "Dolda personer"
+
+#~ msgid "Review people hidden from the active archive."
+#~ msgstr "Granska personer som är dolda i det aktiva arkivet."
+
+#~ msgid ""
+#~ "The person has been made visible again and the archive has been "
+#~ "synchronized."
+#~ msgstr "Personen har gjorts synlig igen och arkivet har synkroniserats."
+
+#~ msgid "These people are marked as hidden by the active genealogy provider."
+#~ msgstr ""
+#~ "De här personerna är markerade som dolda av den aktiva "
+#~ "släktforskningsleverantören."
+
+#~ msgid ""
+#~ "The person and all linked material are preserved. Hidden status only "
+#~ "controls whether the person is shown in the archive."
+#~ msgstr ""
+#~ "Personen och allt kopplat material bevaras. Dold status styr bara om "
+#~ "personen visas i arkivet."
+
+#~ msgid "There are no hidden people."
+#~ msgstr "Det finns inga dolda personer."
+
+#~ msgid "External ID"
+#~ msgstr "Externt ID"
+
+#~ msgid "Living"
+#~ msgstr "Levande"
+
+#~ msgid "Make visible again"
+#~ msgstr "Gör synlig igen"
+
+#~ msgid "Genealogy provider"
+#~ msgstr "Släktforskningsleverantör"
+
+#~ msgid "No genealogy providers registered"
+#~ msgstr "Inga släktforskningsleverantörer registrerade"
+
+#~ msgid ""
+#~ "Choose which registered genealogy provider Family Archive should use."
+#~ msgstr ""
+#~ "Välj vilken registrerad släktforskningsleverantör Family Archive ska "
+#~ "använda."
+
+#~ msgid "Paternal grandfather"
+#~ msgstr "Farfar"
+
+#~ msgid "Paternal grandmother"
+#~ msgstr "Farmor"
+
+#~ msgid "Maternal grandfather"
+#~ msgstr "Morfar"
+
+#~ msgid "Maternal grandmother"
+#~ msgstr "Mormor"
+
+#, php-format
+#~ msgid "%s's father"
+#~ msgstr "%sfar"
+
+#, php-format
+#~ msgid "%s's mother"
+#~ msgstr "%smor"
+
+#, php-format
+#~ msgid ""
+#~ "Send the link below to %s. They can use it to choose their own password."
+#~ msgstr ""
+#~ "Skicka länken nedan till %s. Personen kan använda den för att välja sitt "
+#~ "eget lösenord."
+
+#~ msgid "Test password link"
+#~ msgstr "Testa lösenordslänk"
+
+#~ msgid ""
+#~ "The account was created, but the password link could not be created. "
+#~ "Generate a new link from the account actions below."
+#~ msgstr ""
+#~ "Kontot skapades, men lösenordslänken kunde inte skapas. Skapa en ny länk "
+#~ "via kontoåtgärderna nedan."
+
+#~ msgid "Waiting for password"
+#~ msgstr "Väntar på lösenord"
+
+#~ msgid ""
+#~ "Enter the person’s details. After the account is created, you will "
+#~ "receive a link they can use to choose their own password."
+#~ msgstr ""
+#~ "Ange personens uppgifter. När kontot har skapats får du en länk som "
+#~ "personen kan använda för att välja sitt eget lösenord."
