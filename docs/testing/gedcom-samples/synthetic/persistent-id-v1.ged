@@ -1,0 +1,32 @@
+0 HEAD
+1 SOUR JFA-SYNTHETIC
+2 VERS 1
+1 GEDC
+2 VERS 5.5.1
+1 CHAR UTF-8
+
+0 @I1@ INDI
+1 NAME Anna /Andersson/
+2 GIVN Anna
+2 SURN Andersson
+1 SEX F
+1 BIRT
+2 DATE 15 MAR 1950
+2 PLAC Stockholm, Sweden
+1 _UID JFA-TEST-UID-001
+
+0 @I2@ INDI
+1 NAME Erik /Andersson/
+2 GIVN Erik
+2 SURN Andersson
+1 SEX M
+1 BIRT
+2 DATE 10 OCT 1948
+2 PLAC Uppsala, Sweden
+1 _UID JFA-TEST-UID-002
+
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I1@
+
+0 TRLR
