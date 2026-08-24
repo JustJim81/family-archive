@@ -157,9 +157,38 @@ document.addEventListener("DOMContentLoaded", function () {
             "[data-jfa-quick-folder]"
         );
 
-    var people =
+    var personPicker =
         dialog.querySelector(
-            "[data-jfa-quick-people]"
+            "[data-jfa-person-picker]"
+        );
+
+    var personSearch =
+        dialog.querySelector(
+            "[data-jfa-person-search]"
+        );
+
+    var personOptions =
+        Array.prototype.slice.call(
+            dialog.querySelectorAll(
+                "[data-jfa-person-option]"
+            )
+        );
+
+    var personCheckboxes =
+        Array.prototype.slice.call(
+            dialog.querySelectorAll(
+                "[data-jfa-person-checkbox]"
+            )
+        );
+
+    var selectedPeople =
+        dialog.querySelector(
+            "[data-jfa-selected-people]"
+        );
+
+    var personEmpty =
+        dialog.querySelector(
+            "[data-jfa-person-empty]"
         );
 
     var heading =
@@ -176,6 +205,110 @@ document.addEventListener("DOMContentLoaded", function () {
         dialog.querySelectorAll(
             "[data-jfa-quick-close], [data-jfa-quick-cancel]"
         );
+
+    function updateSelectedPeople() {
+        if (!selectedPeople) {
+            return;
+        }
+
+        selectedPeople.innerHTML = "";
+
+        personCheckboxes.forEach(
+            function (checkbox) {
+                if (!checkbox.checked) {
+                    return;
+                }
+
+                var option =
+                    checkbox.closest(
+                        "[data-jfa-person-option]"
+                    );
+
+                if (!option) {
+                    return;
+                }
+
+                var name =
+                    option.dataset.personName || "";
+
+                var chip =
+                    document.createElement("span");
+
+                chip.className =
+                    "jfa-photo-manager-person-chip";
+
+                var label =
+                    document.createElement("span");
+
+                label.textContent = name;
+
+                var remove =
+                    document.createElement("button");
+
+                remove.type = "button";
+                remove.className =
+                    "jfa-photo-manager-person-chip-remove";
+
+                remove.textContent = "×";
+
+                remove.setAttribute(
+                    "aria-label",
+                    (
+                        personPicker.dataset.removeLabel
+                        || "Remove %s"
+                    ).replace(
+                        "%s",
+                        name
+                    )
+                );
+
+                remove.addEventListener(
+                    "click",
+                    function () {
+                        checkbox.checked = false;
+                        updateSelectedPeople();
+                    }
+                );
+
+                chip.appendChild(label);
+                chip.appendChild(remove);
+                selectedPeople.appendChild(chip);
+            }
+        );
+    }
+
+    function filterPeople() {
+        var query =
+            personSearch
+                ? personSearch.value
+                    .trim()
+                    .toLocaleLowerCase()
+                : "";
+
+        var visible = 0;
+
+        personOptions.forEach(
+            function (option) {
+                var name = (
+                    option.dataset.personName || ""
+                ).toLocaleLowerCase();
+
+                var matches =
+                    query === ""
+                    || name.indexOf(query) !== -1;
+
+                option.hidden = !matches;
+
+                if (matches) {
+                    visible += 1;
+                }
+            }
+        );
+
+        if (personEmpty) {
+            personEmpty.hidden = visible !== 0;
+        }
+    }
 
     function openDialog(button) {
         var peopleIds = (
@@ -205,15 +338,21 @@ document.addEventListener("DOMContentLoaded", function () {
         heading.textContent =
             button.dataset.photoTitle || "";
 
-        Array.prototype.forEach.call(
-            people.options,
-            function (option) {
-                option.selected =
+        personCheckboxes.forEach(
+            function (checkbox) {
+                checkbox.checked =
                     peopleIds.indexOf(
-                        option.value
+                        checkbox.value
                     ) !== -1;
             }
         );
+
+        if (personSearch) {
+            personSearch.value = "";
+        }
+
+        filterPeople();
+        updateSelectedPeople();
 
         if (
             typeof dialog.showModal
@@ -242,6 +381,22 @@ document.addEventListener("DOMContentLoaded", function () {
                 "open"
             );
         }
+    }
+
+    personCheckboxes.forEach(
+        function (checkbox) {
+            checkbox.addEventListener(
+                "change",
+                updateSelectedPeople
+            );
+        }
+    );
+
+    if (personSearch) {
+        personSearch.addEventListener(
+            "input",
+            filterPeople
+        );
     }
 
     Array.prototype.forEach.call(

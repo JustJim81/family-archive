@@ -622,3 +622,118 @@
         grid-column: auto;
     }
 }
+
+/* Searchable person picker ---------------------------------------- */
+
+.jfa-photo-manager-person-field {
+    display: grid;
+    gap: 5px;
+}
+
+.jfa-photo-manager-field-label {
+    font-weight: 600;
+}
+
+.jfa-photo-manager-person-picker {
+    display: grid;
+    gap: 9px;
+}
+
+.jfa-photo-manager-person-search {
+    width: 100%;
+}
+
+.jfa-photo-manager-selected-people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 28px;
+}
+
+.jfa-photo-manager-selected-people:empty {
+    display: none;
+}
+
+.jfa-photo-manager-person-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    padding: 4px 6px 4px 9px;
+    border-radius: 999px;
+    background: #f0f0f1;
+    font-size: 12px;
+}
+
+.jfa-photo-manager-person-chip > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.jfa-photo-manager-person-chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #50575e;
+    cursor: pointer;
+    font-size: 17px;
+    line-height: 1;
+}
+
+.jfa-photo-manager-person-chip-remove:hover,
+.jfa-photo-manager-person-chip-remove:focus {
+    background: #dcdcde;
+    color: #1d2327;
+}
+
+.jfa-photo-manager-person-options {
+    max-height: 220px;
+    overflow: auto;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.jfa-photo-manager-person-option {
+    display: flex !important;
+    grid-template-columns: none !important;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px !important;
+    padding: 7px 9px;
+    border-bottom: 1px solid #f0f0f1;
+    cursor: pointer;
+}
+
+.jfa-photo-manager-person-option:last-child {
+    border-bottom: 0;
+}
+
+.jfa-photo-manager-person-option:hover {
+    background: #f6f7f7;
+}
+
+.jfa-photo-manager-person-option[hidden] {
+    display: none !important;
+}
+
+.jfa-photo-manager-person-option input {
+    flex: 0 0 auto;
+    width: auto !important;
+    margin: 0;
+}
+
+.jfa-photo-manager-person-empty {
+    margin: 0;
+    padding: 10px;
+    color: #646970;
+    background: #f6f7f7;
+    border-radius: 4px;
+}

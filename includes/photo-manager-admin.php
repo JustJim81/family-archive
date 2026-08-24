@@ -2882,9 +2882,9 @@ function jfa_photo_manager_quick_edit_dialog(
                 </label>
 
 
-                <label class="is-wide">
+                <div class="is-wide jfa-photo-manager-person-field">
 
-                    <span>
+                    <span class="jfa-photo-manager-field-label">
                         <?php
                         esc_html_e(
                             'People',
@@ -2893,50 +2893,112 @@ function jfa_photo_manager_quick_edit_dialog(
                         ?>
                     </span>
 
-                    <select
-                        name="jfa_quick_people[]"
-                        multiple
-                        size="7"
-                        data-jfa-quick-people
+                    <div
+                        class="jfa-photo-manager-person-picker"
+                        data-jfa-person-picker
+                        data-remove-label="<?php
+                            /*
+                             * translators: %s: person name.
+                             */
+                            echo esc_attr__(
+                                'Remove %s',
+                                'family-archive'
+                            );
+                        ?>"
                     >
 
-                        <?php foreach (
-                            $people
-                            as $person
-                        ) : ?>
-
-                            <option
-                                value="<?php
-                                    echo esc_attr(
-                                        $person[
-                                            'id'
-                                        ]
-                                    );
-                                ?>"
-                            >
-                                <?php
-                                echo esc_html(
-                                    $person[
-                                        'name'
-                                    ]
+                        <input
+                            type="search"
+                            class="jfa-photo-manager-person-search"
+                            placeholder="<?php
+                                echo esc_attr__(
+                                    'Search people',
+                                    'family-archive'
                                 );
-                                ?>
-                            </option>
+                            ?>"
+                            autocomplete="off"
+                            data-jfa-person-search
+                        >
 
-                        <?php endforeach; ?>
+                        <div
+                            class="jfa-photo-manager-selected-people"
+                            data-jfa-selected-people
+                            aria-label="<?php
+                                echo esc_attr__(
+                                    'Selected people',
+                                    'family-archive'
+                                );
+                            ?>"
+                            aria-live="polite"
+                        ></div>
 
-                    </select>
+                        <div
+                            class="jfa-photo-manager-person-options"
+                            data-jfa-person-options
+                        >
 
-                    <small>
-                        <?php
-                        esc_html_e(
-                            'Hold Ctrl or Command to select more than one person.',
-                            'family-archive'
-                        );
-                        ?>
-                    </small>
+                            <?php foreach (
+                                $people
+                                as $person
+                            ) : ?>
 
-                </label>
+                                <label
+                                    class="jfa-photo-manager-person-option"
+                                    data-jfa-person-option
+                                    data-person-name="<?php
+                                        echo esc_attr(
+                                            $person[
+                                                'name'
+                                            ]
+                                        );
+                                    ?>"
+                                >
+
+                                    <input
+                                        type="checkbox"
+                                        name="jfa_quick_people[]"
+                                        value="<?php
+                                            echo esc_attr(
+                                                $person[
+                                                    'id'
+                                                ]
+                                            );
+                                        ?>"
+                                        data-jfa-person-checkbox
+                                    >
+
+                                    <span>
+                                        <?php
+                                        echo esc_html(
+                                            $person[
+                                                'name'
+                                            ]
+                                        );
+                                        ?>
+                                    </span>
+
+                                </label>
+
+                            <?php endforeach; ?>
+
+                        </div>
+
+                        <p
+                            class="jfa-photo-manager-person-empty"
+                            data-jfa-person-empty
+                            hidden
+                        >
+                            <?php
+                            esc_html_e(
+                                'No people match your search.',
+                                'family-archive'
+                            );
+                            ?>
+                        </p>
+
+                    </div>
+
+                </div>
 
             </div>
 
