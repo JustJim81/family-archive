@@ -12,8 +12,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Ett album är ett sammanhang för många bilder.
  *
- * Albumbilderna ska vara vanliga privata attachments,
- * inte egna jfa_photo-poster.
+ * Albumordningen lagrar fortfarande attachment-ID:n för
+ * kompatibilitet med befintlig viewer och mediaväljare.
+ *
+ * Varje attachment ska samtidigt ha ett kanoniskt
+ * jfa_photo-objekt som äger metadata och personkopplingar.
  */
 
 
@@ -402,20 +405,8 @@ function jfa_album_render_image_item(
 
 
     $selected_people =
-        get_post_meta(
-            $attachment_id,
-            '_jfa_album_people',
-            true
-        );
-
-    if ( ! is_array( $selected_people ) ) {
-        $selected_people = array();
-    }
-
-    $selected_people =
-        array_map(
-            'absint',
-            $selected_people
+        jfa_get_photo_people_for_attachment(
+            $attachment_id
         );
 
 
@@ -797,19 +788,45 @@ function jfa_save_album_images(
         }
 
 
+        $legacy_people =
+            get_post_meta(
+                $attachment_id,
+                '_jfa_album_people',
+                true
+            );
+
+
+        $photo_id =
+            jfa_ensure_photo_for_attachment(
+                $attachment_id,
+                array(
+                    'people' =>
+                        is_array( $legacy_people )
+                            ? $legacy_people
+                            : array(),
+                )
+            );
+
+
+        if ( is_wp_error( $photo_id ) ) {
+
+            wp_die(
+                esc_html(
+                    $photo_id->get_error_message()
+                ),
+                esc_html__(
+                    'The album could not be saved',
+                    'family-archive'
+                ),
+                array(
+                    'response' => 500,
+                )
+            );
+        }
+
+
         $valid_ids[] =
             $attachment_id;
-
-
-        /*
-         * Attachmentet hör logiskt till albumet.
-         */
-        wp_update_post(
-            array(
-                'ID'          => $attachment_id,
-                'post_parent' => $post_id,
-            )
-        );
     }
 
 
@@ -1226,6 +1243,17 @@ function jfa_save_album_image_people(
         }
 
 
+        $photo_id =
+            jfa_ensure_photo_for_attachment(
+                $attachment_id
+            );
+
+
+        if ( is_wp_error( $photo_id ) ) {
+            continue;
+        }
+
+
         $people =
             isset(
                 $raw_people[
@@ -1262,8 +1290,8 @@ function jfa_save_album_image_people(
 
         $existing_people =
             get_post_meta(
-                $attachment_id,
-                '_jfa_album_people',
+                $photo_id,
+                '_jfa_photo_people',
                 true
             );
 
@@ -1324,9 +1352,15 @@ function jfa_save_album_image_people(
 
 
         update_post_meta(
-            $attachment_id,
-            '_jfa_album_people',
+            $photo_id,
+            '_jfa_photo_people',
             $people
+        );
+
+
+        delete_post_meta(
+            $attachment_id,
+            '_jfa_album_people'
         );
     }
 }

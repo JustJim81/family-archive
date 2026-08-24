@@ -961,6 +961,212 @@ function jfa_upgrade_to_db_version_18() {
 
 
 /**
+ * Upgrade till dataversion 19.
+ *
+ * Normaliserar fotografier i fotoalbum.
+ *
+ * Varje bildfil som används i ett album får ett kanoniskt
+ * jfa_photo-objekt. Själva attachmentet återanvänds och
+ * kopieras aldrig. Albumets ordning i _jfa_album_images
+ * ändras inte.
+ *
+ * Äldre personkopplingar från _jfa_album_people förs över
+ * till fotografiets _jfa_photo_people och den gamla metan
+ * tas därefter bort.
+ */
+function jfa_upgrade_to_db_version_19() {
+
+    if (
+        ! function_exists(
+            'jfa_ensure_photo_for_attachment'
+        )
+    ) {
+        return new WP_Error(
+            'jfa_db19_photo_model_unavailable',
+            __(
+                'The photo model is unavailable during the database upgrade.',
+                'family-archive'
+            )
+        );
+    }
+
+    $albums =
+        get_posts(
+            array(
+                'post_type'      => 'jfa_album',
+                'post_status'    => array(
+                    'publish',
+                    'draft',
+                    'pending',
+                    'private',
+                    'future',
+                    'trash',
+                ),
+                'posts_per_page' => -1,
+                'orderby'        => 'ID',
+                'order'          => 'ASC',
+            )
+        );
+
+    foreach ( $albums as $album ) {
+
+        $images =
+            get_post_meta(
+                $album->ID,
+                '_jfa_album_images',
+                true
+            );
+
+        if ( ! is_array( $images ) ) {
+            continue;
+        }
+
+        foreach ( $images as $attachment_id ) {
+
+            $attachment_id = absint( $attachment_id );
+
+            if (
+                ! $attachment_id
+                || get_post_type( $attachment_id ) !== 'attachment'
+            ) {
+                return new WP_Error(
+                    'jfa_db19_invalid_album_attachment',
+                    sprintf(
+                        /* translators: 1: album ID, 2: attachment ID. */
+                        __(
+                            'Album %1$d contains an invalid image attachment (%2$d).',
+                            'family-archive'
+                        ),
+                        absint( $album->ID ),
+                        $attachment_id
+                    )
+                );
+            }
+
+            $legacy_people =
+                get_post_meta(
+                    $attachment_id,
+                    '_jfa_album_people',
+                    true
+                );
+
+            if ( ! is_array( $legacy_people ) ) {
+                $legacy_people = array();
+            }
+
+            $photo_id =
+                jfa_ensure_photo_for_attachment(
+                    $attachment_id,
+                    array(
+                        'people' => $legacy_people,
+                    )
+                );
+
+            if ( is_wp_error( $photo_id ) ) {
+                return new WP_Error(
+                    'jfa_db19_photo_normalization_failed',
+                    sprintf(
+                        /* translators: 1: attachment ID, 2: error message. */
+                        __(
+                            'Attachment %1$d could not be normalized as a photograph: %2$s',
+                            'family-archive'
+                        ),
+                        $attachment_id,
+                        $photo_id->get_error_message()
+                    )
+                );
+            }
+
+            if (
+                get_post_type( $photo_id ) !== 'jfa_photo'
+                || absint( get_post_thumbnail_id( $photo_id ) ) !== $attachment_id
+            ) {
+                return new WP_Error(
+                    'jfa_db19_photo_link_verification_failed',
+                    sprintf(
+                        /* translators: %d: attachment ID. */
+                        __(
+                            'The normalized photograph for attachment %d could not be verified.',
+                            'family-archive'
+                        ),
+                        $attachment_id
+                    )
+                );
+            }
+
+            $attachment = get_post( $attachment_id );
+
+            if (
+                ! $attachment
+                || absint( $attachment->post_parent ) !== absint( $photo_id )
+            ) {
+                return new WP_Error(
+                    'jfa_db19_photo_parent_verification_failed',
+                    sprintf(
+                        /* translators: %d: attachment ID. */
+                        __(
+                            'The owner of attachment %d could not be updated to its photograph.',
+                            'family-archive'
+                        ),
+                        $attachment_id
+                    )
+                );
+            }
+
+            if ( $legacy_people ) {
+                $canonical_people =
+                    get_post_meta(
+                        $photo_id,
+                        '_jfa_photo_people',
+                        true
+                    );
+
+                $canonical_people =
+                    jfa_normalize_photo_people(
+                        is_array( $canonical_people )
+                            ? $canonical_people
+                            : array()
+                    );
+
+                foreach (
+                    jfa_normalize_photo_people( $legacy_people )
+                    as $person_id
+                ) {
+                    if (
+                        ! in_array(
+                            $person_id,
+                            $canonical_people,
+                            true
+                        )
+                    ) {
+                        return new WP_Error(
+                            'jfa_db19_people_verification_failed',
+                            sprintf(
+                                /* translators: 1: attachment ID, 2: person ID. */
+                                __(
+                                    'Attachment %1$d lost its link to person %2$d during photo normalization.',
+                                    'family-archive'
+                                ),
+                                $attachment_id,
+                                $person_id
+                            )
+                        );
+                    }
+                }
+            }
+
+            delete_post_meta(
+                $attachment_id,
+                '_jfa_album_people'
+            );
+        }
+    }
+
+    return true;
+}
+
+
+/**
  * Kör nödvändiga datamigreringar.
  */
 function jfa_run_upgrades(
@@ -1253,6 +1459,28 @@ function jfa_run_upgrades(
     }
 
 
+    if (
+        version_compare(
+            (string) $installed_version,
+            '19',
+            '<'
+        )
+    ) {
+
+        $upgrade_result =
+            jfa_upgrade_to_db_version_19();
+
+
+        if (
+            is_wp_error(
+                $upgrade_result
+            )
+        ) {
+            return $upgrade_result;
+        }
+    }
+
+
     update_option(
         'jfa_db_version',
         JFA_DB_VERSION,
@@ -1315,8 +1543,16 @@ function jfa_maybe_upgrade() {
     }
 }
 
+/*
+ * Datamigreringar som skapar eller uppdaterar WordPress-
+ * innehåll körs först efter att JFA:s posttyper har
+ * registrerats på init priority 10.
+ *
+ * Det undviker att wp_insert_post()/media-logik körs innan
+ * WordPress init-fas är färdig.
+ */
 add_action(
-    'plugins_loaded',
+    'init',
     'jfa_maybe_upgrade',
     20
 );

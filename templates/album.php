@@ -432,15 +432,9 @@ $image_count =
 
 
                         $people_ids =
-                            get_post_meta(
-                                $attachment_id,
-                                '_jfa_album_people',
-                                true
+                            jfa_get_photo_people_for_attachment(
+                                $attachment_id
                             );
-
-                        if ( ! is_array( $people_ids ) ) {
-                            $people_ids = array();
-                        }
 
                         $people_ids =
                             jfa_filter_active_person_post_ids(

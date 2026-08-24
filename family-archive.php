@@ -25,7 +25,7 @@ define(
 
 define(
     'JFA_DB_VERSION',
-    '18'
+    '19'
 );
 
 define(
@@ -43,6 +43,7 @@ require_once __DIR__ . '/includes/native-relations.php';
 require_once __DIR__ . '/includes/events.php';
 require_once __DIR__ . '/includes/genealogy-imports.php';
 require_once __DIR__ . '/includes/person-removal.php';
+require_once __DIR__ . '/includes/photo-model.php';
 require_once __DIR__ . '/includes/person-removal-admin.php';
 require_once __DIR__ . '/includes/gedcom-reader.php';
 require_once __DIR__ . '/includes/gedcom-normalizer.php';
