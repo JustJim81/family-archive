@@ -1,0 +1,490 @@
+.jfa-photo-manager {
+    max-width: 1700px;
+}
+
+.jfa-photo-manager-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.jfa-photo-manager-heading h1 {
+    margin-bottom: 4px;
+}
+
+.jfa-photo-manager-heading-actions {
+    padding-top: 10px;
+}
+
+.jfa-photo-manager-workspace {
+    display: grid;
+    grid-template-columns: 205px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.jfa-photo-manager-sidebar {
+    position: sticky;
+    top: 48px;
+    box-sizing: border-box;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+}
+
+.jfa-photo-manager-sidebar-heading {
+    padding: 2px 4px 12px;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.jfa-photo-manager-sidebar-heading h2 {
+    margin: 0 0 4px;
+    font-size: 15px;
+}
+
+.jfa-photo-manager-sidebar-heading p {
+    margin: 0;
+}
+
+.jfa-photo-manager-folder-nav {
+    display: grid;
+    gap: 3px;
+    padding: 10px 0;
+}
+
+.jfa-photo-manager-folder-nav > a,
+.jfa-photo-manager-folder-list a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    box-sizing: border-box;
+    min-height: 32px;
+    padding: 5px 7px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.jfa-photo-manager-folder-nav a:hover,
+.jfa-photo-manager-folder-nav a:focus,
+.jfa-photo-manager-folder-nav a.is-active {
+    background: #f0f0f1;
+}
+
+.jfa-photo-manager-folder-nav a.is-active {
+    font-weight: 600;
+}
+
+.jfa-photo-manager-folder-nav .dashicons {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+}
+
+.jfa-photo-manager-folder-list {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.jfa-photo-manager-folder-list .jfa-photo-manager-folder-list {
+    margin-left: 17px;
+}
+
+.jfa-photo-manager-folder-list li {
+    margin: 0;
+}
+
+.jfa-photo-manager-new-folder {
+    padding-top: 10px;
+    border-top: 1px solid #dcdcde;
+}
+
+.jfa-photo-manager-new-folder summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.jfa-photo-manager-new-folder form {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.jfa-photo-manager-new-folder label {
+    display: grid;
+    gap: 4px;
+}
+
+.jfa-photo-manager-new-folder input,
+.jfa-photo-manager-new-folder select {
+    width: 100%;
+}
+
+.jfa-photo-manager-content {
+    min-width: 0;
+}
+
+.jfa-photo-manager-filters {
+    display: grid;
+    grid-template-columns:
+        minmax(220px, 2fr)
+        repeat(5, minmax(145px, 1fr));
+    gap: 12px;
+    align-items: end;
+    box-sizing: border-box;
+    padding: 16px;
+    margin: 0 0 18px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+}
+
+.jfa-photo-manager-filters label {
+    display: grid;
+    gap: 5px;
+}
+
+.jfa-photo-manager-filters label > span {
+    font-weight: 600;
+}
+
+.jfa-photo-manager-filters input,
+.jfa-photo-manager-filters select {
+    width: 100%;
+    min-height: 36px;
+}
+
+.jfa-photo-manager-filter-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.jfa-photo-manager-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 0 16px;
+}
+
+.jfa-photo-manager-toolbar p {
+    margin: 0;
+    font-weight: 600;
+}
+
+.jfa-photo-manager-view-switch {
+    display: flex;
+    gap: 6px;
+}
+
+.jfa-photo-manager-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(240px, 1fr)
+        );
+    gap: 18px;
+}
+
+.jfa-photo-manager-card {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 7px;
+}
+
+.jfa-photo-manager-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #f0f0f1;
+}
+
+.jfa-photo-manager-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.jfa-photo-manager-image .dashicons {
+    width: 56px;
+    height: 56px;
+    font-size: 56px;
+    color: #787c82;
+}
+
+.jfa-photo-manager-card-body {
+    padding: 15px;
+}
+
+.jfa-photo-manager-card h2 {
+    margin: 10px 0 14px;
+    font-size: 17px;
+    line-height: 1.35;
+}
+
+.jfa-photo-manager-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.jfa-photo-manager-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    box-sizing: border-box;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #f0f0f1;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.jfa-photo-manager-badge.is-review {
+    background: #fcf0f1;
+}
+
+.jfa-photo-manager-badge.is-album {
+    background: #edfaef;
+}
+
+.jfa-photo-manager-meta {
+    display: grid;
+    gap: 9px;
+    margin: 0;
+}
+
+.jfa-photo-manager-meta > div {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 8px;
+}
+
+.jfa-photo-manager-meta dt {
+    font-weight: 600;
+}
+
+.jfa-photo-manager-meta dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.jfa-photo-manager-missing {
+    color: #787c82;
+    font-style: italic;
+}
+
+.jfa-photo-manager-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.jfa-photo-manager-table-wrap {
+    overflow-x: auto;
+    background: #fff;
+}
+
+.jfa-photo-manager-table th,
+.jfa-photo-manager-table td {
+    vertical-align: middle;
+}
+
+.jfa-photo-manager-table-photo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 250px;
+}
+
+.jfa-photo-manager-table-thumb {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 54px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #f0f0f1;
+}
+
+.jfa-photo-manager-table-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.jfa-photo-manager-row-actions {
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.jfa-photo-manager-pagination {
+    margin-top: 22px;
+}
+
+.jfa-photo-manager-pagination .page-numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+}
+
+.jfa-photo-manager-pagination li {
+    margin: 0;
+}
+
+.jfa-photo-manager-pagination a,
+.jfa-photo-manager-pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    min-height: 34px;
+    box-sizing: border-box;
+    padding: 4px 8px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    text-decoration: none;
+}
+
+.jfa-photo-manager-pagination .current {
+    font-weight: 700;
+    background: #f0f0f1;
+}
+
+.jfa-photo-manager-empty {
+    margin-top: 16px;
+}
+
+@media (max-width: 1250px) {
+    .jfa-photo-manager-filters {
+        grid-template-columns:
+            repeat(
+                3,
+                minmax(170px, 1fr)
+            );
+    }
+}
+
+@media (max-width: 1000px) {
+    .jfa-photo-manager-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .jfa-photo-manager-sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 782px) {
+    .jfa-photo-manager-heading,
+    .jfa-photo-manager-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .jfa-photo-manager-heading-actions {
+        padding-top: 0;
+    }
+
+    .jfa-photo-manager-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .jfa-photo-manager-filter-actions,
+    .jfa-photo-manager-view-switch {
+        flex-wrap: wrap;
+    }
+
+    .jfa-photo-manager-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Bulk selection --------------------------------------------------- */
+
+.jfa-photo-manager-card {
+    position: relative;
+}
+
+.jfa-photo-manager-select {
+    position: absolute;
+    z-index: 3;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+.jfa-photo-manager-select input {
+    margin: 0;
+}
+
+.jfa-photo-manager-toolbar-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+}
+
+.jfa-photo-manager-bulk {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.jfa-photo-manager-bulk select {
+    min-width: 175px;
+}
+
+.jfa-photo-manager-selected-count {
+    min-width: 72px;
+    color: #50575e;
+}
+
+.jfa-photo-manager-check-column {
+    width: 34px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.jfa-photo-manager-check-column input {
+    margin: 0;
+}
+
+.jfa-photo-manager-card.is-selected {
+    outline: 2px solid #2271b1;
+    outline-offset: 1px;
+}
+
+@media (max-width: 782px) {
+    .jfa-photo-manager-toolbar-left,
+    .jfa-photo-manager-bulk {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .jfa-photo-manager-bulk select {
+        width: 100%;
+    }
+}

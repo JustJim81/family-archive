@@ -49,7 +49,8 @@ function jfa_get_photo_id_for_attachment( $attachment_id ) {
         return new WP_Error(
             'jfa_duplicate_photo_attachment',
             sprintf(
-                __(
+                /* translators: %d: WordPress attachment ID. */
+            __(
                     'Attachment %d is linked to more than one photograph.',
                     'family-archive'
                 ),

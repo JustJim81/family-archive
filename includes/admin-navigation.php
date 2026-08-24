@@ -290,7 +290,7 @@ function jfa_material_admin_page() {
             'family-archive'
         ),
         admin_url(
-            'edit.php?post_type=jfa_photo'
+            'admin.php?page=jfa-photo-manager'
         )
     );
 
