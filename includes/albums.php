@@ -678,6 +678,153 @@ function jfa_album_images_box( $post ) {
 
 
 /**
+ * Uppdatera albumets bildlista via den kanoniska fotomodellen.
+ *
+ * Ordningen i $attachment_ids bevaras. Ogiltiga eller publika
+ * attachments hoppas över på samma sätt som albumeditorn gjort
+ * tidigare. Inga bildfiler dupliceras.
+ *
+ * @return array|WP_Error Giltiga attachment-ID:n i sparad ordning.
+ */
+function jfa_update_album_images(
+    $album_id,
+    $attachment_ids
+) {
+
+    $album_id =
+        absint(
+            $album_id
+        );
+
+
+    if (
+        ! $album_id
+        || get_post_type(
+            $album_id
+        ) !== 'jfa_album'
+    ) {
+        return new WP_Error(
+            'jfa_invalid_album',
+            __(
+                'The album could not be found.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    $attachment_ids =
+        array_values(
+            array_unique(
+                array_filter(
+                    array_map(
+                        'absint',
+                        (array) $attachment_ids
+                    )
+                )
+            )
+        );
+
+
+    $valid_ids =
+        array();
+
+
+    foreach (
+        $attachment_ids
+        as $attachment_id
+    ) {
+
+        $mime =
+            get_post_mime_type(
+                $attachment_id
+            );
+
+
+        if (
+            ! $mime
+            || strpos(
+                $mime,
+                'image/'
+            ) !== 0
+        ) {
+            continue;
+        }
+
+
+        if (
+            function_exists(
+                'jfa_attachment_is_private'
+            )
+            && ! jfa_attachment_is_private(
+                $attachment_id
+            )
+        ) {
+            continue;
+        }
+
+
+        $legacy_people =
+            get_post_meta(
+                $attachment_id,
+                '_jfa_album_people',
+                true
+            );
+
+
+        $photo_id =
+            jfa_ensure_photo_for_attachment(
+                $attachment_id,
+                array(
+                    'people' =>
+                        is_array(
+                            $legacy_people
+                        )
+                            ? $legacy_people
+                            : array(),
+                )
+            );
+
+
+        if (
+            is_wp_error(
+                $photo_id
+            )
+        ) {
+            return $photo_id;
+        }
+
+
+        $valid_ids[] =
+            $attachment_id;
+    }
+
+
+    update_post_meta(
+        $album_id,
+        '_jfa_album_images',
+        $valid_ids
+    );
+
+
+    if (
+        $valid_ids
+        && ! get_post_thumbnail_id(
+            $album_id
+        )
+    ) {
+        set_post_thumbnail(
+            $album_id,
+            $valid_ids[0]
+        );
+    }
+
+
+    return $valid_ids;
+}
+
+
+/**
  * Spara albumets bildordning.
  */
 function jfa_save_album_images(
@@ -728,131 +875,39 @@ function jfa_save_album_images(
         isset(
             $_POST['jfa_album_images']
         )
-            ? array_values(
-                array_unique(
-                    array_filter(
-                        array_map(
-                            'absint',
-                            (array) $_POST[
-                                'jfa_album_images'
-                            ]
-                        )
-                    )
-                )
-            )
+            ? (array) $_POST[
+                'jfa_album_images'
+            ]
             : array();
 
 
-    /*
-     * Bara riktiga bilder får tillhöra albumet.
-     */
-    $valid_ids =
-        array();
+    $result =
+        jfa_update_album_images(
+            $post_id,
+            $ids
+        );
 
 
-    foreach (
-        $ids
-        as $attachment_id
-    ) {
-
-        $mime =
-            get_post_mime_type(
-                $attachment_id
-            );
-
-
-        if (
-            ! $mime
-            || strpos(
-                $mime,
-                'image/'
-            ) !== 0
-        ) {
-            continue;
-        }
-
-
-        /*
-         * Albumbilder måste ligga i Familjearkivets
-         * privata filområde.
-         */
-        if (
-            function_exists(
-                'jfa_attachment_is_private'
-            )
-            && ! jfa_attachment_is_private(
-                $attachment_id
-            )
-        ) {
-            continue;
-        }
-
-
-        $legacy_people =
-            get_post_meta(
-                $attachment_id,
-                '_jfa_album_people',
-                true
-            );
-
-
-        $photo_id =
-            jfa_ensure_photo_for_attachment(
-                $attachment_id,
-                array(
-                    'people' =>
-                        is_array( $legacy_people )
-                            ? $legacy_people
-                            : array(),
-                )
-            );
-
-
-        if ( is_wp_error( $photo_id ) ) {
-
-            wp_die(
-                esc_html(
-                    $photo_id->get_error_message()
-                ),
-                esc_html__(
-                    'The album could not be saved',
-                    'family-archive'
-                ),
-                array(
-                    'response' => 500,
-                )
-            );
-        }
-
-
-        $valid_ids[] =
-            $attachment_id;
-    }
-
-
-    update_post_meta(
-        $post_id,
-        '_jfa_album_images',
-        $valid_ids
-    );
-
-
-    /*
-     * Första bilden blir automatiskt omslagsbild
-     * om albumet ännu saknar ett eget omslag.
-     */
     if (
-        $valid_ids
-        && ! get_post_thumbnail_id(
-            $post_id
+        is_wp_error(
+            $result
         )
     ) {
-
-        set_post_thumbnail(
-            $post_id,
-            $valid_ids[0]
+        wp_die(
+            esc_html(
+                $result->get_error_message()
+            ),
+            esc_html__(
+                'The album could not be saved',
+                'family-archive'
+            ),
+            array(
+                'response' =>
+                    500,
+            )
         );
     }
+
 }
 
 add_action(

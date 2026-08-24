@@ -291,9 +291,428 @@ add_action(
 
 
 /**
- * Flytta markerade fotografier till en administrativ mapp.
+ * Normalisera markerade foto-ID:n till redigerbara fotografier.
  */
-function jfa_photo_manager_bulk_move_folder() {
+function jfa_photo_manager_editable_photo_ids(
+    $photo_ids
+) {
+
+    $result =
+        array();
+
+
+    foreach (
+        array_values(
+            array_unique(
+                array_filter(
+                    array_map(
+                        'absint',
+                        (array) $photo_ids
+                    )
+                )
+            )
+        )
+        as $photo_id
+    ) {
+
+        if (
+            get_post_type(
+                $photo_id
+            ) !== 'jfa_photo'
+            || ! current_user_can(
+                'edit_post',
+                $photo_id
+            )
+        ) {
+            continue;
+        }
+
+
+        $result[] =
+            $photo_id;
+    }
+
+
+    return $result;
+}
+
+
+/**
+ * Flytta markerade fotografier till en administrativ mapp.
+ *
+ * @return int|WP_Error
+ */
+function jfa_photo_manager_bulk_move_photos_to_folder(
+    $photo_ids,
+    $folder_id
+) {
+
+    $folder_id =
+        absint(
+            $folder_id
+        );
+
+
+    if ( $folder_id ) {
+
+        $term =
+            get_term(
+                $folder_id,
+                'jfa_photo_folder'
+            );
+
+
+        if (
+            ! $term
+            || is_wp_error(
+                $term
+            )
+        ) {
+            return new WP_Error(
+                'jfa_invalid_bulk_folder',
+                __(
+                    'The destination folder could not be found.',
+                    'family-archive'
+                )
+            );
+        }
+    }
+
+
+    $moved =
+        0;
+
+
+    foreach (
+        jfa_photo_manager_editable_photo_ids(
+            $photo_ids
+        )
+        as $photo_id
+    ) {
+
+        $result =
+            jfa_set_photo_folder(
+                $photo_id,
+                $folder_id
+            );
+
+
+        if (
+            is_wp_error(
+                $result
+            )
+        ) {
+            return $result;
+        }
+
+
+        $moved++;
+    }
+
+
+    return $moved;
+}
+
+
+/**
+ * Lägg till en person på markerade fotografier.
+ *
+ * Befintliga personkopplingar bevaras.
+ *
+ * @return int|WP_Error Antal fotografier som faktiskt ändrades.
+ */
+function jfa_photo_manager_bulk_add_person_to_photos(
+    $photo_ids,
+    $person_id
+) {
+
+    $person_id =
+        absint(
+            $person_id
+        );
+
+
+    if (
+        ! $person_id
+        || get_post_type(
+            $person_id
+        ) !== 'jfa_person'
+    ) {
+        return new WP_Error(
+            'jfa_invalid_bulk_person',
+            __(
+                'The person could not be found.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    if (
+        function_exists(
+            'jfa_is_person_profile_published'
+        )
+        && ! jfa_is_person_profile_published(
+            $person_id
+        )
+    ) {
+        return new WP_Error(
+            'jfa_invalid_bulk_person',
+            __(
+                'The person could not be found.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    $changed =
+        0;
+
+
+    foreach (
+        jfa_photo_manager_editable_photo_ids(
+            $photo_ids
+        )
+        as $photo_id
+    ) {
+
+        $existing =
+            get_post_meta(
+                $photo_id,
+                '_jfa_photo_people',
+                true
+            );
+
+
+        if (
+            ! is_array(
+                $existing
+            )
+        ) {
+            $existing =
+                array();
+        }
+
+
+        $existing =
+            jfa_normalize_photo_people(
+                $existing
+            );
+
+
+        if (
+            in_array(
+                $person_id,
+                $existing,
+                true
+            )
+        ) {
+            continue;
+        }
+
+
+        $existing[] =
+            $person_id;
+
+
+        $result =
+            jfa_update_photo_archive_meta(
+                $photo_id,
+                array(
+                    'people' =>
+                        $existing,
+                )
+            );
+
+
+        if (
+            is_wp_error(
+                $result
+            )
+        ) {
+            return $result;
+        }
+
+
+        $changed++;
+    }
+
+
+    return $changed;
+}
+
+
+/**
+ * Lägg markerade fotografier sist i ett befintligt album.
+ *
+ * Befintlig albumordning bevaras och redan förekommande bilder
+ * dupliceras inte.
+ *
+ * @return int|WP_Error Antal fotografier som faktiskt lades till.
+ */
+function jfa_photo_manager_bulk_add_photos_to_album(
+    $photo_ids,
+    $album_id
+) {
+
+    $album_id =
+        absint(
+            $album_id
+        );
+
+
+    if (
+        ! $album_id
+        || get_post_type(
+            $album_id
+        ) !== 'jfa_album'
+        || ! current_user_can(
+            'edit_post',
+            $album_id
+        )
+    ) {
+        return new WP_Error(
+            'jfa_invalid_bulk_album',
+            __(
+                'The album could not be found.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    $existing =
+        get_post_meta(
+            $album_id,
+            '_jfa_album_images',
+            true
+        );
+
+
+    if (
+        ! is_array(
+            $existing
+        )
+    ) {
+        $existing =
+            array();
+    }
+
+
+    $existing =
+        array_values(
+            array_unique(
+                array_filter(
+                    array_map(
+                        'absint',
+                        $existing
+                    )
+                )
+            )
+        );
+
+
+    $selected_attachments =
+        array();
+
+
+    foreach (
+        jfa_photo_manager_editable_photo_ids(
+            $photo_ids
+        )
+        as $photo_id
+    ) {
+
+        $attachment_id =
+            absint(
+                get_post_thumbnail_id(
+                    $photo_id
+                )
+            );
+
+
+        if (
+            ! $attachment_id
+        ) {
+            continue;
+        }
+
+
+        $selected_attachments[] =
+            $attachment_id;
+    }
+
+
+    $selected_attachments =
+        array_values(
+            array_unique(
+                $selected_attachments
+            )
+        );
+
+
+    $merged =
+        array_values(
+            array_unique(
+                array_merge(
+                    $existing,
+                    $selected_attachments
+                )
+            )
+        );
+
+
+    $saved =
+        jfa_update_album_images(
+            $album_id,
+            $merged
+        );
+
+
+    if (
+        is_wp_error(
+            $saved
+        )
+    ) {
+        return $saved;
+    }
+
+
+    $added =
+        0;
+
+
+    foreach (
+        $selected_attachments
+        as $attachment_id
+    ) {
+
+        if (
+            ! in_array(
+                $attachment_id,
+                $existing,
+                true
+            )
+            && in_array(
+                $attachment_id,
+                $saved,
+                true
+            )
+        ) {
+            $added++;
+        }
+    }
+
+
+    return $added;
+}
+
+
+/**
+ * Gemensam bulk-endpoint för Photo Manager.
+ */
+function jfa_photo_manager_bulk_action() {
 
     if (
         ! current_user_can(
@@ -310,7 +729,7 @@ function jfa_photo_manager_bulk_move_folder() {
 
 
     check_admin_referer(
-        'jfa_photo_manager_bulk_move'
+        'jfa_photo_manager_bulk_action'
     );
 
 
@@ -361,84 +780,8 @@ function jfa_photo_manager_bulk_move_folder() {
 
 
     if (
-        ! isset(
-            $_POST[
-                'jfa_target_folder'
-            ]
-        )
+        ! $photo_ids
     ) {
-        wp_safe_redirect(
-            add_query_arg(
-                'jfa_folder_notice',
-                'bulk-no-folder',
-                $redirect
-            )
-        );
-
-        exit;
-    }
-
-
-    $raw_folder =
-        sanitize_text_field(
-            wp_unslash(
-                $_POST[
-                    'jfa_target_folder'
-                ]
-            )
-        );
-
-
-    if ( $raw_folder === '' ) {
-        wp_safe_redirect(
-            add_query_arg(
-                'jfa_folder_notice',
-                'bulk-no-folder',
-                $redirect
-            )
-        );
-
-        exit;
-    }
-
-
-    $folder_id =
-        $raw_folder === 'unsorted'
-            ? 0
-            : absint(
-                $raw_folder
-            );
-
-
-    if ( $raw_folder !== 'unsorted' ) {
-
-        $term =
-            get_term(
-                $folder_id,
-                'jfa_photo_folder'
-            );
-
-
-        if (
-            ! $term
-            || is_wp_error(
-                $term
-            )
-        ) {
-            wp_safe_redirect(
-                add_query_arg(
-                    'jfa_folder_notice',
-                    'bulk-invalid-folder',
-                    $redirect
-                )
-            );
-
-            exit;
-        }
-    }
-
-
-    if ( ! $photo_ids ) {
         wp_safe_redirect(
             add_query_arg(
                 'jfa_folder_notice',
@@ -451,34 +794,184 @@ function jfa_photo_manager_bulk_move_folder() {
     }
 
 
-    $moved = 0;
+    $bulk_action =
+        isset(
+            $_POST[
+                'jfa_bulk_action'
+            ]
+        )
+            ? sanitize_key(
+                wp_unslash(
+                    $_POST[
+                        'jfa_bulk_action'
+                    ]
+                )
+            )
+            : '';
 
 
-    foreach ( $photo_ids as $photo_id ) {
+    $notice =
+        'bulk-error';
+
+    $count =
+        0;
+
+    $result =
+        null;
+
+
+    if (
+        $bulk_action === 'move-folder'
+    ) {
+
+        $raw_folder =
+            isset(
+                $_POST[
+                    'jfa_target_folder'
+                ]
+            )
+                ? sanitize_text_field(
+                    wp_unslash(
+                        $_POST[
+                            'jfa_target_folder'
+                        ]
+                    )
+                )
+                : '';
+
 
         if (
-            get_post_type(
-                $photo_id
-            ) !== 'jfa_photo'
-            || ! current_user_can(
-                'edit_post',
-                $photo_id
-            )
+            $raw_folder === ''
         ) {
-            continue;
+            $notice =
+                'bulk-no-target';
+
+        } else {
+
+            $folder_id =
+                $raw_folder === 'unsorted'
+                    ? 0
+                    : absint(
+                        $raw_folder
+                    );
+
+
+            $result =
+                jfa_photo_manager_bulk_move_photos_to_folder(
+                    $photo_ids,
+                    $folder_id
+                );
+
+
+            $notice =
+                'bulk-moved';
         }
 
+    } elseif (
+        $bulk_action === 'add-person'
+    ) {
 
-        $result =
-            jfa_set_photo_folder(
-                $photo_id,
-                $folder_id
-            );
+        $person_id =
+            isset(
+                $_POST[
+                    'jfa_target_person'
+                ]
+            )
+                ? absint(
+                    $_POST[
+                        'jfa_target_person'
+                    ]
+                )
+                : 0;
 
 
-        if ( ! is_wp_error( $result ) ) {
-            $moved++;
+        if (
+            ! $person_id
+        ) {
+            $notice =
+                'bulk-no-target';
+
+        } else {
+
+            $result =
+                jfa_photo_manager_bulk_add_person_to_photos(
+                    $photo_ids,
+                    $person_id
+                );
+
+
+            $notice =
+                'bulk-person-added';
         }
+
+    } elseif (
+        $bulk_action === 'add-album'
+    ) {
+
+        $album_id =
+            isset(
+                $_POST[
+                    'jfa_target_album'
+                ]
+            )
+                ? absint(
+                    $_POST[
+                        'jfa_target_album'
+                    ]
+                )
+                : 0;
+
+
+        if (
+            ! $album_id
+        ) {
+            $notice =
+                'bulk-no-target';
+
+        } else {
+
+            $result =
+                jfa_photo_manager_bulk_add_photos_to_album(
+                    $photo_ids,
+                    $album_id
+                );
+
+
+            $notice =
+                'bulk-album-added';
+        }
+
+    } else {
+
+        $notice =
+            'bulk-no-action';
+    }
+
+
+    if (
+        is_wp_error(
+            $result
+        )
+    ) {
+        wp_safe_redirect(
+            add_query_arg(
+                'jfa_folder_notice',
+                'bulk-error',
+                $redirect
+            )
+        );
+
+        exit;
+    }
+
+
+    if (
+        is_int(
+            $result
+        )
+    ) {
+        $count =
+            $result;
     }
 
 
@@ -486,10 +979,10 @@ function jfa_photo_manager_bulk_move_folder() {
         add_query_arg(
             array(
                 'jfa_folder_notice' =>
-                    'bulk-moved',
+                    $notice,
 
                 'jfa_folder_count' =>
-                    $moved,
+                    $count,
             ),
             $redirect
         )
@@ -499,8 +992,8 @@ function jfa_photo_manager_bulk_move_folder() {
 }
 
 add_action(
-    'admin_post_jfa_photo_manager_bulk_move_folder',
-    'jfa_photo_manager_bulk_move_folder'
+    'admin_post_jfa_photo_manager_bulk_action',
+    'jfa_photo_manager_bulk_action'
 );
 
 
@@ -3748,6 +4241,136 @@ function jfa_photo_manager_folder_notice() {
             'notice-error';
     }
 
+     elseif (
+        $notice === 'bulk-person-added'
+    ) {
+
+        $count =
+            isset(
+                $_GET[
+                    'jfa_folder_count'
+                ]
+            )
+                ? absint(
+                    $_GET[
+                        'jfa_folder_count'
+                    ]
+                )
+                : 0;
+
+
+        if ( $count === 0 ) {
+
+            $message =
+                __(
+                    'The person was already linked to all selected photographs.',
+                    'family-archive'
+                );
+
+        } else {
+
+            $message =
+                sprintf(
+                    /*
+                     * translators: %s: number of photographs changed.
+                     */
+                    _n(
+                        'The person was added to %s photograph.',
+                        'The person was added to %s photographs.',
+                        $count,
+                        'family-archive'
+                    ),
+                    number_format_i18n(
+                        $count
+                    )
+                );
+        }
+
+    } elseif (
+        $notice === 'bulk-album-added'
+    ) {
+
+        $count =
+            isset(
+                $_GET[
+                    'jfa_folder_count'
+                ]
+            )
+                ? absint(
+                    $_GET[
+                        'jfa_folder_count'
+                    ]
+                )
+                : 0;
+
+
+        if ( $count === 0 ) {
+
+            $message =
+                __(
+                    'The selected photographs are already in the album.',
+                    'family-archive'
+                );
+
+        } else {
+
+            $message =
+                sprintf(
+                    /*
+                     * translators: %s: number of photographs added to the album.
+                     */
+                    _n(
+                        '%s photograph was added to the album.',
+                        '%s photographs were added to the album.',
+                        $count,
+                        'family-archive'
+                    ),
+                    number_format_i18n(
+                        $count
+                    )
+                );
+        }
+
+    } elseif (
+        $notice === 'bulk-no-action'
+    ) {
+
+        $message =
+            __(
+                'Choose a bulk action.',
+                'family-archive'
+            );
+
+        $class =
+            'notice-error';
+
+    } elseif (
+        $notice === 'bulk-no-target'
+    ) {
+
+        $message =
+            __(
+                'Choose a target for the bulk action.',
+                'family-archive'
+            );
+
+        $class =
+            'notice-error';
+
+    } elseif (
+        $notice === 'bulk-error'
+    ) {
+
+        $message =
+            __(
+                'The bulk action could not be completed.',
+                'family-archive'
+            );
+
+        $class =
+            'notice-error';
+    }
+
 
     if (
         $message === ''
@@ -4457,7 +5080,7 @@ function jfa_photo_manager_admin_page() {
                                 <input
                                     type="hidden"
                                     name="action"
-                                    value="jfa_photo_manager_bulk_move_folder"
+                                    value="jfa_photo_manager_bulk_action"
                                 >
 
                                 <input
@@ -4474,7 +5097,7 @@ function jfa_photo_manager_admin_page() {
 
                                 <?php
                                 wp_nonce_field(
-                                    'jfa_photo_manager_bulk_move'
+                                    'jfa_photo_manager_bulk_action'
                                 );
                                 ?>
 
@@ -4508,39 +5131,163 @@ function jfa_photo_manager_admin_page() {
 
 
                                 <select
-                                    name="jfa_target_folder"
-                                    aria-label="<?php
-                                        echo esc_attr__(
-                                            'Move selected photographs to folder',
-                                            'family-archive'
-                                        );
-                                    ?>"
+                                    name="jfa_bulk_action"
+                                    data-jfa-bulk-action
                                 >
                                     <option value="">
                                         <?php
                                         esc_html_e(
-                                            'Move to folder…',
+                                            'Bulk action…',
                                             'family-archive'
                                         );
                                         ?>
                                     </option>
 
-                                    <option value="unsorted">
+                                    <option value="move-folder">
                                         <?php
                                         esc_html_e(
-                                            'Unsorted',
+                                            'Move to folder',
                                             'family-archive'
                                         );
                                         ?>
                                     </option>
 
-                                    <?php
-                                    jfa_photo_manager_folder_options(
-                                        $folders
-                                    );
-                                    ?>
+                                    <option value="add-person">
+                                        <?php
+                                        esc_html_e(
+                                            'Add person',
+                                            'family-archive'
+                                        );
+                                        ?>
+                                    </option>
 
+                                    <option value="add-album">
+                                        <?php
+                                        esc_html_e(
+                                            'Add to album',
+                                            'family-archive'
+                                        );
+                                        ?>
+                                    </option>
                                 </select>
+
+
+                                <span
+                                    class="jfa-photo-manager-bulk-target"
+                                    data-jfa-bulk-target="move-folder"
+                                    hidden
+                                >
+                                    <select name="jfa_target_folder">
+                                        <option value="">
+                                            <?php
+                                            esc_html_e(
+                                                'Choose folder…',
+                                                'family-archive'
+                                            );
+                                            ?>
+                                        </option>
+
+                                        <option value="unsorted">
+                                            <?php
+                                            esc_html_e(
+                                                'Unsorted',
+                                                'family-archive'
+                                            );
+                                            ?>
+                                        </option>
+
+                                        <?php
+                                        jfa_photo_manager_folder_options(
+                                            $folders
+                                        );
+                                        ?>
+                                    </select>
+                                </span>
+
+
+                                <span
+                                    class="jfa-photo-manager-bulk-target"
+                                    data-jfa-bulk-target="add-person"
+                                    hidden
+                                >
+                                    <select name="jfa_target_person">
+                                        <option value="">
+                                            <?php
+                                            esc_html_e(
+                                                'Choose person…',
+                                                'family-archive'
+                                            );
+                                            ?>
+                                        </option>
+
+                                        <?php foreach (
+                                            $people
+                                            as $person
+                                        ) : ?>
+
+                                            <option
+                                                value="<?php
+                                                    echo esc_attr(
+                                                        $person[
+                                                            'id'
+                                                        ]
+                                                    );
+                                                ?>"
+                                            >
+                                                <?php
+                                                echo esc_html(
+                                                    $person[
+                                                        'name'
+                                                    ]
+                                                );
+                                                ?>
+                                            </option>
+
+                                        <?php endforeach; ?>
+                                    </select>
+                                </span>
+
+
+                                <span
+                                    class="jfa-photo-manager-bulk-target"
+                                    data-jfa-bulk-target="add-album"
+                                    hidden
+                                >
+                                    <select name="jfa_target_album">
+                                        <option value="">
+                                            <?php
+                                            esc_html_e(
+                                                'Choose album…',
+                                                'family-archive'
+                                            );
+                                            ?>
+                                        </option>
+
+                                        <?php foreach (
+                                            $album_context[
+                                                'albums'
+                                            ]
+                                            as $album
+                                        ) : ?>
+
+                                            <option
+                                                value="<?php
+                                                    echo esc_attr(
+                                                        $album->ID
+                                                    );
+                                                ?>"
+                                            >
+                                                <?php
+                                                echo esc_html(
+                                                    $album->
+                                                        post_title
+                                                );
+                                                ?>
+                                            </option>
+
+                                        <?php endforeach; ?>
+                                    </select>
+                                </span>
 
 
                                 <button
@@ -4551,7 +5298,7 @@ function jfa_photo_manager_admin_page() {
                                 >
                                     <?php
                                     esc_html_e(
-                                        'Move selected',
+                                        'Apply',
                                         'family-archive'
                                     );
                                     ?>

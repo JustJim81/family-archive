@@ -14,9 +14,14 @@ document.addEventListener("DOMContentLoaded", function () {
     var submitButton =
         document.querySelector("[data-jfa-bulk-submit]");
 
-    var folderSelect =
-        document.querySelector(
-            "#jfa-photo-manager-bulk-form select[name='jfa_target_folder']"
+    var bulkAction =
+        document.querySelector("[data-jfa-bulk-action]");
+
+    var bulkTargets =
+        Array.prototype.slice.call(
+            document.querySelectorAll(
+                "[data-jfa-bulk-target]"
+            )
         );
 
     if (!checkboxes.length) {
@@ -46,6 +51,26 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    function currentTargetSelect() {
+        if (!bulkAction || !bulkAction.value) {
+            return null;
+        }
+
+        var target =
+            bulkTargets.filter(
+                function (candidate) {
+                    return (
+                        candidate.dataset.jfaBulkTarget
+                        === bulkAction.value
+                    );
+                }
+            )[0];
+
+        return target
+            ? target.querySelector("select")
+            : null;
+    }
+
     function updateState() {
         var selected = selectedCheckboxes();
         var allSelected =
@@ -71,14 +96,36 @@ document.addEventListener("DOMContentLoaded", function () {
                     : jfaPhotoManager.selectPage;
         }
 
+        var targetSelect =
+            currentTargetSelect();
+
         if (submitButton) {
             submitButton.disabled =
                 selected.length === 0
-                || !folderSelect
-                || folderSelect.value === "";
+                || !bulkAction
+                || bulkAction.value === ""
+                || !targetSelect
+                || targetSelect.value === "";
         }
 
         updateCards();
+    }
+
+    function updateBulkTargets() {
+        var action =
+            bulkAction
+                ? bulkAction.value
+                : "";
+
+        bulkTargets.forEach(
+            function (target) {
+                target.hidden =
+                    target.dataset.jfaBulkTarget
+                    !== action;
+            }
+        );
+
+        updateState();
     }
 
     checkboxes.forEach(function (checkbox) {
@@ -88,12 +135,26 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     });
 
-    if (folderSelect) {
-        folderSelect.addEventListener(
+    if (bulkAction) {
+        bulkAction.addEventListener(
             "change",
-            updateState
+            updateBulkTargets
         );
     }
+
+    bulkTargets.forEach(
+        function (target) {
+            var select =
+                target.querySelector("select");
+
+            if (select) {
+                select.addEventListener(
+                    "change",
+                    updateState
+                );
+            }
+        }
+    );
 
     if (selectAllButton) {
         selectAllButton.addEventListener(
@@ -112,7 +173,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
-    updateState();
+    updateBulkTargets();
 });
 
 (function () {

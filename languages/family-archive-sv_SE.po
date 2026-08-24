@@ -142,7 +142,7 @@ msgstr "Hantera fotografier, album och dokument i familjearkivet."
 #: includes/person-photos.php:115
 #: includes/photo-manager-admin.php:28
 #: includes/photo-manager-admin.php:32
-#: includes/photo-manager-admin.php:3934
+#: includes/photo-manager-admin.php:4557
 #: includes/photo-overview.php:94
 #: includes/photos.php:14
 #: includes/photos.php:16
@@ -186,9 +186,9 @@ msgstr "Hantera personer, relationer och genealogiska uppgifter."
 #: includes/contributions-admin.php:1031
 #: includes/navigation.php:266
 #: includes/persons.php:14
-#: includes/photo-manager-admin.php:2454
-#: includes/photo-manager-admin.php:2889
-#: includes/photo-manager-admin.php:3295
+#: includes/photo-manager-admin.php:2947
+#: includes/photo-manager-admin.php:3382
+#: includes/photo-manager-admin.php:3788
 #: includes/settings.php:573
 #: templates/family-archive.php:734
 #: templates/person-overview.php:59
@@ -344,10 +344,10 @@ msgstr "Exempel: sommaren 1965"
 #: includes/archive.php:197
 #: includes/contributions-admin.php:345
 #: includes/contributions-admin.php:914
-#: includes/photo-manager-admin.php:2439
-#: includes/photo-manager-admin.php:2833
-#: includes/photo-manager-admin.php:3286
-#: includes/photo-manager-admin.php:4129
+#: includes/photo-manager-admin.php:2932
+#: includes/photo-manager-admin.php:3326
+#: includes/photo-manager-admin.php:3779
+#: includes/photo-manager-admin.php:4752
 #: includes/photos.php:153
 #: templates/archive-overview.php:233
 #: templates/archive.php:200
@@ -377,25 +377,25 @@ msgstr "Albuminnehåll"
 
 #. translators: %d: attachment ID.
 #: includes/albums.php:391
-#: includes/albums.php:1044
+#: includes/albums.php:1099
 #, php-format
 msgid "Image #%d"
 msgstr "Bild #%d"
 
 #: includes/albums.php:438
-#: includes/albums.php:1050
+#: includes/albums.php:1105
 #: includes/archive.php:393
 #: includes/archive.php:884
 msgid "Drag to reorder"
 msgstr "Dra för att ändra ordning"
 
 #: includes/albums.php:500
-#: includes/albums.php:976
+#: includes/albums.php:1031
 msgid "Manage people"
 msgstr "Hantera personer"
 
 #: includes/albums.php:582
-#: includes/albums.php:1056
+#: includes/albums.php:1111
 msgid "Remove from album"
 msgstr "Ta bort från albumet"
 
@@ -407,70 +407,70 @@ msgstr "Lägg till bilder"
 msgid "You can select multiple images at once. Drag the images to change their order. Removing an image here only removes it from the album; the original file is not deleted."
 msgstr "Du kan välja flera bilder samtidigt. Dra bilderna för att ändra ordningen. Om du tar bort en bild här tas den bara bort från albumet; originalfilen raderas inte."
 
-#: includes/albums.php:982
+#: includes/albums.php:1037
 msgid "· 0 selected"
 msgstr "· 0 valda"
 
-#: includes/albums.php:988
+#: includes/albums.php:1043
 msgid "· 1 selected"
 msgstr "· 1 vald"
 
 #. translators: %d: number of selected people.
-#: includes/albums.php:995
+#: includes/albums.php:1050
 #, php-format
 msgid "· %d selected"
 msgstr "· %d valda"
 
-#: includes/albums.php:1001
+#: includes/albums.php:1056
 msgid "Search person"
 msgstr "Sök person"
 
-#: includes/albums.php:1007
+#: includes/albums.php:1062
 msgid "Enter a name…"
 msgstr "Ange ett namn…"
 
-#: includes/albums.php:1013
+#: includes/albums.php:1068
 msgid "1 image selected"
 msgstr "1 bild vald"
 
 #. translators: %d: number of selected images.
-#: includes/albums.php:1020
+#: includes/albums.php:1075
 #, php-format
 msgid "%d images selected"
 msgstr "%d bilder valda"
 
-#: includes/albums.php:1026
+#: includes/albums.php:1081
 msgid "No people tagged"
 msgstr "Inga personer taggade"
 
-#: includes/albums.php:1032
-#: includes/photo-manager-admin.php:3259
+#: includes/albums.php:1087
+#: includes/photo-manager-admin.php:3752
 msgid "Select"
 msgstr "Markera"
 
-#: includes/albums.php:1038
+#: includes/albums.php:1093
 msgid "Image"
 msgstr "Bild"
 
-#: includes/albums.php:1062
+#: includes/albums.php:1117
 msgid "Bulk actions"
 msgstr "Massåtgärder"
 
-#: includes/albums.php:1068
+#: includes/albums.php:1123
 msgid "Select all"
 msgstr "Välj alla"
 
-#: includes/albums.php:1074
+#: includes/albums.php:1129
 msgid "Deselect all"
 msgstr "Avmarkera alla"
 
-#: includes/albums.php:1080
+#: includes/albums.php:1135
 msgid "Example: Karin"
 msgstr "Exempel: Karin"
 
-#: includes/albums.php:1086
+#: includes/albums.php:1141
 #: includes/persons.php:18
-#: includes/photo-manager-admin.php:4069
+#: includes/photo-manager-admin.php:4692
 #: includes/settings.php:612
 #: includes/stories-admin.php:613
 #: templates/archive-overview.php:171
@@ -478,31 +478,31 @@ msgstr "Exempel: Karin"
 msgid "Person"
 msgstr "Person"
 
-#: includes/albums.php:1092
+#: includes/albums.php:1147
 msgid "Select person…"
 msgstr "Välj person…"
 
-#: includes/albums.php:1098
+#: includes/albums.php:1153
 msgid "No person matches"
 msgstr "Ingen person matchar"
 
-#: includes/albums.php:1104
+#: includes/albums.php:1159
 msgid "Add to selected"
 msgstr "Lägg till i valda"
 
-#: includes/albums.php:1110
+#: includes/albums.php:1165
 msgid "Remove from selected"
 msgstr "Ta bort från valda"
 
-#: includes/albums.php:1116
+#: includes/albums.php:1171
 msgid "Changes are saved when you click Update for the album."
 msgstr "Ändringarna sparas när du klickar på Uppdatera för albumet."
 
-#: includes/albums.php:1122
+#: includes/albums.php:1177
 msgid "Add images to album"
 msgstr "Lägg till bilder i albumet"
 
-#: includes/albums.php:1128
+#: includes/albums.php:1183
 msgid "Add selected images"
 msgstr "Lägg till valda bilder"
 
@@ -639,7 +639,7 @@ msgid "Example: January 1996 or 1947–1952"
 msgstr "Exempel: januari 1996 eller 1947–1952"
 
 #: includes/archive.php:209
-#: includes/photo-manager-admin.php:4147
+#: includes/photo-manager-admin.php:4770
 #: includes/photos.php:165
 #: templates/contribution.php:260
 msgid "Example: Växjö"
@@ -761,8 +761,8 @@ msgstr "Tid"
 #: includes/contributions-admin.php:1007
 #: includes/person-names.php:1345
 #: includes/photo-identifications-admin.php:214
-#: includes/photo-manager-admin.php:3322
-#: includes/photo-manager-admin.php:4296
+#: includes/photo-manager-admin.php:3815
+#: includes/photo-manager-admin.php:4919
 #: includes/stories-admin.php:778
 #: includes/users-admin.php:971
 msgid "Status"
@@ -800,7 +800,7 @@ msgid "Review the details before publishing the material in the archive."
 msgstr "Granska uppgifterna innan materialet publiceras i arkivet."
 
 #: includes/contributions-admin.php:790
-#: includes/photo-manager-admin.php:2792
+#: includes/photo-manager-admin.php:3285
 #: includes/stories.php:674
 #: templates/contribution.php:169
 msgid "Title"
@@ -815,7 +815,7 @@ msgstr "Publicera som"
 #: includes/person-timeline.php:272
 #: includes/photo-identifications-admin.php:209
 #: includes/photo-identifications.php:165
-#: includes/photo-manager-admin.php:3268
+#: includes/photo-manager-admin.php:3761
 #: includes/photos.php:15
 #: includes/photos.php:17
 #: includes/review-admin.php:416
@@ -833,8 +833,8 @@ msgid "Archive material"
 msgstr "Arkivmaterial"
 
 #: includes/contributions-admin.php:890
-#: includes/photo-manager-admin.php:2813
-#: includes/photo-manager-admin.php:4159
+#: includes/photo-manager-admin.php:3306
+#: includes/photo-manager-admin.php:4782
 #: templates/archive.php:174
 #: templates/photo-overview.php:165
 msgid "Date / period"
@@ -970,8 +970,8 @@ msgid "Unknown"
 msgstr "Okänd"
 
 #: includes/contributions.php:156
-#: includes/photo-manager-admin.php:2230
-#: includes/photo-manager-admin.php:4310
+#: includes/photo-manager-admin.php:2723
+#: includes/photo-manager-admin.php:4933
 msgid "Published"
 msgstr "Publicerat"
 
@@ -983,8 +983,8 @@ msgstr "Avvisat"
 
 #: includes/contributions.php:169
 #: includes/photo-identifications-admin.php:117
-#: includes/photo-manager-admin.php:2242
-#: includes/photo-manager-admin.php:4322
+#: includes/photo-manager-admin.php:2735
+#: includes/photo-manager-admin.php:4945
 #: includes/stories-admin.php:114
 msgid "Pending"
 msgstr "Väntande"
@@ -2118,6 +2118,8 @@ msgid "The request could not be verified."
 msgstr "Begäran kunde inte verifieras."
 
 #: includes/person-removal-admin.php:673
+#: includes/photo-manager-admin.php:443
+#: includes/photo-manager-admin.php:461
 #: includes/stories.php:152
 #: templates/person.php:90
 msgid "The person could not be found."
@@ -2148,7 +2150,7 @@ msgid "If the person came from an import source, that source identity will be re
 msgstr "Om personen kom från en importkälla kommer den källidentiteten att kommas ihåg som undantagen så att en senare återimport inte återskapar personen automatiskt."
 
 #: includes/person-removal-admin.php:891
-#: includes/photo-manager-admin.php:3014
+#: includes/photo-manager-admin.php:3507
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -2239,7 +2241,7 @@ msgid "View person profile"
 msgstr "Visa personprofil"
 
 #: includes/persons.php:38
-#: includes/photo-manager-admin.php:2914
+#: includes/photo-manager-admin.php:3407
 #: templates/person-overview.php:92
 msgid "Search people"
 msgstr "Sök personer"
@@ -2398,7 +2400,7 @@ msgstr "Exempel: Jag tror att det är Elsa längst till vänster. Jag känner ig
 msgid "Submit identification suggestion"
 msgstr "Skicka identifieringsförslag"
 
-#: includes/photo-manager-admin.php:3970
+#: includes/photo-manager-admin.php:4593
 #: includes/photos.php:18
 #: includes/photos.php:19
 msgid "Add photo"
@@ -2412,8 +2414,8 @@ msgstr "Nytt fotografi"
 msgid "Edit photo"
 msgstr "Redigera fotografi"
 
-#: includes/photo-manager-admin.php:2042
-#: includes/photo-manager-admin.php:4210
+#: includes/photo-manager-admin.php:2535
+#: includes/photo-manager-admin.php:4833
 #: includes/photos.php:23
 msgid "All photos"
 msgstr "Alla fotografier"
@@ -2610,13 +2612,13 @@ msgstr "Inställningar"
 msgid "Archive home"
 msgstr "Arkivets startsida"
 
-#: includes/photo-manager-admin.php:2495
-#: includes/photo-manager-admin.php:3313
+#: includes/photo-manager-admin.php:2988
+#: includes/photo-manager-admin.php:3806
 #: includes/settings.php:585
 msgid "Albums"
 msgstr "Album"
 
-#: includes/photo-manager-admin.php:4189
+#: includes/photo-manager-admin.php:4812
 #: includes/settings.php:624
 msgid "Album"
 msgstr "Album"
@@ -2948,7 +2950,7 @@ msgstr "Befintliga familjekonton"
 msgid "There are no family accounts yet."
 msgstr "Det finns inga familjekonton ännu."
 
-#: includes/photo-manager-admin.php:2141
+#: includes/photo-manager-admin.php:2634
 #: includes/users-admin.php:968
 #: templates/person-overview.php:109
 msgid "Name"
@@ -3068,7 +3070,7 @@ msgstr "Utforska arkivet"
 msgid "Documents, records, newspaper material, and other items from the family archive."
 msgstr "Dokument, handlingar, tidningsmaterial och andra objekt från familjearkivet."
 
-#: includes/photo-manager-admin.php:4039
+#: includes/photo-manager-admin.php:4662
 #: templates/archive-overview.php:93
 #: templates/person-overview.php:126
 #: templates/photo-overview.php:76
@@ -3080,7 +3082,7 @@ msgstr "Sök"
 msgid "Title or text"
 msgstr "Titel eller text"
 
-#: includes/photo-manager-admin.php:4080
+#: includes/photo-manager-admin.php:4703
 #: templates/archive-overview.php:180
 #: templates/person.php:829
 #: templates/photo-overview.php:106
@@ -3092,7 +3094,7 @@ msgstr "Alla personer"
 msgid "Example: London"
 msgstr "Exempel: London"
 
-#: includes/photo-manager-admin.php:4386
+#: includes/photo-manager-admin.php:5009
 #: templates/archive-overview.php:257
 #: templates/photo-overview.php:189
 msgid "Filter"
@@ -3426,7 +3428,7 @@ msgstr "Födelseort"
 msgid "View person"
 msgstr "Visa person"
 
-#: includes/photo-manager-admin.php:2992
+#: includes/photo-manager-admin.php:3485
 #: templates/person-overview.php:457
 msgid "No people match your search."
 msgstr "Inga personer matchar din sökning."
@@ -3481,7 +3483,7 @@ msgid "Example: 1953"
 msgstr "Exempel: 1953"
 
 #. translators: %s: number of photos.
-#: includes/photo-manager-admin.php:4423
+#: includes/photo-manager-admin.php:5046
 #: templates/photo-overview.php:222
 #, php-format
 msgid "%s photo"
@@ -3523,8 +3525,8 @@ msgstr "Använd %s för att byta perspektiv i trädet."
 msgid "Choose starting person"
 msgstr "Välj startperson"
 
-#: includes/photo-manager-admin.php:3218
-#: includes/photo-manager-admin.php:3491
+#: includes/photo-manager-admin.php:3711
+#: includes/photo-manager-admin.php:3984
 #: templates/tree.php:155
 msgid "View"
 msgstr "Visa"
@@ -3582,9 +3584,9 @@ msgstr "Så navigerar du:"
 msgid "Click a person card to open their profile with stories, photos, and archive material. Click %s to center the family tree on that person."
 msgstr "Klicka på ett personkort för att öppna personens profil med berättelser, fotografier och arkivmaterial. Klicka på %s för att centrera släktträdet på den personen."
 
-#: includes/albums.php:817
+#: includes/albums.php:900
 msgid "The album could not be saved"
-msgstr ""
+msgstr "Albumet kunde inte sparas"
 
 #: includes/installer.php:986
 msgid "The photo model is unavailable during the database upgrade."
@@ -3621,7 +3623,7 @@ msgid "Attachment %1$d lost its link to person %2$d during photo normalization."
 msgstr ""
 
 #: includes/photo-folders.php:34
-#: includes/photo-manager-admin.php:2003
+#: includes/photo-manager-admin.php:2496
 msgid "Photo folders"
 msgstr "Fotomappar"
 
@@ -3630,7 +3632,7 @@ msgid "Photo folder"
 msgstr "Fotomapp"
 
 #: includes/photo-folders.php:148
-#: includes/photo-manager-admin.php:551
+#: includes/photo-manager-admin.php:1044
 #: includes/photos.php:307
 msgid "The photograph could not be found."
 msgstr "Fotografiet kunde inte hittas."
@@ -3648,16 +3650,16 @@ msgid "Folders organize the archive for administrators. They do not change album
 msgstr "Mappar organiserar arkivet för administratörer. De ändrar inte album och flyttar inte bildfilen."
 
 #: includes/photo-folders.php:306
-#: includes/photo-manager-admin.php:2083
-#: includes/photo-manager-admin.php:2483
-#: includes/photo-manager-admin.php:2867
-#: includes/photo-manager-admin.php:3565
-#: includes/photo-manager-admin.php:4530
+#: includes/photo-manager-admin.php:2576
+#: includes/photo-manager-admin.php:2976
+#: includes/photo-manager-admin.php:3360
+#: includes/photo-manager-admin.php:4058
+#: includes/photo-manager-admin.php:5192
 msgid "Unsorted"
 msgstr "Osorterat"
 
 #: includes/photo-manager-admin.php:110
-#: includes/photo-manager-admin.php:4488
+#: includes/photo-manager-admin.php:5111
 msgid "Select page"
 msgstr "Markera sidan"
 
@@ -3676,179 +3678,168 @@ msgstr "Markerade: %s"
 msgid "You do not have permission to create photo folders."
 msgstr "Du har inte behörighet att skapa fotomappar."
 
-#: includes/photo-manager-admin.php:304
+#: includes/photo-manager-admin.php:723
 msgid "You do not have permission to organize photographs."
 msgstr "Du har inte behörighet att organisera fotografier."
 
-#: includes/photo-manager-admin.php:1981
+#: includes/photo-manager-admin.php:2474
 msgid "Folders"
 msgstr "Mappar"
 
-#: includes/photo-manager-admin.php:1990
+#: includes/photo-manager-admin.php:2483
 msgid "Folders are only for organizing your archive work."
 msgstr "Mappar används bara för att organisera arbetet i arkivet."
 
-#: includes/photo-manager-admin.php:2106
+#: includes/photo-manager-admin.php:2599
 msgid "New folder"
 msgstr "Ny mapp"
 
-#: includes/photo-manager-admin.php:2159
+#: includes/photo-manager-admin.php:2652
 msgid "Parent folder"
 msgstr "Överordnad mapp"
 
-#: includes/photo-manager-admin.php:2185
+#: includes/photo-manager-admin.php:2678
 msgid "No parent"
 msgstr "Ingen överordnad mapp"
 
-#: includes/photo-manager-admin.php:2204
+#: includes/photo-manager-admin.php:2697
 msgid "Create folder"
 msgstr "Skapa mapp"
 
-#: includes/photo-manager-admin.php:2236
-#: includes/photo-manager-admin.php:4316
+#: includes/photo-manager-admin.php:2729
+#: includes/photo-manager-admin.php:4939
 msgid "Draft"
 msgstr "Utkast"
 
-#: includes/photo-manager-admin.php:2248
-#: includes/photo-manager-admin.php:4328
+#: includes/photo-manager-admin.php:2741
+#: includes/photo-manager-admin.php:4951
 msgid "Private"
 msgstr "Privat"
 
-#: includes/photo-manager-admin.php:2254
-#: includes/photo-manager-admin.php:4334
+#: includes/photo-manager-admin.php:2747
+#: includes/photo-manager-admin.php:4957
 msgid "Trash"
 msgstr "Papperskorg"
 
 #. translators: %s: number of albums containing the photograph.
-#: includes/photo-manager-admin.php:2331
+#: includes/photo-manager-admin.php:2824
 #, php-format
 msgid "%s album"
 msgid_plural "%s albums"
 msgstr[0] "%s album"
 msgstr[1] "%s album"
 
-#: includes/photo-manager-admin.php:2424
-#: includes/photo-manager-admin.php:3277
+#: includes/photo-manager-admin.php:2917
+#: includes/photo-manager-admin.php:3770
 msgid "Date"
 msgstr "Datum"
 
-#: includes/photo-manager-admin.php:2431
-#: includes/photo-manager-admin.php:2446
+#: includes/photo-manager-admin.php:2924
+#: includes/photo-manager-admin.php:2939
 msgid "Missing"
 msgstr "Saknas"
 
-#: includes/photo-manager-admin.php:2468
+#: includes/photo-manager-admin.php:2961
 msgid "None linked"
 msgstr "Inga kopplade"
 
-#: includes/photo-manager-admin.php:2476
-#: includes/photo-manager-admin.php:2853
-#: includes/photo-manager-admin.php:3304
+#: includes/photo-manager-admin.php:2969
+#: includes/photo-manager-admin.php:3346
+#: includes/photo-manager-admin.php:3797
 msgid "Folder"
 msgstr "Mapp"
 
-#: includes/photo-manager-admin.php:2575
-#: includes/photo-manager-admin.php:4248
+#: includes/photo-manager-admin.php:3068
+#: includes/photo-manager-admin.php:4871
 msgid "Not in an album"
 msgstr "Inte i något album"
 
-#: includes/photo-manager-admin.php:3056
+#: includes/photo-manager-admin.php:3549
 msgid "Select photograph"
 msgstr "Markera fotografi"
 
 #. translators: %s: photograph title.
-#: includes/photo-manager-admin.php:3080
-#: includes/photo-manager-admin.php:3379
+#: includes/photo-manager-admin.php:3573
+#: includes/photo-manager-admin.php:3872
 #, php-format
 msgid "Select %s"
 msgstr "Markera %s"
 
-#: includes/photo-manager-admin.php:3185
-#: includes/photo-manager-admin.php:3460
+#: includes/photo-manager-admin.php:3678
+#: includes/photo-manager-admin.php:3953
 msgid "Edit"
 msgstr "Redigera"
 
-#: includes/photo-manager-admin.php:3648
+#: includes/photo-manager-admin.php:4141
 msgid "The photo folder was created."
 msgstr "Fotomappen skapades."
 
-#: includes/photo-manager-admin.php:3658
+#: includes/photo-manager-admin.php:4151
 msgid "Enter a name for the folder."
 msgstr "Ange ett namn på mappen."
 
-#: includes/photo-manager-admin.php:3671
+#: includes/photo-manager-admin.php:4164
 msgid "The photo folder could not be created."
 msgstr "Fotomappen kunde inte skapas."
 
 #. translators: %s: number of photographs moved.
-#: includes/photo-manager-admin.php:3700
+#: includes/photo-manager-admin.php:4193
 #, php-format
 msgid "%s photograph was moved."
 msgid_plural "%s photographs were moved."
 msgstr[0] "%s fotografi flyttades."
 msgstr[1] "%s fotografier flyttades."
 
-#: includes/photo-manager-admin.php:3716
+#: includes/photo-manager-admin.php:4209
 msgid "Select at least one photograph."
 msgstr "Markera minst ett fotografi."
 
-#: includes/photo-manager-admin.php:3729
+#: includes/photo-manager-admin.php:4222
 msgid "Choose a destination folder."
 msgstr "Välj en målmapp."
 
-#: includes/photo-manager-admin.php:3742
+#: includes/photo-manager-admin.php:373
+#: includes/photo-manager-admin.php:4235
 msgid "The destination folder could not be found."
 msgstr "Målmappen kunde inte hittas."
 
-#: includes/photo-manager-admin.php:3871
+#: includes/photo-manager-admin.php:4494
 msgid "You do not have permission to access this page."
 msgstr "Du har inte behörighet att öppna den här sidan."
 
-#: includes/photo-manager-admin.php:3944
+#: includes/photo-manager-admin.php:4567
 msgid "Manage photographs as archive items with folders, people, dates, places, and album context."
 msgstr "Hantera fotografier som arkivobjekt med mappar, personer, datum, platser och albumsammanhang."
 
-#: includes/photo-manager-admin.php:4057
+#: includes/photo-manager-admin.php:4680
 msgid "Title or description"
 msgstr "Titel eller beskrivning"
 
-#: includes/photo-manager-admin.php:4177
+#: includes/photo-manager-admin.php:4800
 msgid "Example: 1940"
 msgstr "Exempel: 1940"
 
-#: includes/photo-manager-admin.php:4229
+#: includes/photo-manager-admin.php:4852
 msgid "In any album"
 msgstr "I något album"
 
-#: includes/photo-manager-admin.php:4403
+#: includes/photo-manager-admin.php:5026
 msgid "Reset"
 msgstr "Återställ"
 
-#: includes/photo-manager-admin.php:4502
+#: includes/photo-manager-admin.php:5125
 msgid "0 selected"
 msgstr "Markerade: 0"
 
-#: includes/photo-manager-admin.php:4513
-msgid "Move selected photographs to folder"
-msgstr "Flytta markerade fotografier till mapp"
-
-#: includes/photo-manager-admin.php:4521
-msgid "Move to folder…"
-msgstr "Flytta till mapp…"
-
-#: includes/photo-manager-admin.php:4553
-msgid "Move selected"
-msgstr "Flytta markerade"
-
-#: includes/photo-manager-admin.php:4593
+#: includes/photo-manager-admin.php:5340
 msgid "Grid"
 msgstr "Rutnät"
 
-#: includes/photo-manager-admin.php:4625
+#: includes/photo-manager-admin.php:5372
 msgid "List"
 msgstr "Lista"
 
-#: includes/photo-manager-admin.php:4737
+#: includes/photo-manager-admin.php:5484
 msgid "No photographs match the selected filters."
 msgstr "Inga fotografier matchar de valda filtren."
 
@@ -3884,44 +3875,117 @@ msgstr ""
 msgid "The image could not be linked to the photograph."
 msgstr ""
 
-#: includes/photo-manager-admin.php:518
+#: includes/photo-manager-admin.php:1011
 msgid "You do not have permission to edit photographs."
 msgstr "Du har inte behörighet att redigera fotografier."
 
-#: includes/photo-manager-admin.php:2668
+#: includes/photo-manager-admin.php:3161
 msgid "Quick edit"
 msgstr "Snabbredigera"
 
-#: includes/photo-manager-admin.php:2745
+#: includes/photo-manager-admin.php:3238
 msgid "Quick edit photograph"
 msgstr "Snabbredigera fotografi"
 
-#: includes/photo-manager-admin.php:2768
+#: includes/photo-manager-admin.php:3261
 msgid "Close"
 msgstr "Stäng"
 
-#: includes/photo-manager-admin.php:3027
+#: includes/photo-manager-admin.php:3520
 msgid "Save changes"
 msgstr "Spara ändringar"
 
-#: includes/photo-manager-admin.php:3808
+#: includes/photo-manager-admin.php:4431
 msgid "The photograph was updated."
 msgstr "Fotografiet uppdaterades."
 
-#: includes/photo-manager-admin.php:3818
+#: includes/photo-manager-admin.php:4441
 msgid "Enter a title for the photograph."
 msgstr "Ange en titel för fotografiet."
 
-#: includes/photo-manager-admin.php:3831
+#: includes/photo-manager-admin.php:4454
 msgid "The photograph could not be updated."
 msgstr "Fotografiet kunde inte uppdateras."
 
 #. translators: %s: person name.
-#: includes/photo-manager-admin.php:2903
+#: includes/photo-manager-admin.php:3396
 #, php-format
 msgid "Remove %s"
 msgstr "Ta bort %s"
 
-#: includes/photo-manager-admin.php:2927
+#: includes/photo-manager-admin.php:3420
 msgid "Selected people"
 msgstr "Valda personer"
+
+#: includes/albums.php:708
+#: includes/photo-manager-admin.php:577
+msgid "The album could not be found."
+msgstr "Albumet kunde inte hittas."
+
+#: includes/photo-manager-admin.php:4265
+msgid "The person was already linked to all selected photographs."
+msgstr "Personen var redan kopplad till alla markerade fotografier."
+
+#. translators: %s: number of photographs changed.
+#: includes/photo-manager-admin.php:4277
+#, php-format
+msgid "The person was added to %s photograph."
+msgid_plural "The person was added to %s photographs."
+msgstr[0] "Personen lades till på %s fotografi."
+msgstr[1] "Personen lades till på %s fotografier."
+
+#: includes/photo-manager-admin.php:4310
+msgid "The selected photographs are already in the album."
+msgstr "De markerade fotografierna finns redan i albumet."
+
+#. translators: %s: number of photographs added to the album.
+#: includes/photo-manager-admin.php:4322
+#, php-format
+msgid "%s photograph was added to the album."
+msgid_plural "%s photographs were added to the album."
+msgstr[0] "%s fotografi lades till i albumet."
+msgstr[1] "%s fotografier lades till i albumet."
+
+#: includes/photo-manager-admin.php:4339
+msgid "Choose a bulk action."
+msgstr "Välj en bulkåtgärd."
+
+#: includes/photo-manager-admin.php:4352
+msgid "Choose a target for the bulk action."
+msgstr "Välj ett mål för bulkåtgärden."
+
+#: includes/photo-manager-admin.php:4365
+msgid "The bulk action could not be completed."
+msgstr "Bulkåtgärden kunde inte slutföras."
+
+#: includes/photo-manager-admin.php:5139
+msgid "Bulk action…"
+msgstr "Bulkåtgärd…"
+
+#: includes/photo-manager-admin.php:5148
+msgid "Move to folder"
+msgstr "Flytta till mapp"
+
+#: includes/photo-manager-admin.php:5157
+msgid "Add person"
+msgstr "Lägg till person"
+
+#: includes/photo-manager-admin.php:5166
+msgid "Add to album"
+msgstr "Lägg till i album"
+
+#: includes/photo-manager-admin.php:5183
+msgid "Choose folder…"
+msgstr "Välj mapp…"
+
+#: includes/photo-manager-admin.php:5216
+msgid "Choose person…"
+msgstr "Välj person…"
+
+#: includes/photo-manager-admin.php:5259
+msgid "Choose album…"
+msgstr "Välj album…"
+
+#: includes/photo-manager-admin.php:5300
+msgid "Apply"
+msgstr "Utför"

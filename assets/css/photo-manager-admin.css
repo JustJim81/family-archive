@@ -737,3 +737,22 @@
     background: #f6f7f7;
     border-radius: 4px;
 }
+
+/* Extended bulk actions ------------------------------------------- */
+
+.jfa-photo-manager-bulk-target[hidden] {
+    display: none;
+}
+
+.jfa-photo-manager-bulk-target select {
+    min-width: 175px;
+    max-width: 260px;
+}
+
+@media (max-width: 782px) {
+    .jfa-photo-manager-bulk-target,
+    .jfa-photo-manager-bulk-target select {
+        width: 100%;
+        max-width: none;
+    }
+}
