@@ -277,6 +277,138 @@ function jfa_photo_people_box( $post ) {
 
 
 /**
+ * Uppdatera fotografiets arkivmetadata.
+ *
+ * Används både av den vanliga fotoeditorn och Photo Manager.
+ *
+ * Endast nycklar som finns i $data ändras.
+ *
+ * @return true|WP_Error
+ */
+function jfa_update_photo_archive_meta(
+    $post_id,
+    $data
+) {
+
+    $post_id =
+        absint(
+            $post_id
+        );
+
+
+    if (
+        ! $post_id
+        || get_post_type(
+            $post_id
+        ) !== 'jfa_photo'
+    ) {
+        return new WP_Error(
+            'jfa_invalid_photo_meta_target',
+            __(
+                'The photograph could not be found.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    if (
+        array_key_exists(
+            'date',
+            $data
+        )
+    ) {
+        update_post_meta(
+            $post_id,
+            '_jfa_photo_date',
+            sanitize_text_field(
+                (string) $data[
+                    'date'
+                ]
+            )
+        );
+    }
+
+
+    if (
+        array_key_exists(
+            'place',
+            $data
+        )
+    ) {
+        update_post_meta(
+            $post_id,
+            '_jfa_photo_place',
+            sanitize_text_field(
+                (string) $data[
+                    'place'
+                ]
+            )
+        );
+    }
+
+
+    if (
+        array_key_exists(
+            'source',
+            $data
+        )
+    ) {
+        update_post_meta(
+            $post_id,
+            '_jfa_photo_source',
+            sanitize_text_field(
+                (string) $data[
+                    'source'
+                ]
+            )
+        );
+    }
+
+
+    if (
+        array_key_exists(
+            'people',
+            $data
+        )
+    ) {
+
+        $people =
+            function_exists(
+                'jfa_normalize_photo_people'
+            )
+                ? jfa_normalize_photo_people(
+                    (array) $data[
+                        'people'
+                    ]
+                )
+                : array_values(
+                    array_unique(
+                        array_filter(
+                            array_map(
+                                'absint',
+                                (array) $data[
+                                    'people'
+                                ]
+                            )
+                        )
+                    )
+                );
+
+
+        update_post_meta(
+            $post_id,
+            '_jfa_photo_people',
+            $people
+        );
+    }
+
+
+    return true;
+}
+
+
+/**
  * Spara metadata.
  */
 function jfa_save_photo_meta( $post_id ) {
@@ -312,60 +444,78 @@ function jfa_save_photo_meta( $post_id ) {
         return;
     }
 
-    if ( isset( $_POST['jfa_photo_date'] ) ) {
-
-        update_post_meta(
-            $post_id,
-            '_jfa_photo_date',
-            sanitize_text_field(
-                wp_unslash(
-                    $_POST['jfa_photo_date']
+    $data =
+        array(
+            'people' =>
+                isset(
+                    $_POST[
+                        'jfa_photo_people'
+                    ]
                 )
-            )
+                    ? (array) $_POST[
+                        'jfa_photo_people'
+                    ]
+                    : array(),
         );
-    }
 
-    if ( isset( $_POST['jfa_photo_place'] ) ) {
 
-        update_post_meta(
-            $post_id,
-            '_jfa_photo_place',
-            sanitize_text_field(
-                wp_unslash(
-                    $_POST['jfa_photo_place']
-                )
-            )
-        );
-    }
-
-    if ( isset( $_POST['jfa_photo_source'] ) ) {
-
-        update_post_meta(
-            $post_id,
-            '_jfa_photo_source',
-            sanitize_text_field(
-                wp_unslash(
-                    $_POST['jfa_photo_source']
-                )
-            )
-        );
-    }
-
-    $people = isset(
-        $_POST['jfa_photo_people']
-    )
-        ? array_map(
-            'absint',
-            (array) $_POST['jfa_photo_people']
+    if (
+        isset(
+            $_POST[
+                'jfa_photo_date'
+            ]
         )
-        : array();
+    ) {
+        $data[
+            'date'
+        ] =
+            wp_unslash(
+                $_POST[
+                    'jfa_photo_date'
+                ]
+            );
+    }
 
-    update_post_meta(
+
+    if (
+        isset(
+            $_POST[
+                'jfa_photo_place'
+            ]
+        )
+    ) {
+        $data[
+            'place'
+        ] =
+            wp_unslash(
+                $_POST[
+                    'jfa_photo_place'
+                ]
+            );
+    }
+
+
+    if (
+        isset(
+            $_POST[
+                'jfa_photo_source'
+            ]
+        )
+    ) {
+        $data[
+            'source'
+        ] =
+            wp_unslash(
+                $_POST[
+                    'jfa_photo_source'
+                ]
+            );
+    }
+
+
+    jfa_update_photo_archive_meta(
         $post_id,
-        '_jfa_photo_people',
-        array_values(
-            array_unique( $people )
-        )
+        $data
     );
 }
 

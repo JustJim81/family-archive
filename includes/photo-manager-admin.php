@@ -505,6 +505,267 @@ add_action(
 
 
 /**
+ * Spara snabbredigering från Photo Manager.
+ */
+function jfa_photo_manager_save_quick_edit() {
+
+    if (
+        ! current_user_can(
+            'jfa_access_admin'
+        )
+    ) {
+        wp_die(
+            esc_html__(
+                'You do not have permission to edit photographs.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    $photo_id =
+        isset(
+            $_POST[
+                'jfa_quick_photo_id'
+            ]
+        )
+            ? absint(
+                $_POST[
+                    'jfa_quick_photo_id'
+                ]
+            )
+            : 0;
+
+
+    if (
+        ! $photo_id
+        || get_post_type(
+            $photo_id
+        ) !== 'jfa_photo'
+        || ! current_user_can(
+            'edit_post',
+            $photo_id
+        )
+    ) {
+        wp_die(
+            esc_html__(
+                'The photograph could not be found.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    check_admin_referer(
+        'jfa_photo_manager_quick_edit_'
+        . $photo_id,
+        'jfa_quick_edit_nonce'
+    );
+
+
+    $default_redirect =
+        admin_url(
+            'admin.php?page=jfa-photo-manager'
+        );
+
+
+    $redirect =
+        isset(
+            $_POST[
+                'jfa_return_url'
+            ]
+        )
+            ? wp_validate_redirect(
+                esc_url_raw(
+                    wp_unslash(
+                        $_POST[
+                            'jfa_return_url'
+                        ]
+                    )
+                ),
+                $default_redirect
+            )
+            : $default_redirect;
+
+
+    $title =
+        isset(
+            $_POST[
+                'jfa_quick_title'
+            ]
+        )
+            ? sanitize_text_field(
+                wp_unslash(
+                    $_POST[
+                        'jfa_quick_title'
+                    ]
+                )
+            )
+            : '';
+
+
+    if (
+        $title === ''
+    ) {
+        wp_safe_redirect(
+            add_query_arg(
+                'jfa_quick_notice',
+                'missing-title',
+                $redirect
+            )
+        );
+
+        exit;
+    }
+
+
+    $update_result =
+        wp_update_post(
+            array(
+                'ID' =>
+                    $photo_id,
+
+                'post_title' =>
+                    $title,
+            ),
+            true
+        );
+
+
+    if (
+        is_wp_error(
+            $update_result
+        )
+    ) {
+        wp_safe_redirect(
+            add_query_arg(
+                'jfa_quick_notice',
+                'error',
+                $redirect
+            )
+        );
+
+        exit;
+    }
+
+
+    $meta_result =
+        jfa_update_photo_archive_meta(
+            $photo_id,
+            array(
+                'date' =>
+                    isset(
+                        $_POST[
+                            'jfa_quick_date'
+                        ]
+                    )
+                        ? wp_unslash(
+                            $_POST[
+                                'jfa_quick_date'
+                            ]
+                        )
+                        : '',
+
+                'place' =>
+                    isset(
+                        $_POST[
+                            'jfa_quick_place'
+                        ]
+                    )
+                        ? wp_unslash(
+                            $_POST[
+                                'jfa_quick_place'
+                            ]
+                        )
+                        : '',
+
+                'people' =>
+                    isset(
+                        $_POST[
+                            'jfa_quick_people'
+                        ]
+                    )
+                        ? (array) $_POST[
+                            'jfa_quick_people'
+                        ]
+                        : array(),
+            )
+        );
+
+
+    if (
+        is_wp_error(
+            $meta_result
+        )
+    ) {
+        wp_safe_redirect(
+            add_query_arg(
+                'jfa_quick_notice',
+                'error',
+                $redirect
+            )
+        );
+
+        exit;
+    }
+
+
+    $folder_id =
+        isset(
+            $_POST[
+                'jfa_quick_folder'
+            ]
+        )
+            ? absint(
+                $_POST[
+                    'jfa_quick_folder'
+                ]
+            )
+            : 0;
+
+
+    $folder_result =
+        jfa_set_photo_folder(
+            $photo_id,
+            $folder_id
+        );
+
+
+    if (
+        is_wp_error(
+            $folder_result
+        )
+    ) {
+        wp_safe_redirect(
+            add_query_arg(
+                'jfa_quick_notice',
+                'error',
+                $redirect
+            )
+        );
+
+        exit;
+    }
+
+
+    wp_safe_redirect(
+        add_query_arg(
+            'jfa_quick_notice',
+            'updated',
+            $redirect
+        )
+    );
+
+    exit;
+}
+
+add_action(
+    'admin_post_jfa_photo_manager_save_quick_edit',
+    'jfa_photo_manager_save_quick_edit'
+);
+
+
+/**
  * Tillåtna poststatusar i Photo Manager.
  */
 function jfa_photo_manager_allowed_post_statuses() {
@@ -1448,6 +1709,9 @@ function jfa_photo_manager_item_data(
         'people' =>
             $people_names,
 
+        'people_ids' =>
+            $people_ids,
+
         'albums' =>
             $albums,
 
@@ -2326,6 +2590,395 @@ function jfa_photo_manager_metadata(
 
 
 /**
+ * Knapp som öppnar den gemensamma snabbredigeringsdialogen.
+ */
+function jfa_photo_manager_quick_edit_button(
+    $item
+) {
+
+    ?>
+    <button
+        type="button"
+        class="
+            button
+            button-secondary
+            jfa-photo-manager-quick-edit-button
+        "
+        data-jfa-quick-edit
+        data-photo-id="<?php
+            echo esc_attr(
+                $item[
+                    'id'
+                ]
+            );
+        ?>"
+        data-photo-title="<?php
+            echo esc_attr(
+                $item[
+                    'title'
+                ]
+            );
+        ?>"
+        data-photo-date="<?php
+            echo esc_attr(
+                $item[
+                    'date'
+                ]
+            );
+        ?>"
+        data-photo-place="<?php
+            echo esc_attr(
+                $item[
+                    'place'
+                ]
+            );
+        ?>"
+        data-photo-folder="<?php
+            echo esc_attr(
+                $item[
+                    'folder_id'
+                ]
+            );
+        ?>"
+        data-photo-people="<?php
+            echo esc_attr(
+                implode(
+                    ',',
+                    array_map(
+                        'absint',
+                        $item[
+                            'people_ids'
+                        ]
+                    )
+                )
+            );
+        ?>"
+        data-photo-nonce="<?php
+            echo esc_attr(
+                wp_create_nonce(
+                    'jfa_photo_manager_quick_edit_'
+                    . $item[
+                        'id'
+                    ]
+                )
+            );
+        ?>"
+    >
+        <?php
+        esc_html_e(
+            'Quick edit',
+            'family-archive'
+        );
+        ?>
+    </button>
+    <?php
+}
+
+
+/**
+ * Gemensam snabbredigeringsdialog.
+ */
+function jfa_photo_manager_quick_edit_dialog(
+    $people,
+    $folders,
+    $filters
+) {
+
+    ?>
+    <dialog
+        id="jfa-photo-manager-quick-edit-dialog"
+        class="jfa-photo-manager-quick-edit-dialog"
+    >
+
+        <form
+            method="post"
+            action="<?php
+                echo esc_url(
+                    admin_url(
+                        'admin-post.php'
+                    )
+                );
+            ?>"
+            class="jfa-photo-manager-quick-edit-form"
+            data-jfa-quick-edit-form
+        >
+
+            <input
+                type="hidden"
+                name="action"
+                value="jfa_photo_manager_save_quick_edit"
+            >
+
+            <input
+                type="hidden"
+                name="jfa_quick_photo_id"
+                value=""
+                data-jfa-quick-photo-id
+            >
+
+            <input
+                type="hidden"
+                name="jfa_quick_edit_nonce"
+                value=""
+                data-jfa-quick-nonce
+            >
+
+            <input
+                type="hidden"
+                name="jfa_return_url"
+                value="<?php
+                    echo esc_attr(
+                        jfa_photo_manager_url(
+                            $filters
+                        )
+                    );
+                ?>"
+            >
+
+
+            <div class="jfa-photo-manager-quick-edit-heading">
+
+                <div>
+
+                    <h2>
+                        <?php
+                        esc_html_e(
+                            'Quick edit photograph',
+                            'family-archive'
+                        );
+                        ?>
+                    </h2>
+
+                    <p
+                        class="description"
+                        data-jfa-quick-heading
+                    ></p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="
+                        button-link
+                        jfa-photo-manager-quick-edit-close
+                    "
+                    data-jfa-quick-close
+                    aria-label="<?php
+                        echo esc_attr__(
+                            'Close',
+                            'family-archive'
+                        );
+                    ?>"
+                >
+                    <span
+                        class="
+                            dashicons
+                            dashicons-no-alt
+                        "
+                        aria-hidden="true"
+                    ></span>
+                </button>
+
+            </div>
+
+
+            <div class="jfa-photo-manager-quick-edit-fields">
+
+                <label class="is-wide">
+
+                    <span>
+                        <?php
+                        esc_html_e(
+                            'Title',
+                            'family-archive'
+                        );
+                        ?>
+                    </span>
+
+                    <input
+                        type="text"
+                        name="jfa_quick_title"
+                        required
+                        data-jfa-quick-title
+                    >
+
+                </label>
+
+
+                <label>
+
+                    <span>
+                        <?php
+                        esc_html_e(
+                            'Date / period',
+                            'family-archive'
+                        );
+                        ?>
+                    </span>
+
+                    <input
+                        type="text"
+                        name="jfa_quick_date"
+                        data-jfa-quick-date
+                    >
+
+                </label>
+
+
+                <label>
+
+                    <span>
+                        <?php
+                        esc_html_e(
+                            'Place',
+                            'family-archive'
+                        );
+                        ?>
+                    </span>
+
+                    <input
+                        type="text"
+                        name="jfa_quick_place"
+                        data-jfa-quick-place
+                    >
+
+                </label>
+
+
+                <label>
+
+                    <span>
+                        <?php
+                        esc_html_e(
+                            'Folder',
+                            'family-archive'
+                        );
+                        ?>
+                    </span>
+
+                    <select
+                        name="jfa_quick_folder"
+                        data-jfa-quick-folder
+                    >
+
+                        <option value="0">
+                            <?php
+                            esc_html_e(
+                                'Unsorted',
+                                'family-archive'
+                            );
+                            ?>
+                        </option>
+
+                        <?php
+                        jfa_photo_manager_folder_options(
+                            $folders
+                        );
+                        ?>
+
+                    </select>
+
+                </label>
+
+
+                <label class="is-wide">
+
+                    <span>
+                        <?php
+                        esc_html_e(
+                            'People',
+                            'family-archive'
+                        );
+                        ?>
+                    </span>
+
+                    <select
+                        name="jfa_quick_people[]"
+                        multiple
+                        size="7"
+                        data-jfa-quick-people
+                    >
+
+                        <?php foreach (
+                            $people
+                            as $person
+                        ) : ?>
+
+                            <option
+                                value="<?php
+                                    echo esc_attr(
+                                        $person[
+                                            'id'
+                                        ]
+                                    );
+                                ?>"
+                            >
+                                <?php
+                                echo esc_html(
+                                    $person[
+                                        'name'
+                                    ]
+                                );
+                                ?>
+                            </option>
+
+                        <?php endforeach; ?>
+
+                    </select>
+
+                    <small>
+                        <?php
+                        esc_html_e(
+                            'Hold Ctrl or Command to select more than one person.',
+                            'family-archive'
+                        );
+                        ?>
+                    </small>
+
+                </label>
+
+            </div>
+
+
+            <div class="jfa-photo-manager-quick-edit-actions">
+
+                <button
+                    type="button"
+                    class="button"
+                    data-jfa-quick-cancel
+                >
+                    <?php
+                    esc_html_e(
+                        'Cancel',
+                        'family-archive'
+                    );
+                    ?>
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="button button-primary"
+                >
+                    <?php
+                    esc_html_e(
+                        'Save changes',
+                        'family-archive'
+                    );
+                    ?>
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+    <?php
+}
+
+
+/**
  * Grid-kort.
  */
 function jfa_photo_manager_grid_item(
@@ -2439,6 +3092,13 @@ function jfa_photo_manager_grid_item(
 
 
             <div class="jfa-photo-manager-actions">
+
+                <?php
+                jfa_photo_manager_quick_edit_button(
+                    $item
+                );
+                ?>
+
 
                 <?php if (
                     $item[
@@ -2709,6 +3369,15 @@ function jfa_photo_manager_list(
 
 
                                 <div class="jfa-photo-manager-row-actions">
+
+                                    <?php
+                                    jfa_photo_manager_quick_edit_button(
+                                        $item
+                                    );
+                                    ?>
+
+                                    <span aria-hidden="true"> | </span>
+
 
                                     <?php if (
                                         $item[
@@ -3038,6 +3707,95 @@ function jfa_photo_manager_folder_notice() {
 
 
 /**
+ * Notice efter snabbredigering.
+ */
+function jfa_photo_manager_quick_edit_notice() {
+
+    $notice =
+        isset(
+            $_GET[
+                'jfa_quick_notice'
+            ]
+        )
+            ? sanitize_key(
+                wp_unslash(
+                    $_GET[
+                        'jfa_quick_notice'
+                    ]
+                )
+            )
+            : '';
+
+
+    if (
+        $notice === ''
+    ) {
+        return;
+    }
+
+
+    $message = '';
+    $class = 'notice-success';
+
+
+    if (
+        $notice === 'updated'
+    ) {
+
+        $message =
+            __(
+                'The photograph was updated.',
+                'family-archive'
+            );
+
+    } elseif (
+        $notice === 'missing-title'
+    ) {
+
+        $message =
+            __(
+                'Enter a title for the photograph.',
+                'family-archive'
+            );
+
+        $class =
+            'notice-error';
+
+    } elseif (
+        $notice === 'error'
+    ) {
+
+        $message =
+            __(
+                'The photograph could not be updated.',
+                'family-archive'
+            );
+
+        $class =
+            'notice-error';
+    }
+
+
+    if (
+        $message === ''
+    ) {
+        return;
+    }
+
+
+    printf(
+        '<div class="notice %1$s inline"><p>%2$s</p></div>',
+        esc_attr(
+            $class
+        ),
+        esc_html(
+            $message
+        )
+    );
+}
+
+
+/**
  * Rendera Photo Manager.
  */
 function jfa_photo_manager_admin_page() {
@@ -3161,6 +3919,7 @@ function jfa_photo_manager_admin_page() {
 
         <?php
         jfa_photo_manager_folder_notice();
+        jfa_photo_manager_quick_edit_notice();
         ?>
 
 
@@ -3931,6 +4690,15 @@ function jfa_photo_manager_admin_page() {
             </main>
 
         </div>
+
+
+        <?php
+        jfa_photo_manager_quick_edit_dialog(
+            $people,
+            $folders,
+            $filters
+        );
+        ?>
 
     </div>
     <?php
