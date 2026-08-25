@@ -105,6 +105,9 @@ function jfa_photo_ingest_admin_assets(
 
             'uploading' =>
                 __(
+                    /*
+                     * translators: 1: current photograph number, 2: total number of photographs.
+                     */
                     'Uploading photograph %1$s of %2$s…',
                     'family-archive'
                 ),
