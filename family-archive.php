@@ -69,6 +69,7 @@ require_once __DIR__ . '/includes/albums.php';
 require_once __DIR__ . '/includes/album-overview.php';
 require_once __DIR__ . '/includes/photo-overview.php';
 require_once __DIR__ . '/includes/photo-manager-admin.php';
+require_once __DIR__ . '/includes/photo-ingest-admin.php';
 require_once __DIR__ . '/includes/access.php';
 require_once __DIR__ . '/includes/review.php';
 require_once __DIR__ . '/includes/photo-identifications.php';

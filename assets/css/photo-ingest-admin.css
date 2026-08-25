@@ -1,0 +1,93 @@
+.jfa-photo-ingest {
+    max-width: 920px;
+}
+
+.jfa-photo-ingest-panel {
+    margin-top: 20px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 6px;
+}
+
+.jfa-photo-ingest-files {
+    display: grid;
+    gap: 7px;
+    padding: 18px;
+    border: 2px dashed #c3c4c7;
+    border-radius: 6px;
+    background: #f6f7f7;
+}
+
+.jfa-photo-ingest-files > span,
+.jfa-photo-ingest-fields label > span {
+    font-weight: 600;
+}
+
+.jfa-photo-ingest-files input {
+    max-width: 100%;
+}
+
+.jfa-photo-ingest-files small,
+.jfa-photo-ingest .description {
+    color: #646970;
+}
+
+.jfa-photo-ingest-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.jfa-photo-ingest-fields label {
+    display: grid;
+    gap: 6px;
+}
+
+.jfa-photo-ingest-fields .is-wide {
+    grid-column: 1 / -1;
+}
+
+.jfa-photo-ingest-fields input,
+.jfa-photo-ingest-fields select {
+    width: 100%;
+}
+
+.jfa-photo-ingest-actions {
+    margin-top: 16px;
+}
+
+.jfa-photo-ingest-progress {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 6px;
+}
+
+.jfa-photo-ingest-progress progress {
+    width: 100%;
+    height: 18px;
+}
+
+.jfa-photo-ingest-progress ul {
+    max-height: 280px;
+    overflow: auto;
+    margin: 12px 0 0;
+    padding-left: 22px;
+}
+
+.jfa-photo-ingest-progress li.is-error {
+    color: #b32d2e;
+}
+
+@media (max-width: 782px) {
+    .jfa-photo-ingest-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .jfa-photo-ingest-fields .is-wide {
+        grid-column: auto;
+    }
+}

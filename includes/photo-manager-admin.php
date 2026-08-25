@@ -4584,14 +4584,14 @@ function jfa_photo_manager_admin_page() {
                     href="<?php
                         echo esc_url(
                             admin_url(
-                                'post-new.php?post_type=jfa_photo'
+                                'admin.php?page=jfa-photo-ingest'
                             )
                         );
                     ?>"
                 >
                     <?php
                     esc_html_e(
-                        'Add photo',
+                        'Add photographs',
                         'family-archive'
                     );
                     ?>

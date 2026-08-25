@@ -9,16 +9,16 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-24T18:52:18+00:00\n"
+"POT-Creation-Date: 2026-08-25T18:01:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: family-archive\n"
 
 #. Plugin Name of the plugin
 #: family-archive.php
-#: family-archive.php:100
-#: family-archive.php:104
-#: family-archive.php:161
+#: family-archive.php:101
+#: family-archive.php:105
+#: family-archive.php:162
 #: includes/navigation.php:259
 msgid "Family Archive"
 msgstr ""
@@ -43,30 +43,30 @@ msgstr ""
 msgid "https://codeberg.org/Jimmi"
 msgstr ""
 
-#: family-archive.php:174
+#: family-archive.php:175
 msgid "Genealogy engine:"
 msgstr ""
 
-#: family-archive.php:187
+#: family-archive.php:188
 msgid "Available"
 msgstr ""
 
-#: family-archive.php:196
+#: family-archive.php:197
 #: includes/photo-identifications.php:340
 msgid "Not available"
 msgstr ""
 
-#: family-archive.php:209
+#: family-archive.php:210
 msgid "The native genealogy engine is not available."
 msgstr ""
 
 #. translators: 1: current image number, 2: total number of images.
-#: family-archive.php:524
+#: family-archive.php:525
 #, php-format
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: family-archive.php:530
+#: family-archive.php:531
 #: templates/photo-overview.php:423
 msgid "People:"
 msgstr ""
@@ -363,6 +363,7 @@ msgstr ""
 #: includes/albums.php:204
 #: includes/archive.php:220
 #: includes/contributions-admin.php:938
+#: includes/photo-ingest-admin.php:1126
 #: includes/photos.php:176
 msgid "Source / provenance"
 msgstr ""
@@ -408,6 +409,8 @@ msgid "You can select multiple images at once. Drag the images to change their o
 msgstr ""
 
 #: includes/albums.php:708
+#: includes/photo-ingest-admin.php:257
+#: includes/photo-ingest-admin.php:536
 #: includes/photo-manager-admin.php:577
 msgid "The album could not be found."
 msgstr ""
@@ -2309,6 +2312,7 @@ msgid "The photo folder could not be found."
 msgstr ""
 
 #: includes/photo-folders.php:239
+#: includes/photo-ingest-admin.php:1044
 msgid "Archive folder"
 msgstr ""
 
@@ -2317,6 +2321,7 @@ msgid "Folders organize the archive for administrators. They do not change album
 msgstr ""
 
 #: includes/photo-folders.php:306
+#: includes/photo-ingest-admin.php:1055
 #: includes/photo-manager-admin.php:2576
 #: includes/photo-manager-admin.php:2976
 #: includes/photo-manager-admin.php:3360
@@ -2479,6 +2484,107 @@ msgstr ""
 msgid "Submit identification suggestion"
 msgstr ""
 
+#: includes/photo-ingest-admin.php:15
+#: includes/photo-ingest-admin.php:19
+#: includes/photo-ingest-admin.php:982
+#: includes/photo-manager-admin.php:4593
+msgid "Add photographs"
+msgstr ""
+
+#: includes/photo-ingest-admin.php:107
+#, php-format
+msgid "Uploading photograph %1$s of %2$s…"
+msgstr ""
+
+#: includes/photo-ingest-admin.php:113
+msgid "Import complete."
+msgstr ""
+
+#: includes/photo-ingest-admin.php:119
+msgid "Some photographs could not be imported."
+msgstr ""
+
+#: includes/photo-ingest-admin.php:125
+msgid "Upload failed."
+msgstr ""
+
+#: includes/photo-ingest-admin.php:131
+msgid "Choose at least one image file."
+msgstr ""
+
+#: includes/photo-ingest-admin.php:207
+msgid "Photograph"
+msgstr ""
+
+#: includes/photo-ingest-admin.php:345
+msgid "You do not have permission to add photographs."
+msgstr ""
+
+#: includes/photo-ingest-admin.php:376
+msgid "No image file was received."
+msgstr ""
+
+#: includes/photo-ingest-admin.php:405
+msgid "The image upload failed."
+msgstr ""
+
+#: includes/photo-ingest-admin.php:452
+msgid "This file is not an allowed image type."
+msgstr ""
+
+#: includes/photo-ingest-admin.php:496
+#: includes/photo-manager-admin.php:373
+#: includes/photo-manager-admin.php:4235
+msgid "The destination folder could not be found."
+msgstr ""
+
+#: includes/photo-ingest-admin.php:695
+msgid "The photograph was not stored in protected storage."
+msgstr ""
+
+#: includes/photo-ingest-admin.php:723
+msgid "The photograph could not be linked to its image file."
+msgstr ""
+
+#: includes/photo-ingest-admin.php:890
+#: includes/photo-manager-admin.php:4494
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/photo-ingest-admin.php:971
+msgid "Back to photographs"
+msgstr ""
+
+#: includes/photo-ingest-admin.php:992
+msgid "Import one or many image files. Every file becomes its own photograph in the archive."
+msgstr ""
+
+#: includes/photo-ingest-admin.php:1011
+msgid "Image files"
+msgstr ""
+
+#: includes/photo-ingest-admin.php:1028
+msgid "Files are uploaded one at a time in filename order, so large slide or scan batches are not limited by PHP max_file_uploads."
+msgstr ""
+
+#: includes/photo-ingest-admin.php:1077
+#: includes/photo-manager-admin.php:4812
+#: includes/settings.php:624
+msgid "Album"
+msgstr ""
+
+#: includes/photo-ingest-admin.php:1088
+msgid "Do not add to an album"
+msgstr ""
+
+#: includes/photo-ingest-admin.php:1137
+msgid "Example: Slide box after Karin Jonsson, box 4"
+msgstr ""
+
+#: includes/photo-ingest-admin.php:1159
+msgid "Import photographs"
+msgstr ""
+
 #: includes/photo-manager-admin.php:110
 #: includes/photo-manager-admin.php:5111
 msgid "Select page"
@@ -2497,11 +2603,6 @@ msgstr ""
 
 #: includes/photo-manager-admin.php:155
 msgid "You do not have permission to create photo folders."
-msgstr ""
-
-#: includes/photo-manager-admin.php:373
-#: includes/photo-manager-admin.php:4235
-msgid "The destination folder could not be found."
 msgstr ""
 
 #: includes/photo-manager-admin.php:723
@@ -2731,18 +2832,8 @@ msgstr ""
 msgid "The photograph could not be updated."
 msgstr ""
 
-#: includes/photo-manager-admin.php:4494
-msgid "You do not have permission to access this page."
-msgstr ""
-
 #: includes/photo-manager-admin.php:4567
 msgid "Manage photographs as archive items with folders, people, dates, places, and album context."
-msgstr ""
-
-#: includes/photo-manager-admin.php:4593
-#: includes/photos.php:18
-#: includes/photos.php:19
-msgid "Add photo"
 msgstr ""
 
 #: includes/photo-manager-admin.php:4662
@@ -2765,11 +2856,6 @@ msgstr ""
 
 #: includes/photo-manager-admin.php:4800
 msgid "Example: 1940"
-msgstr ""
-
-#: includes/photo-manager-admin.php:4812
-#: includes/settings.php:624
-msgid "Album"
 msgstr ""
 
 #: includes/photo-manager-admin.php:4852
@@ -2873,6 +2959,11 @@ msgstr ""
 
 #: includes/photo-model.php:323
 msgid "The image could not be linked to the photograph."
+msgstr ""
+
+#: includes/photos.php:18
+#: includes/photos.php:19
+msgid "Add photo"
 msgstr ""
 
 #: includes/photos.php:20
