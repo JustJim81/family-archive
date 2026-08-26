@@ -437,7 +437,7 @@ $image_count =
                             );
 
                         $people_ids =
-                            jfa_filter_active_person_post_ids(
+                            jfa_filter_published_person_post_ids(
                                 $people_ids
                             );
 

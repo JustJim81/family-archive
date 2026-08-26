@@ -356,7 +356,7 @@ $people = get_posts(
                 }
 
                 $archive_people =
-                    jfa_filter_active_person_post_ids(
+                    jfa_filter_published_person_post_ids(
                         $archive_people
                     );
 
