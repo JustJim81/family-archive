@@ -1867,46 +1867,65 @@ function jfa_handle_contribution_admin_action() {
         }
 
 
-        update_post_meta(
-            $target_id,
-            '_jfa_archive_date',
-            $date
-        );
-
-        update_post_meta(
-            $target_id,
-            '_jfa_archive_place',
-            $place
-        );
-
-        update_post_meta(
-            $target_id,
-            '_jfa_archive_source',
-            $source
-        );
-
-        update_post_meta(
-            $target_id,
-            '_jfa_archive_people',
-            $people
-        );
-
-        update_post_meta(
-            $target_id,
-            '_jfa_archive_files',
-            $files
-        );
+        $meta_result =
+            jfa_update_archive_meta(
+                $target_id,
+                array(
+                    'date'   => $date,
+                    'place'  => $place,
+                    'source' => $source,
+                    'people' => $people,
+                )
+            );
 
 
-        foreach (
-            $files
-            as $attachment_id
+        if (
+            is_wp_error(
+                $meta_result
+            )
         ) {
 
-            wp_update_post(
+            wp_delete_post(
+                $target_id,
+                true
+            );
+
+            wp_die(
+                esc_html(
+                    $meta_result->
+                        get_error_message()
+                )
+            );
+        }
+
+
+        $files_result =
+            jfa_update_archive_files(
+                $target_id,
+                $files,
+                array(),
                 array(
-                    'ID'          => $attachment_id,
-                    'post_parent' => $target_id,
+                    $target_id,
+                    $contribution_id,
+                )
+            );
+
+
+        if (
+            is_wp_error(
+                $files_result
+            )
+        ) {
+
+            wp_delete_post(
+                $target_id,
+                true
+            );
+
+            wp_die(
+                esc_html(
+                    $files_result->
+                        get_error_message()
                 )
             );
         }

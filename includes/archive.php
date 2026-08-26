@@ -333,6 +333,368 @@ function jfa_get_archive_file_captions( $post_id ) {
 
 
 /**
+ * Uppdatera kanonisk metadata för ett arkivobjekt.
+ *
+ * Endast nycklar som uttryckligen skickas in ändras.
+ *
+ * @param int   $post_id Arkivobjektets post-ID.
+ * @param array $data    date, place, source och/eller people.
+ * @return true|WP_Error
+ */
+function jfa_update_archive_meta(
+    $post_id,
+    $data
+) {
+
+    $post_id = absint(
+        $post_id
+    );
+
+    if (
+        ! $post_id
+        || get_post_type(
+            $post_id
+        ) !== 'jfa_archive'
+    ) {
+        return new WP_Error(
+            'jfa_archive_invalid',
+            __(
+                'The archive item could not be found.',
+                'family-archive'
+            )
+        );
+    }
+
+    if ( ! is_array( $data ) ) {
+        return new WP_Error(
+            'jfa_archive_invalid_meta',
+            __(
+                'The archive information is invalid.',
+                'family-archive'
+            )
+        );
+    }
+
+    $text_fields = array(
+        'date'   => '_jfa_archive_date',
+        'place'  => '_jfa_archive_place',
+        'source' => '_jfa_archive_source',
+    );
+
+    foreach (
+        $text_fields
+        as $key => $meta_key
+    ) {
+
+        if (
+            ! array_key_exists(
+                $key,
+                $data
+            )
+        ) {
+            continue;
+        }
+
+        update_post_meta(
+            $post_id,
+            $meta_key,
+            sanitize_text_field(
+                (string) $data[ $key ]
+            )
+        );
+    }
+
+    if (
+        array_key_exists(
+            'people',
+            $data
+        )
+    ) {
+
+        $people = array_values(
+            array_unique(
+                array_filter(
+                    array_map(
+                        'absint',
+                        (array) $data['people']
+                    )
+                )
+            )
+        );
+
+        update_post_meta(
+            $post_id,
+            '_jfa_archive_people',
+            $people
+        );
+    }
+
+    return true;
+}
+
+
+/**
+ * Uppdatera arkivobjektets kanoniska filsekvens.
+ *
+ * Normal användning tillåter bara attachments som redan
+ * ägs av arkivobjektet. Kontrollerade flöden kan uttryckligen
+ * tillåta andra parent-ID:n, exempelvis vid publicering av
+ * ett granskat bidrag.
+ *
+ * Att ta bort en fil ur sekvensen raderar inte attachmentet.
+ *
+ * @param int        $post_id            Arkivobjektets ID.
+ * @param array      $attachment_ids     Ordnad filsekvens.
+ * @param array      $captions           Beskrivningar per attachment.
+ * @param array|null $allowed_parent_ids Parent-ID:n som får överföras.
+ * @return true|WP_Error
+ */
+function jfa_update_archive_files(
+    $post_id,
+    $attachment_ids,
+    $captions = array(),
+    $allowed_parent_ids = null
+) {
+
+    $post_id = absint(
+        $post_id
+    );
+
+    if (
+        ! $post_id
+        || get_post_type(
+            $post_id
+        ) !== 'jfa_archive'
+    ) {
+        return new WP_Error(
+            'jfa_archive_invalid',
+            __(
+                'The archive item could not be found.',
+                'family-archive'
+            )
+        );
+    }
+
+    $attachment_ids = array_values(
+        array_unique(
+            array_filter(
+                array_map(
+                    'absint',
+                    (array) $attachment_ids
+                )
+            )
+        )
+    );
+
+    if ( ! is_array( $captions ) ) {
+        $captions = array();
+    }
+
+    if ( $allowed_parent_ids === null ) {
+        $allowed_parent_ids = array(
+            $post_id,
+        );
+    }
+
+    $allowed_parent_ids = array_values(
+        array_unique(
+            array_filter(
+                array_map(
+                    'absint',
+                    (array) $allowed_parent_ids
+                )
+            )
+        )
+    );
+
+    if (
+        ! in_array(
+            $post_id,
+            $allowed_parent_ids,
+            true
+        )
+    ) {
+        $allowed_parent_ids[] = $post_id;
+    }
+
+    $original_parents = array();
+    $normalized_captions = array();
+
+    /*
+     * Validera hela operationen innan något ändras.
+     */
+    foreach (
+        $attachment_ids
+        as $attachment_id
+    ) {
+
+        $attachment = get_post(
+            $attachment_id
+        );
+
+        if (
+            ! $attachment
+            || $attachment->post_type !== 'attachment'
+        ) {
+            return new WP_Error(
+                'jfa_archive_invalid_attachment',
+                __(
+                    'One of the document files could not be found.',
+                    'family-archive'
+                )
+            );
+        }
+
+        $parent_id = absint(
+            $attachment->post_parent
+        );
+
+        if (
+            ! in_array(
+                $parent_id,
+                $allowed_parent_ids,
+                true
+            )
+        ) {
+            return new WP_Error(
+                'jfa_archive_foreign_attachment',
+                __(
+                    'One of the document files belongs to another archive object.',
+                    'family-archive'
+                )
+            );
+        }
+
+        if (
+            function_exists(
+                'jfa_attachment_is_private'
+            )
+            && ! jfa_attachment_is_private(
+                $attachment_id
+            )
+        ) {
+            return new WP_Error(
+                'jfa_archive_attachment_not_private',
+                __(
+                    'One of the document files is not stored in protected storage.',
+                    'family-archive'
+                )
+            );
+        }
+
+        $original_parents[
+            $attachment_id
+        ] = $parent_id;
+
+        if (
+            isset(
+                $captions[
+                    $attachment_id
+                ]
+            )
+        ) {
+
+            $caption = sanitize_text_field(
+                (string) $captions[
+                    $attachment_id
+                ]
+            );
+
+            if ( $caption !== '' ) {
+                $normalized_captions[
+                    $attachment_id
+                ] = $caption;
+            }
+        }
+    }
+
+    /*
+     * Flytta bara attachments från parent-ID:n som
+     * anroparen uttryckligen har godkänt.
+     */
+    $moved = array();
+
+    foreach (
+        $attachment_ids
+        as $attachment_id
+    ) {
+
+        if (
+            $original_parents[
+                $attachment_id
+            ] === $post_id
+        ) {
+            continue;
+        }
+
+        $result = wp_update_post(
+            array(
+                'ID'          => $attachment_id,
+                'post_parent' => $post_id,
+            ),
+            true
+        );
+
+        if (
+            is_wp_error(
+                $result
+            )
+            || ! $result
+        ) {
+
+            foreach (
+                array_reverse(
+                    $moved
+                )
+                as $moved_id
+            ) {
+
+                wp_update_post(
+                    array(
+                        'ID' =>
+                            $moved_id,
+
+                        'post_parent' =>
+                            $original_parents[
+                                $moved_id
+                            ],
+                    )
+                );
+            }
+
+            return is_wp_error(
+                $result
+            )
+                ? $result
+                : new WP_Error(
+                    'jfa_archive_attachment_transfer_failed',
+                    __(
+                        'A document file could not be moved to the archive item.',
+                        'family-archive'
+                    )
+                );
+        }
+
+        $moved[] = $attachment_id;
+    }
+
+    update_post_meta(
+        $post_id,
+        '_jfa_archive_files',
+        $attachment_ids
+    );
+
+    update_post_meta(
+        $post_id,
+        '_jfa_archive_file_captions',
+        $normalized_captions
+    );
+
+    return true;
+}
+
+
+/**
  * Rendera en filrad i admin.
  */
 function jfa_archive_render_file_item(
@@ -650,60 +1012,55 @@ function jfa_save_archive_meta( $post_id ) {
         return;
     }
 
-    if ( isset( $_POST['jfa_archive_date'] ) ) {
-
-        update_post_meta(
-            $post_id,
-            '_jfa_archive_date',
-            sanitize_text_field(
-                wp_unslash(
-                    $_POST['jfa_archive_date']
-                )
+    $data = array(
+        'people' =>
+            isset(
+                $_POST['jfa_archive_people']
             )
-        );
-    }
-
-    if ( isset( $_POST['jfa_archive_place'] ) ) {
-
-        update_post_meta(
-            $post_id,
-            '_jfa_archive_place',
-            sanitize_text_field(
-                wp_unslash(
-                    $_POST['jfa_archive_place']
+                ? (array) wp_unslash(
+                    $_POST[
+                        'jfa_archive_people'
+                    ]
                 )
-            )
-        );
-    }
+                : array(),
+    );
 
-    if ( isset( $_POST['jfa_archive_source'] ) ) {
-
-        update_post_meta(
-            $post_id,
-            '_jfa_archive_source',
-            sanitize_text_field(
-                wp_unslash(
-                    $_POST['jfa_archive_source']
-                )
-            )
-        );
-    }
-
-    $people = isset(
-        $_POST['jfa_archive_people']
-    )
-        ? array_map(
-            'absint',
-            (array) $_POST['jfa_archive_people']
+    if (
+        isset(
+            $_POST['jfa_archive_date']
         )
-        : array();
+    ) {
+        $data['date'] =
+            wp_unslash(
+                $_POST['jfa_archive_date']
+            );
+    }
 
-    update_post_meta(
+    if (
+        isset(
+            $_POST['jfa_archive_place']
+        )
+    ) {
+        $data['place'] =
+            wp_unslash(
+                $_POST['jfa_archive_place']
+            );
+    }
+
+    if (
+        isset(
+            $_POST['jfa_archive_source']
+        )
+    ) {
+        $data['source'] =
+            wp_unslash(
+                $_POST['jfa_archive_source']
+            );
+    }
+
+    jfa_update_archive_meta(
         $post_id,
-        '_jfa_archive_people',
-        array_values(
-            array_unique( $people )
-        )
+        $data
     );
 }
 
@@ -752,62 +1109,31 @@ function jfa_save_archive_files( $post_id ) {
         return;
     }
 
-    $ids = isset(
-        $_POST['jfa_archive_files']
-    )
-        ? array_map(
-            'absint',
-            (array) $_POST['jfa_archive_files']
+    $ids =
+        isset(
+            $_POST['jfa_archive_files']
         )
-        : array();
-
-    $ids = array_values(
-        array_unique(
-            array_filter( $ids )
-        )
-    );
-
-    update_post_meta(
-        $post_id,
-        '_jfa_archive_files',
-        $ids
-    );
-
-    $raw_captions = isset(
-        $_POST['jfa_archive_file_captions']
-    )
-        ? (array) wp_unslash(
-            $_POST['jfa_archive_file_captions']
-        )
-        : array();
-
-    $captions = array();
-
-    foreach ( $ids as $attachment_id ) {
-
-        if (
-            ! isset(
-                $raw_captions[ $attachment_id ]
+            ? (array) wp_unslash(
+                $_POST['jfa_archive_files']
             )
-        ) {
-            continue;
-        }
+            : array();
 
-        $caption = sanitize_text_field(
-            $raw_captions[ $attachment_id ]
-        );
+    $captions =
+        isset(
+            $_POST[
+                'jfa_archive_file_captions'
+            ]
+        )
+            ? (array) wp_unslash(
+                $_POST[
+                    'jfa_archive_file_captions'
+                ]
+            )
+            : array();
 
-        if ( $caption === '' ) {
-            continue;
-        }
-
-        $captions[ $attachment_id ] =
-            $caption;
-    }
-
-    update_post_meta(
+    jfa_update_archive_files(
         $post_id,
-        '_jfa_archive_file_captions',
+        $ids,
         $captions
     );
 }
