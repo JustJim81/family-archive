@@ -320,7 +320,7 @@ function jfa_material_admin_page() {
             'family-archive'
         ),
         admin_url(
-            'edit.php?post_type=jfa_archive'
+            'admin.php?page=jfa-document-manager'
         )
     );
 

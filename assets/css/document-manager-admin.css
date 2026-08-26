@@ -1,0 +1,159 @@
+.jfa-document-manager {
+    max-width: 1500px;
+}
+
+.jfa-document-manager-header {
+    align-items: flex-start;
+    display: flex;
+    gap: 24px;
+    justify-content: space-between;
+    margin: 20px 0 18px;
+}
+
+.jfa-document-manager-header h1 {
+    margin-bottom: 4px;
+}
+
+.jfa-document-manager-header p {
+    color: #646970;
+    font-size: 14px;
+    margin: 0;
+    max-width: 760px;
+}
+
+.jfa-document-manager-header-actions {
+    flex: 0 0 auto;
+    padding-top: 6px;
+}
+
+.jfa-document-manager-filters {
+    align-items: end;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 14px;
+}
+
+.jfa-document-manager-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.jfa-document-manager-filters label > span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.jfa-document-manager-filters input,
+.jfa-document-manager-filters select {
+    min-width: 150px;
+}
+
+.jfa-document-manager-filters input[type="search"] {
+    min-width: 240px;
+}
+
+.jfa-document-manager-filter-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.jfa-document-manager-summary {
+    color: #646970;
+    margin: 10px 0;
+}
+
+.jfa-document-manager-table-wrap {
+    overflow-x: auto;
+}
+
+.jfa-document-manager-table {
+    min-width: 1050px;
+}
+
+.jfa-document-manager-table th {
+    white-space: nowrap;
+}
+
+.jfa-document-manager-table td {
+    vertical-align: top;
+}
+
+.jfa-document-manager-title {
+    min-width: 230px;
+}
+
+.jfa-document-manager-source {
+    color: #646970;
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: 7px;
+}
+
+.jfa-document-integrity {
+    border-radius: 999px;
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 5px 8px;
+    white-space: nowrap;
+}
+
+.jfa-document-integrity-ok {
+    background: #edfaef;
+    color: #116329;
+}
+
+.jfa-document-integrity-review {
+    background: #fcf0f1;
+    color: #8a2424;
+}
+
+.jfa-document-integrity-issues {
+    margin: 7px 0 0 18px;
+}
+
+.jfa-document-integrity-issues li {
+    color: #8a2424;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.jfa-document-manager-pagination {
+    float: right;
+}
+
+@media screen and (max-width: 782px) {
+    .jfa-document-manager-header {
+        display: block;
+    }
+
+    .jfa-document-manager-header-actions {
+        margin-top: 12px;
+    }
+
+    .jfa-document-manager-filters {
+        align-items: stretch;
+        display: block;
+    }
+
+    .jfa-document-manager-filters label {
+        margin-bottom: 12px;
+    }
+
+    .jfa-document-manager-filters input,
+    .jfa-document-manager-filters select,
+    .jfa-document-manager-filters input[type="search"] {
+        max-width: none;
+        width: 100%;
+    }
+
+    .jfa-document-manager-filter-actions {
+        margin-top: 4px;
+    }
+}

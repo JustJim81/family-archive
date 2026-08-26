@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Family Archive 0.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/family-archive\n"
-"POT-Creation-Date: 2026-08-26T17:23:34+00:00\n"
+"POT-Creation-Date: 2026-08-26T17:46:23+00:00\n"
 "PO-Revision-Date: 2026-08-23 19:31+0200\n"
 "Last-Translator: Jimmi\n"
 "Language-Team: Swedish\n"
@@ -15,8 +15,8 @@ msgstr ""
 "X-Domain: family-archive\n"
 
 #. Plugin Name of the plugin
-#: family-archive.php family-archive.php:101 family-archive.php:105
-#: family-archive.php:162 includes/navigation.php:259
+#: family-archive.php family-archive.php:102 family-archive.php:106
+#: family-archive.php:163 includes/navigation.php:259
 msgid "Family Archive"
 msgstr "Family Archive"
 
@@ -44,29 +44,29 @@ msgstr "Jimmi"
 msgid "https://codeberg.org/Jimmi"
 msgstr "https://codeberg.org/Jimmi"
 
-#: family-archive.php:175
+#: family-archive.php:176
 msgid "Genealogy engine:"
 msgstr "Släktforskningsmotor:"
 
-#: family-archive.php:188
+#: family-archive.php:189
 msgid "Available"
 msgstr "Tillgänglig"
 
-#: family-archive.php:197 includes/photo-identifications.php:340
+#: family-archive.php:198 includes/photo-identifications.php:340
 msgid "Not available"
 msgstr "Inte tillgängligt"
 
-#: family-archive.php:210
+#: family-archive.php:211
 msgid "The native genealogy engine is not available."
 msgstr "Den inbyggda släktforskningsmotorn är inte tillgänglig."
 
 #. translators: 1: current image number, 2: total number of images.
-#: family-archive.php:525
+#: family-archive.php:526
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d av %2$d"
 
-#: family-archive.php:531 templates/photo-overview.php:423
+#: family-archive.php:532 templates/photo-overview.php:423
 msgid "People:"
 msgstr "Personer:"
 
@@ -154,7 +154,9 @@ msgstr "Fotoalbum"
 msgid "Manage albums and the photographs they contain."
 msgstr "Hantera album och fotografierna de innehåller."
 
-#: includes/admin-navigation.php:314 includes/settings.php:591
+#: includes/admin-navigation.php:314 includes/document-manager-admin.php:18
+#: includes/document-manager-admin.php:22
+#: includes/document-manager-admin.php:824 includes/settings.php:591
 msgid "Documents"
 msgstr "Dokument"
 
@@ -167,10 +169,11 @@ msgid "Manage people, relationships, and genealogical data."
 msgstr "Hantera personer, relationer och genealogiska uppgifter."
 
 #: includes/admin-navigation.php:359 includes/contributions-admin.php:1031
-#: includes/navigation.php:266 includes/persons.php:14
-#: includes/photo-manager-admin.php:2947 includes/photo-manager-admin.php:3382
-#: includes/photo-manager-admin.php:3788 includes/settings.php:573
-#: templates/family-archive.php:734 templates/person-overview.php:59
+#: includes/document-manager-admin.php:1372 includes/navigation.php:266
+#: includes/persons.php:14 includes/photo-manager-admin.php:2947
+#: includes/photo-manager-admin.php:3382 includes/photo-manager-admin.php:3788
+#: includes/settings.php:573 templates/family-archive.php:734
+#: templates/person-overview.php:59
 msgid "People"
 msgstr "Personer"
 
@@ -304,6 +307,8 @@ msgstr "Exempel: sommaren 1965"
 
 #: includes/albums.php:172 includes/archive.php:197
 #: includes/contributions-admin.php:345 includes/contributions-admin.php:914
+#: includes/document-manager-admin.php:966
+#: includes/document-manager-admin.php:1363
 #: includes/photo-manager-admin.php:2932 includes/photo-manager-admin.php:3326
 #: includes/photo-manager-admin.php:3779 includes/photo-manager-admin.php:4752
 #: includes/photos.php:153 templates/archive-overview.php:233
@@ -432,10 +437,10 @@ msgstr "Avmarkera alla"
 msgid "Example: Karin"
 msgstr "Exempel: Karin"
 
-#: includes/albums.php:1141 includes/persons.php:18
-#: includes/photo-manager-admin.php:4692 includes/settings.php:612
-#: includes/stories-admin.php:613 templates/archive-overview.php:171
-#: templates/photo-overview.php:97
+#: includes/albums.php:1141 includes/document-manager-admin.php:912
+#: includes/persons.php:18 includes/photo-manager-admin.php:4692
+#: includes/settings.php:612 includes/stories-admin.php:613
+#: templates/archive-overview.php:171 templates/photo-overview.php:97
 msgid "Person"
 msgstr "Person"
 
@@ -545,8 +550,8 @@ msgstr "Inga arkivobjekt hittades i papperskorgen"
 msgid "Document types"
 msgstr "Dokumenttyper"
 
-#: includes/archive.php:68 includes/settings.php:636
-#: templates/archive-overview.php:114
+#: includes/archive.php:68 includes/document-manager-admin.php:1018
+#: includes/settings.php:636 templates/archive-overview.php:114
 msgid "Document type"
 msgstr "Dokumenttyp"
 
@@ -554,7 +559,8 @@ msgstr "Dokumenttyp"
 msgid "Search document types"
 msgstr "Sök dokumenttyper"
 
-#: includes/archive.php:70 templates/archive-overview.php:123
+#: includes/archive.php:70 includes/document-manager-admin.php:1031
+#: templates/archive-overview.php:123
 msgid "All document types"
 msgstr "Alla dokumenttyper"
 
@@ -678,7 +684,8 @@ msgstr "Inget inskickat material publiceras automatiskt."
 msgid "There is no submitted material."
 msgstr "Det finns inget inskickat material."
 
-#: includes/contributions-admin.php:297 includes/review-admin.php:340
+#: includes/contributions-admin.php:297
+#: includes/document-manager-admin.php:1381 includes/review-admin.php:340
 #: includes/stories-admin.php:670
 msgid "Type"
 msgstr "Typ"
@@ -716,7 +723,9 @@ msgid "Time"
 msgstr "Tid"
 
 #: includes/contributions-admin.php:405 includes/contributions-admin.php:1007
-#: includes/person-names.php:1345 includes/photo-identifications-admin.php:214
+#: includes/document-manager-admin.php:1078
+#: includes/document-manager-admin.php:1399 includes/person-names.php:1345
+#: includes/photo-identifications-admin.php:214
 #: includes/photo-manager-admin.php:3815 includes/photo-manager-admin.php:4919
 #: includes/stories-admin.php:778 includes/users-admin.php:971
 msgid "Status"
@@ -774,9 +783,10 @@ msgstr "Fotografi"
 msgid "Archive material"
 msgstr "Arkivmaterial"
 
-#: includes/contributions-admin.php:890 includes/photo-manager-admin.php:3306
-#: includes/photo-manager-admin.php:4782 templates/archive.php:174
-#: templates/photo-overview.php:165
+#: includes/contributions-admin.php:890 includes/document-manager-admin.php:990
+#: includes/document-manager-admin.php:1354
+#: includes/photo-manager-admin.php:3306 includes/photo-manager-admin.php:4782
+#: templates/archive.php:174 templates/photo-overview.php:165
 msgid "Date / period"
 msgstr "Datum / period"
 
@@ -877,8 +887,8 @@ msgstr "Sök inskickat material"
 msgid "No submitted material found"
 msgstr "Inget inskickat material hittades"
 
-#: includes/contributions.php:103 includes/settings.php:630
-#: templates/archive.php:330
+#: includes/contributions.php:103 includes/document-manager-admin.php:1336
+#: includes/settings.php:630 templates/archive.php:330
 msgid "Document"
 msgstr "Dokument"
 
@@ -900,10 +910,10 @@ msgstr "Osäker"
 msgid "Unknown"
 msgstr "Okänd"
 
-#: includes/contributions.php:156 includes/photo-manager-admin.php:2723
-#: includes/photo-manager-admin.php:4933
+#: includes/contributions.php:156 includes/document-manager-admin.php:1108
+#: includes/photo-manager-admin.php:2723 includes/photo-manager-admin.php:4933
 msgid "Published"
-msgstr "Publicerat"
+msgstr "Publicerad"
 
 #: includes/contributions.php:162 includes/photo-identifications-admin.php:110
 #: includes/stories-admin.php:107
@@ -996,6 +1006,159 @@ msgstr "Bidraget kunde inte sparas."
 #: includes/contributions.php:1031
 msgid "The file could not be uploaded."
 msgstr "Filen kunde inte laddas upp."
+
+#: includes/document-manager-admin.php:211
+msgid "Duplicate file references"
+msgstr "Dubbla filreferenser"
+
+#. translators: %d: number of owned files that are not in the document sequence.
+#: includes/document-manager-admin.php:229
+#, php-format
+msgid "%d owned file is not in the document sequence"
+msgid_plural "%d owned files are not in the document sequence"
+msgstr[0] "%d ägd fil finns inte i dokumentsekvensen"
+msgstr[1] "%d ägda filer finns inte i dokumentsekvensen"
+
+#. translators: %d: attachment ID.
+#: includes/document-manager-admin.php:256
+#, php-format
+msgid "File #%d is missing"
+msgstr "Fil #%d saknas"
+
+#. translators: %d: attachment ID.
+#: includes/document-manager-admin.php:273
+#, php-format
+msgid "File #%d belongs to another object"
+msgstr "Fil #%d tillhör ett annat objekt"
+
+#. translators: %d: attachment ID.
+#: includes/document-manager-admin.php:292
+#, php-format
+msgid "File #%d is not stored privately"
+msgstr "Fil #%d är inte lagrad privat"
+
+#: includes/document-manager-admin.php:710 includes/photo-ingest-admin.php:893
+#: includes/photo-manager-admin.php:4494
+msgid "You do not have permission to access this page."
+msgstr "Du har inte behörighet att öppna den här sidan."
+
+#: includes/document-manager-admin.php:833
+msgid ""
+"Manage documents and other archive material, their metadata, document parts, "
+"and archive integrity."
+msgstr "Hantera dokument och annat arkivmaterial, deras metadata, dokumentdelar och arkivintegritet."
+
+#: includes/document-manager-admin.php:855
+msgid "Add document"
+msgstr "Lägg till dokument"
+
+#: includes/document-manager-admin.php:882
+#: includes/photo-manager-admin.php:4662 templates/archive-overview.php:93
+#: templates/person-overview.php:126 templates/photo-overview.php:76
+msgid "Search"
+msgstr "Sök"
+
+#: includes/document-manager-admin.php:898
+msgid "Title, description, source…"
+msgstr "Titel, beskrivning, källa…"
+
+#: includes/document-manager-admin.php:923
+#: includes/photo-manager-admin.php:4703 templates/archive-overview.php:180
+#: templates/person.php:829 templates/photo-overview.php:106
+msgid "All people"
+msgstr "Alla personer"
+
+#: includes/document-manager-admin.php:1097
+msgid "All statuses"
+msgstr "Alla statusar"
+
+#: includes/document-manager-admin.php:1114
+#: includes/photo-manager-admin.php:2729 includes/photo-manager-admin.php:4939
+msgid "Draft"
+msgstr "Utkast"
+
+#: includes/document-manager-admin.php:1120
+msgid "Pending review"
+msgstr "Väntar på granskning"
+
+#: includes/document-manager-admin.php:1126
+#: includes/photo-manager-admin.php:2741 includes/photo-manager-admin.php:4951
+msgid "Private"
+msgstr "Privat"
+
+#: includes/document-manager-admin.php:1132
+#: includes/photo-manager-admin.php:2747 includes/photo-manager-admin.php:4957
+msgid "Trash"
+msgstr "Papperskorg"
+
+#: includes/document-manager-admin.php:1177
+#: includes/document-manager-admin.php:1390
+msgid "Integrity"
+msgstr "Integritet"
+
+#: includes/document-manager-admin.php:1198
+msgid "All"
+msgstr "Alla"
+
+#: includes/document-manager-admin.php:1215
+#: includes/document-manager-admin.php:1705
+msgid "OK"
+msgstr "OK"
+
+#: includes/document-manager-admin.php:1232
+#: includes/document-manager-admin.php:1721
+msgid "Needs review"
+msgstr "Behöver granskas"
+
+#: includes/document-manager-admin.php:1251
+#: includes/photo-manager-admin.php:5009 templates/archive-overview.php:257
+#: templates/photo-overview.php:189
+msgid "Filter"
+msgstr "Filtrera"
+
+#: includes/document-manager-admin.php:1269
+#: includes/photo-manager-admin.php:5026
+msgid "Reset"
+msgstr "Återställ"
+
+#. translators: %d: number of documents matching the current filters.
+#: includes/document-manager-admin.php:1287
+#, php-format
+msgid "%d document"
+msgid_plural "%d documents"
+msgstr[0] "%d dokument"
+msgstr[1] "%d dokument"
+
+#: includes/document-manager-admin.php:1309
+msgid "No documents match the current filters."
+msgstr "Inga dokument matchar de aktuella filtren."
+
+#: includes/document-manager-admin.php:1345
+msgid "Parts"
+msgstr "Delar"
+
+#. translators: %d: archive item ID.
+#: includes/document-manager-admin.php:1514
+#, php-format
+msgid "Archive item #%d"
+msgstr "Arkivobjekt #%d"
+
+#: includes/document-manager-admin.php:1541
+#: includes/photo-manager-admin.php:3678 includes/photo-manager-admin.php:3953
+msgid "Edit"
+msgstr "Redigera"
+
+#: includes/document-manager-admin.php:1567
+#: includes/photo-manager-admin.php:3711 includes/photo-manager-admin.php:3984
+#: templates/tree.php:155
+msgid "View"
+msgstr "Visa"
+
+#. translators: %s: document source or provenance.
+#: includes/document-manager-admin.php:1591
+#, php-format
+msgid "Source: %s"
+msgstr "Källa: %s"
 
 #: includes/events.php:211 includes/events.php:373
 msgid "Invalid genealogy import source."
@@ -2519,10 +2682,6 @@ msgstr "Fotografiet sparades inte i skyddad lagring."
 msgid "The photograph could not be linked to its image file."
 msgstr "Fotografiet kunde inte kopplas till sin bildfil."
 
-#: includes/photo-ingest-admin.php:893 includes/photo-manager-admin.php:4494
-msgid "You do not have permission to access this page."
-msgstr "Du har inte behörighet att öppna den här sidan."
-
 #: includes/photo-ingest-admin.php:974
 msgid "Back to photographs"
 msgstr "Tillbaka till fotografier"
@@ -2624,18 +2783,6 @@ msgstr "Ingen överordnad mapp"
 msgid "Create folder"
 msgstr "Skapa mapp"
 
-#: includes/photo-manager-admin.php:2729 includes/photo-manager-admin.php:4939
-msgid "Draft"
-msgstr "Utkast"
-
-#: includes/photo-manager-admin.php:2741 includes/photo-manager-admin.php:4951
-msgid "Private"
-msgstr "Privat"
-
-#: includes/photo-manager-admin.php:2747 includes/photo-manager-admin.php:4957
-msgid "Trash"
-msgstr "Papperskorg"
-
 #. translators: %s: number of albums containing the photograph.
 #: includes/photo-manager-admin.php:2824
 #, php-format
@@ -2709,15 +2856,6 @@ msgstr "Markera fotografi"
 #, php-format
 msgid "Select %s"
 msgstr "Markera %s"
-
-#: includes/photo-manager-admin.php:3678 includes/photo-manager-admin.php:3953
-msgid "Edit"
-msgstr "Redigera"
-
-#: includes/photo-manager-admin.php:3711 includes/photo-manager-admin.php:3984
-#: templates/tree.php:155
-msgid "View"
-msgstr "Visa"
 
 #: includes/photo-manager-admin.php:4141
 msgid "The photo folder was created."
@@ -2803,19 +2941,9 @@ msgstr ""
 "Hantera fotografier som arkivobjekt med mappar, personer, datum, platser och "
 "albumsammanhang."
 
-#: includes/photo-manager-admin.php:4662 templates/archive-overview.php:93
-#: templates/person-overview.php:126 templates/photo-overview.php:76
-msgid "Search"
-msgstr "Sök"
-
 #: includes/photo-manager-admin.php:4680
 msgid "Title or description"
 msgstr "Titel eller beskrivning"
-
-#: includes/photo-manager-admin.php:4703 templates/archive-overview.php:180
-#: templates/person.php:829 templates/photo-overview.php:106
-msgid "All people"
-msgstr "Alla personer"
 
 #: includes/photo-manager-admin.php:4800
 msgid "Example: 1940"
@@ -2824,15 +2952,6 @@ msgstr "Exempel: 1940"
 #: includes/photo-manager-admin.php:4852
 msgid "In any album"
 msgstr "I något album"
-
-#: includes/photo-manager-admin.php:5009 templates/archive-overview.php:257
-#: templates/photo-overview.php:189
-msgid "Filter"
-msgstr "Filtrera"
-
-#: includes/photo-manager-admin.php:5026
-msgid "Reset"
-msgstr "Återställ"
 
 #. translators: %s: number of photos.
 #: includes/photo-manager-admin.php:5046 templates/photo-overview.php:222
