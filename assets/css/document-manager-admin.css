@@ -22,7 +22,9 @@
 }
 
 .jfa-document-manager-header-actions {
+    display: flex;
     flex: 0 0 auto;
+    gap: 8px;
     padding-top: 6px;
 }
 

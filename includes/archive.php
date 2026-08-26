@@ -333,6 +333,62 @@ function jfa_get_archive_file_captions( $post_id ) {
 
 
 /**
+ * Filtyper som får lagras som dokument-/arkivmaterial.
+ *
+ * Policyn delas av administrativ dokumentimport och
+ * släktingars bidrag så samma materialtyper accepteras.
+ */
+function jfa_archive_allowed_upload_mimes() {
+
+    return array(
+        /*
+         * Fotografier och skannade bilder.
+         */
+        'jpg|jpeg|jpe' => 'image/jpeg',
+        'png'          => 'image/png',
+        'webp'         => 'image/webp',
+        'tif|tiff'     => 'image/tiff',
+        'avif'         => 'image/avif',
+        'heic'         => 'image/heic',
+        'heif'         => 'image/heif',
+
+        /*
+         * Dokument.
+         */
+        'pdf' =>
+            'application/pdf',
+
+        'docx' =>
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+
+        'xlsx' =>
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+
+        'pptx' =>
+            'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+
+        'odt' =>
+            'application/vnd.oasis.opendocument.text',
+
+        'ods' =>
+            'application/vnd.oasis.opendocument.spreadsheet',
+
+        'odp' =>
+            'application/vnd.oasis.opendocument.presentation',
+
+        /*
+         * Rörligt arkivmaterial.
+         */
+        'mp4|m4v' =>
+            'video/mp4',
+
+        'mov|qt' =>
+            'video/quicktime',
+    );
+}
+
+
+/**
  * Uppdatera kanonisk metadata för ett arkivobjekt.
  *
  * Endast nycklar som uttryckligen skickas in ändras.

@@ -842,6 +842,24 @@ function jfa_document_manager_admin_page() {
             <div class="jfa-document-manager-header-actions">
 
                 <a
+                    class="button"
+                    href="<?php
+                        echo esc_url(
+                            admin_url(
+                                'admin.php?page=jfa-document-ingest'
+                            )
+                        );
+                    ?>"
+                >
+                    <?php
+                    esc_html_e(
+                        'Import document',
+                        'family-archive'
+                    );
+                    ?>
+                </a>
+
+                <a
                     class="button button-primary"
                     href="<?php
                         echo esc_url(

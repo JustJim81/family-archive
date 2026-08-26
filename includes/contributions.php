@@ -652,48 +652,8 @@ function jfa_upload_contribution_files(
         }
 
 
-        $allowed_mimes = array(
-
-            /*
-             * Fotografier och skannade bilder.
-             */
-            'jpg|jpeg|jpe' => 'image/jpeg',
-            'png'          => 'image/png',
-            'webp'         => 'image/webp',
-            'tif|tiff'     => 'image/tiff',
-            'avif'         => 'image/avif',
-            'heic'         => 'image/heic',
-            'heif'         => 'image/heif',
-
-            /*
-             * Dokument.
-             */
-            'pdf'  => 'application/pdf',
-
-            'docx' =>
-                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-
-            'xlsx' =>
-                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-
-            'pptx' =>
-                'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-
-            'odt' =>
-                'application/vnd.oasis.opendocument.text',
-
-            'ods' =>
-                'application/vnd.oasis.opendocument.spreadsheet',
-
-            'odp' =>
-                'application/vnd.oasis.opendocument.presentation',
-
-            /*
-             * Video.
-             */
-            'mp4|m4v' => 'video/mp4',
-            'mov|qt'  => 'video/quicktime',
-        );
+        $allowed_mimes =
+            jfa_archive_allowed_upload_mimes();
 
 
         /*

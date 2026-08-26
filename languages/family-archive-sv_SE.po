@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Family Archive 0.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/family-archive\n"
-"POT-Creation-Date: 2026-08-26T17:46:23+00:00\n"
+"POT-Creation-Date: 2026-08-26T18:16:28+00:00\n"
 "PO-Revision-Date: 2026-08-23 19:31+0200\n"
 "Last-Translator: Jimmi\n"
 "Language-Team: Swedish\n"
@@ -15,8 +15,8 @@ msgstr ""
 "X-Domain: family-archive\n"
 
 #. Plugin Name of the plugin
-#: family-archive.php family-archive.php:102 family-archive.php:106
-#: family-archive.php:163 includes/navigation.php:259
+#: family-archive.php family-archive.php:103 family-archive.php:107
+#: family-archive.php:164 includes/navigation.php:259
 msgid "Family Archive"
 msgstr "Family Archive"
 
@@ -44,29 +44,29 @@ msgstr "Jimmi"
 msgid "https://codeberg.org/Jimmi"
 msgstr "https://codeberg.org/Jimmi"
 
-#: family-archive.php:176
+#: family-archive.php:177
 msgid "Genealogy engine:"
 msgstr "Släktforskningsmotor:"
 
-#: family-archive.php:189
+#: family-archive.php:190
 msgid "Available"
 msgstr "Tillgänglig"
 
-#: family-archive.php:198 includes/photo-identifications.php:340
+#: family-archive.php:199 includes/photo-identifications.php:340
 msgid "Not available"
 msgstr "Inte tillgängligt"
 
-#: family-archive.php:211
+#: family-archive.php:212
 msgid "The native genealogy engine is not available."
 msgstr "Den inbyggda släktforskningsmotorn är inte tillgänglig."
 
 #. translators: 1: current image number, 2: total number of images.
-#: family-archive.php:526
+#: family-archive.php:527
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d av %2$d"
 
-#: family-archive.php:532 templates/photo-overview.php:423
+#: family-archive.php:533 templates/photo-overview.php:423
 msgid "People:"
 msgstr "Personer:"
 
@@ -169,7 +169,7 @@ msgid "Manage people, relationships, and genealogical data."
 msgstr "Hantera personer, relationer och genealogiska uppgifter."
 
 #: includes/admin-navigation.php:359 includes/contributions-admin.php:1031
-#: includes/document-manager-admin.php:1372 includes/navigation.php:266
+#: includes/document-manager-admin.php:1390 includes/navigation.php:266
 #: includes/persons.php:14 includes/photo-manager-admin.php:2947
 #: includes/photo-manager-admin.php:3382 includes/photo-manager-admin.php:3788
 #: includes/settings.php:573 templates/family-archive.php:734
@@ -307,8 +307,9 @@ msgstr "Exempel: sommaren 1965"
 
 #: includes/albums.php:172 includes/archive.php:197
 #: includes/contributions-admin.php:345 includes/contributions-admin.php:914
-#: includes/document-manager-admin.php:966
-#: includes/document-manager-admin.php:1363
+#: includes/document-ingest-admin.php:1580
+#: includes/document-manager-admin.php:984
+#: includes/document-manager-admin.php:1381
 #: includes/photo-manager-admin.php:2932 includes/photo-manager-admin.php:3326
 #: includes/photo-manager-admin.php:3779 includes/photo-manager-admin.php:4752
 #: includes/photos.php:153 templates/archive-overview.php:233
@@ -322,8 +323,8 @@ msgid "Example: Vienna, Austria"
 msgstr "Exempel: Wien, Österrike"
 
 #: includes/albums.php:204 includes/archive.php:220
-#: includes/contributions-admin.php:938 includes/photo-ingest-admin.php:1129
-#: includes/photos.php:176
+#: includes/contributions-admin.php:938 includes/document-ingest-admin.php:1660
+#: includes/photo-ingest-admin.php:1129 includes/photos.php:176
 msgid "Source / provenance"
 msgstr "Källa / proveniens"
 
@@ -341,8 +342,8 @@ msgstr "Albuminnehåll"
 msgid "Image #%d"
 msgstr "Bild #%d"
 
-#: includes/albums.php:438 includes/albums.php:1105 includes/archive.php:755
-#: includes/archive.php:1210
+#: includes/albums.php:438 includes/albums.php:1105 includes/archive.php:811
+#: includes/archive.php:1266
 msgid "Drag to reorder"
 msgstr "Dra för att ändra ordning"
 
@@ -437,7 +438,7 @@ msgstr "Avmarkera alla"
 msgid "Example: Karin"
 msgstr "Exempel: Karin"
 
-#: includes/albums.php:1141 includes/document-manager-admin.php:912
+#: includes/albums.php:1141 includes/document-manager-admin.php:930
 #: includes/persons.php:18 includes/photo-manager-admin.php:4692
 #: includes/settings.php:612 includes/stories-admin.php:613
 #: templates/archive-overview.php:171 templates/photo-overview.php:97
@@ -477,7 +478,7 @@ msgid "You do not have permission to download this document."
 msgstr "Du har inte behörighet att ladda ner det här dokumentet."
 
 #: includes/archive-download.php:106 includes/archive-download.php:133
-#: includes/archive.php:361 includes/archive.php:471
+#: includes/archive.php:417 includes/archive.php:527
 msgid "The archive item could not be found."
 msgstr "Arkivobjektet kunde inte hittas."
 
@@ -550,8 +551,9 @@ msgstr "Inga arkivobjekt hittades i papperskorgen"
 msgid "Document types"
 msgstr "Dokumenttyper"
 
-#: includes/archive.php:68 includes/document-manager-admin.php:1018
-#: includes/settings.php:636 templates/archive-overview.php:114
+#: includes/archive.php:68 includes/document-ingest-admin.php:1602
+#: includes/document-manager-admin.php:1036 includes/settings.php:636
+#: templates/archive-overview.php:114
 msgid "Document type"
 msgstr "Dokumenttyp"
 
@@ -559,7 +561,7 @@ msgstr "Dokumenttyp"
 msgid "Search document types"
 msgstr "Sök dokumenttyper"
 
-#: includes/archive.php:70 includes/document-manager-admin.php:1031
+#: includes/archive.php:70 includes/document-manager-admin.php:1049
 #: templates/archive-overview.php:123
 msgid "All document types"
 msgstr "Alla dokumenttyper"
@@ -609,53 +611,53 @@ msgstr "Exempel: Växjö stadsarkiv"
 msgid "No person profiles exist yet."
 msgstr "Det finns inga personprofiler ännu."
 
-#: includes/archive.php:371
+#: includes/archive.php:427
 msgid "The archive information is invalid."
 msgstr "Arkivinformationen är ogiltig."
 
-#: includes/archive.php:541
+#: includes/archive.php:597
 msgid "One of the document files could not be found."
 msgstr "En av dokumentfilerna kunde inte hittas."
 
-#: includes/archive.php:561
+#: includes/archive.php:617
 msgid "One of the document files belongs to another archive object."
 msgstr "En av dokumentfilerna tillhör ett annat arkivobjekt."
 
-#: includes/archive.php:578
+#: includes/archive.php:634
 msgid "One of the document files is not stored in protected storage."
 msgstr "En av dokumentfilerna är inte lagrad i den skyddade lagringen."
 
-#: includes/archive.php:671
+#: includes/archive.php:727
 msgid "A document file could not be moved to the archive item."
 msgstr "En dokumentfil kunde inte flyttas till arkivobjektet."
 
 #. translators: %d: attachment ID.
-#: includes/archive.php:721 includes/archive.php:1198
+#: includes/archive.php:777 includes/archive.php:1254
 #, php-format
 msgid "File #%d"
 msgstr "Fil #%d"
 
-#: includes/archive.php:733 includes/archive.php:1204
+#: includes/archive.php:789 includes/archive.php:1260
 msgid "Unknown file type"
 msgstr "Okänd filtyp"
 
-#: includes/archive.php:839 includes/archive.php:1216
+#: includes/archive.php:895 includes/archive.php:1272
 msgid "Page description"
 msgstr "Sidbeskrivning"
 
-#: includes/archive.php:858 includes/archive.php:1222
+#: includes/archive.php:914 includes/archive.php:1278
 msgid "Example: Front page, decision, attachment, or page 3"
 msgstr "Exempel: Framsida, beslut, bilaga eller sida 3"
 
-#: includes/archive.php:874 includes/archive.php:1228
+#: includes/archive.php:930 includes/archive.php:1284
 msgid "Remove"
 msgstr "Ta bort"
 
-#: includes/archive.php:933
+#: includes/archive.php:989
 msgid "Add files"
 msgstr "Lägg till filer"
 
-#: includes/archive.php:943
+#: includes/archive.php:999
 msgid ""
 "All files belong to the same document sequence regardless of file type. Drag "
 "the rows to change their order. You can also give each part its own page "
@@ -664,11 +666,11 @@ msgstr ""
 "Alla filer hör till samma dokumentföljd oavsett filtyp. Dra raderna för att "
 "ändra ordningen. Du kan också ge varje del en egen sidbeskrivning."
 
-#: includes/archive.php:1234
+#: includes/archive.php:1290
 msgid "Add files to document"
 msgstr "Lägg till filer i dokumentet"
 
-#: includes/archive.php:1240
+#: includes/archive.php:1296
 msgid "Add selected files"
 msgstr "Lägg till valda filer"
 
@@ -685,13 +687,13 @@ msgid "There is no submitted material."
 msgstr "Det finns inget inskickat material."
 
 #: includes/contributions-admin.php:297
-#: includes/document-manager-admin.php:1381 includes/review-admin.php:340
+#: includes/document-manager-admin.php:1399 includes/review-admin.php:340
 #: includes/stories-admin.php:670
 msgid "Type"
 msgstr "Typ"
 
 #: includes/contributions-admin.php:313 includes/contributions-admin.php:867
-#: templates/contribution.php:196
+#: includes/document-ingest-admin.php:1684 templates/contribution.php:196
 msgid "Description"
 msgstr "Beskrivning"
 
@@ -723,8 +725,8 @@ msgid "Time"
 msgstr "Tid"
 
 #: includes/contributions-admin.php:405 includes/contributions-admin.php:1007
-#: includes/document-manager-admin.php:1078
-#: includes/document-manager-admin.php:1399 includes/person-names.php:1345
+#: includes/document-manager-admin.php:1096
+#: includes/document-manager-admin.php:1417 includes/person-names.php:1345
 #: includes/photo-identifications-admin.php:214
 #: includes/photo-manager-admin.php:3815 includes/photo-manager-admin.php:4919
 #: includes/stories-admin.php:778 includes/users-admin.php:971
@@ -759,8 +761,9 @@ msgstr "Granska inskickat material"
 msgid "Review the details before publishing the material in the archive."
 msgstr "Granska uppgifterna innan materialet publiceras i arkivet."
 
-#: includes/contributions-admin.php:790 includes/photo-manager-admin.php:3285
-#: includes/stories.php:674 templates/contribution.php:169
+#: includes/contributions-admin.php:790 includes/document-ingest-admin.php:1543
+#: includes/photo-manager-admin.php:3285 includes/stories.php:674
+#: templates/contribution.php:169
 msgid "Title"
 msgstr "Titel"
 
@@ -783,8 +786,9 @@ msgstr "Fotografi"
 msgid "Archive material"
 msgstr "Arkivmaterial"
 
-#: includes/contributions-admin.php:890 includes/document-manager-admin.php:990
-#: includes/document-manager-admin.php:1354
+#: includes/contributions-admin.php:890 includes/document-ingest-admin.php:1562
+#: includes/document-manager-admin.php:1008
+#: includes/document-manager-admin.php:1372
 #: includes/photo-manager-admin.php:3306 includes/photo-manager-admin.php:4782
 #: templates/archive.php:174 templates/photo-overview.php:165
 msgid "Date / period"
@@ -887,7 +891,7 @@ msgstr "Sök inskickat material"
 msgid "No submitted material found"
 msgstr "Inget inskickat material hittades"
 
-#: includes/contributions.php:103 includes/document-manager-admin.php:1336
+#: includes/contributions.php:103 includes/document-manager-admin.php:1354
 #: includes/settings.php:630 templates/archive.php:330
 msgid "Document"
 msgstr "Dokument"
@@ -910,7 +914,7 @@ msgstr "Osäker"
 msgid "Unknown"
 msgstr "Okänd"
 
-#: includes/contributions.php:156 includes/document-manager-admin.php:1108
+#: includes/contributions.php:156 includes/document-manager-admin.php:1126
 #: includes/photo-manager-admin.php:2723 includes/photo-manager-admin.php:4933
 msgid "Published"
 msgstr "Publicerad"
@@ -926,7 +930,7 @@ msgstr "Avvisat"
 msgid "Pending"
 msgstr "Väntande"
 
-#: includes/contributions.php:200 includes/contributions.php:834
+#: includes/contributions.php:200 includes/contributions.php:794
 #: includes/photo-identifications.php:94 includes/review.php:146
 #: includes/stories.php:164
 msgid "You must be logged in."
@@ -977,35 +981,197 @@ msgstr "En av filerna kunde inte laddas upp."
 msgid "Each file may be at most 100 MB."
 msgstr "Varje fil får vara högst 100 MB."
 
-#: includes/contributions.php:720
+#: includes/contributions.php:680
 msgid "This file type is not allowed in the family archive."
 msgstr "Den här filtypen är inte tillåten i familjearkivet."
 
-#: includes/contributions.php:797
+#: includes/contributions.php:757
 msgid "No file could be uploaded."
 msgstr "Ingen fil kunde laddas upp."
 
-#: includes/contributions.php:838
+#: includes/contributions.php:798
 msgid "Not logged in"
 msgstr "Inte inloggad"
 
-#: includes/contributions.php:865 includes/stories.php:424
+#: includes/contributions.php:825 includes/stories.php:424
 msgid "The contribution could not be verified."
 msgstr "Bidraget kunde inte verifieras."
 
-#: includes/contributions.php:869 includes/photo-identifications-admin.php:918
+#: includes/contributions.php:829 includes/photo-identifications-admin.php:918
 #: includes/photo-identifications.php:312 includes/review.php:337
 #: includes/stories.php:428
 msgid "Invalid request"
 msgstr "Ogiltig begäran"
 
-#: includes/contributions.php:987
+#: includes/contributions.php:947
 msgid "The contribution could not be saved."
 msgstr "Bidraget kunde inte sparas."
 
-#: includes/contributions.php:1031
+#: includes/contributions.php:991
 msgid "The file could not be uploaded."
 msgstr "Filen kunde inte laddas upp."
+
+#: includes/document-ingest-admin.php:15 includes/document-ingest-admin.php:19
+#: includes/document-ingest-admin.php:1514
+#: includes/document-ingest-admin.php:1740
+#: includes/document-manager-admin.php:855
+msgid "Import document"
+msgstr "Importera dokument"
+
+#: includes/document-ingest-admin.php:58
+msgid "The document import could not be found."
+msgstr "Dokumentimporten kunde inte hittas."
+
+#: includes/document-ingest-admin.php:72
+msgid "This document import is no longer open."
+msgstr "Den här dokumentimporten är inte längre öppen."
+
+#: includes/document-ingest-admin.php:87
+msgid "You do not have permission to edit this document."
+msgstr "Du har inte behörighet att redigera det här dokumentet."
+
+#: includes/document-ingest-admin.php:110
+msgid "This document import belongs to another session."
+msgstr "Den här dokumentimporten tillhör en annan session."
+
+#: includes/document-ingest-admin.php:137
+#: includes/document-ingest-admin.php:686
+#: includes/document-ingest-admin.php:811
+#: includes/document-ingest-admin.php:1153
+#: includes/document-ingest-admin.php:1241
+msgid "You do not have permission to import documents."
+msgstr "Du har inte behörighet att importera dokument."
+
+#: includes/document-ingest-admin.php:162
+#: includes/document-ingest-admin.php:1364
+msgid "Enter a title for the document."
+msgstr "Ange en titel för dokumentet."
+
+#: includes/document-ingest-admin.php:212
+msgid "The document could not be created."
+msgstr "Dokumentet kunde inte skapas."
+
+#: includes/document-ingest-admin.php:302
+msgid "The selected document type could not be found."
+msgstr "Den valda dokumenttypen kunde inte hittas."
+
+#: includes/document-ingest-admin.php:377
+msgid "The uploaded document file could not be found."
+msgstr "Den uppladdade dokumentfilen kunde inte hittas."
+
+#: includes/document-ingest-admin.php:392
+msgid "The uploaded file does not belong to this document."
+msgstr "Den uppladdade filen tillhör inte det här dokumentet."
+
+#: includes/document-ingest-admin.php:409
+#: includes/document-ingest-admin.php:1034
+msgid "The uploaded document file was not stored in protected storage."
+msgstr "Den uppladdade dokumentfilen lagrades inte i den skyddade lagringen."
+
+#: includes/document-ingest-admin.php:528
+msgid "At least one file is required before the document can be published."
+msgstr "Minst en fil krävs innan dokumentet kan publiceras."
+
+#: includes/document-ingest-admin.php:583
+msgid "The document could not be published."
+msgstr "Dokumentet kunde inte publiceras."
+
+#: includes/document-ingest-admin.php:662
+msgid "The incomplete document could not be removed."
+msgstr "Det ofullständiga dokumentet kunde inte tas bort."
+
+#: includes/document-ingest-admin.php:867
+msgid "No document file was received."
+msgstr "Ingen dokumentfil togs emot."
+
+#: includes/document-ingest-admin.php:890
+msgid "The document file upload failed."
+msgstr "Uppladdningen av dokumentfilen misslyckades."
+
+#. translators: %s: maximum upload size.
+#: includes/document-ingest-admin.php:923
+#, php-format
+msgid "The file exceeds the current upload limit of %s."
+msgstr "Filen överskrider den nuvarande uppladdningsgränsen på %s."
+
+#: includes/document-ingest-admin.php:957
+msgid "This file type is not allowed as archive material."
+msgstr "Den här filtypen är inte tillåten som arkivmaterial."
+
+#: includes/document-ingest-admin.php:1358
+msgid "Choose at least one file."
+msgstr "Välj minst en fil."
+
+#: includes/document-ingest-admin.php:1370
+msgid "Creating document…"
+msgstr "Skapar dokument…"
+
+#. translators: 1: current file number, 2: total number of files.
+#: includes/document-ingest-admin.php:1376
+#, php-format
+msgid "Uploading file %1$s of %2$s…"
+msgstr "Laddar upp fil %1$s av %2$s…"
+
+#: includes/document-ingest-admin.php:1383
+msgid "Publishing document…"
+msgstr "Publicerar dokument…"
+
+#: includes/document-ingest-admin.php:1389
+msgid "Document import complete."
+msgstr "Dokumentimporten är klar."
+
+#: includes/document-ingest-admin.php:1395
+msgid "The document import failed."
+msgstr "Dokumentimporten misslyckades."
+
+#: includes/document-ingest-admin.php:1401
+msgid "The incomplete document was removed."
+msgstr "Det ofullständiga dokumentet togs bort."
+
+#: includes/document-ingest-admin.php:1407
+msgid ""
+"The import failed and the incomplete draft could not be removed "
+"automatically."
+msgstr "Importen misslyckades och det ofullständiga utkastet kunde inte tas bort automatiskt."
+
+#: includes/document-ingest-admin.php:1413
+msgid "Edit document"
+msgstr "Redigera dokument"
+
+#: includes/document-ingest-admin.php:1455
+#: includes/document-manager-admin.php:710 includes/photo-ingest-admin.php:893
+#: includes/photo-manager-admin.php:4494
+msgid "You do not have permission to access this page."
+msgstr "Du har inte behörighet att öppna den här sidan."
+
+#: includes/document-ingest-admin.php:1504
+msgid "Back to documents"
+msgstr "Tillbaka till dokument"
+
+#: includes/document-ingest-admin.php:1523
+msgid ""
+"Import one or many files as a single document. Files are stored in natural "
+"filename order and become the ordered parts of the document."
+msgstr "Importera en eller flera filer som ett enda dokument. Filerna lagras i naturlig filnamnsordning och blir dokumentets ordnade delar."
+
+#: includes/document-ingest-admin.php:1615
+msgid "No document type"
+msgstr "Ingen dokumenttyp"
+
+#: includes/document-ingest-admin.php:1671
+msgid "Example: Family papers after Karin Jonsson"
+msgstr "Exempel: Familjehandlingar efter Karin Jonsson"
+
+#: includes/document-ingest-admin.php:1704
+msgid "Document files"
+msgstr "Dokumentfiler"
+
+#: includes/document-ingest-admin.php:1721
+msgid ""
+"Files are uploaded one at a time in natural filename order. A scan batch "
+"such as page1.jpg, page2.jpg … page30.jpg therefore becomes one document "
+"with 30 ordered parts."
+msgstr "Filerna laddas upp en i taget i naturlig filnamnsordning. En skannad serie som sida1.jpg, sida2.jpg … sida30.jpg blir därför ett dokument med 30 ordnade delar."
 
 #: includes/document-manager-admin.php:211
 msgid "Duplicate file references"
@@ -1037,125 +1203,122 @@ msgstr "Fil #%d tillhör ett annat objekt"
 msgid "File #%d is not stored privately"
 msgstr "Fil #%d är inte lagrad privat"
 
-#: includes/document-manager-admin.php:710 includes/photo-ingest-admin.php:893
-#: includes/photo-manager-admin.php:4494
-msgid "You do not have permission to access this page."
-msgstr "Du har inte behörighet att öppna den här sidan."
-
 #: includes/document-manager-admin.php:833
 msgid ""
 "Manage documents and other archive material, their metadata, document parts, "
 "and archive integrity."
-msgstr "Hantera dokument och annat arkivmaterial, deras metadata, dokumentdelar och arkivintegritet."
+msgstr ""
+"Hantera dokument och annat arkivmaterial, deras metadata, dokumentdelar och "
+"arkivintegritet."
 
-#: includes/document-manager-admin.php:855
+#: includes/document-manager-admin.php:873
 msgid "Add document"
 msgstr "Lägg till dokument"
 
-#: includes/document-manager-admin.php:882
+#: includes/document-manager-admin.php:900
 #: includes/photo-manager-admin.php:4662 templates/archive-overview.php:93
 #: templates/person-overview.php:126 templates/photo-overview.php:76
 msgid "Search"
 msgstr "Sök"
 
-#: includes/document-manager-admin.php:898
+#: includes/document-manager-admin.php:916
 msgid "Title, description, source…"
 msgstr "Titel, beskrivning, källa…"
 
-#: includes/document-manager-admin.php:923
+#: includes/document-manager-admin.php:941
 #: includes/photo-manager-admin.php:4703 templates/archive-overview.php:180
 #: templates/person.php:829 templates/photo-overview.php:106
 msgid "All people"
 msgstr "Alla personer"
 
-#: includes/document-manager-admin.php:1097
+#: includes/document-manager-admin.php:1115
 msgid "All statuses"
 msgstr "Alla statusar"
 
-#: includes/document-manager-admin.php:1114
+#: includes/document-manager-admin.php:1132
 #: includes/photo-manager-admin.php:2729 includes/photo-manager-admin.php:4939
 msgid "Draft"
 msgstr "Utkast"
 
-#: includes/document-manager-admin.php:1120
+#: includes/document-manager-admin.php:1138
 msgid "Pending review"
 msgstr "Väntar på granskning"
 
-#: includes/document-manager-admin.php:1126
+#: includes/document-manager-admin.php:1144
 #: includes/photo-manager-admin.php:2741 includes/photo-manager-admin.php:4951
 msgid "Private"
 msgstr "Privat"
 
-#: includes/document-manager-admin.php:1132
+#: includes/document-manager-admin.php:1150
 #: includes/photo-manager-admin.php:2747 includes/photo-manager-admin.php:4957
 msgid "Trash"
 msgstr "Papperskorg"
 
-#: includes/document-manager-admin.php:1177
-#: includes/document-manager-admin.php:1390
+#: includes/document-manager-admin.php:1195
+#: includes/document-manager-admin.php:1408
 msgid "Integrity"
 msgstr "Integritet"
 
-#: includes/document-manager-admin.php:1198
+#: includes/document-manager-admin.php:1216
 msgid "All"
 msgstr "Alla"
 
-#: includes/document-manager-admin.php:1215
-#: includes/document-manager-admin.php:1705
+#: includes/document-manager-admin.php:1233
+#: includes/document-manager-admin.php:1723
 msgid "OK"
 msgstr "OK"
 
-#: includes/document-manager-admin.php:1232
-#: includes/document-manager-admin.php:1721
+#: includes/document-manager-admin.php:1250
+#: includes/document-manager-admin.php:1739
 msgid "Needs review"
 msgstr "Behöver granskas"
 
-#: includes/document-manager-admin.php:1251
+#: includes/document-manager-admin.php:1269
 #: includes/photo-manager-admin.php:5009 templates/archive-overview.php:257
 #: templates/photo-overview.php:189
 msgid "Filter"
 msgstr "Filtrera"
 
-#: includes/document-manager-admin.php:1269
+#: includes/document-manager-admin.php:1287
 #: includes/photo-manager-admin.php:5026
 msgid "Reset"
 msgstr "Återställ"
 
 #. translators: %d: number of documents matching the current filters.
-#: includes/document-manager-admin.php:1287
+#: includes/document-manager-admin.php:1305
 #, php-format
 msgid "%d document"
 msgid_plural "%d documents"
 msgstr[0] "%d dokument"
 msgstr[1] "%d dokument"
 
-#: includes/document-manager-admin.php:1309
+#: includes/document-manager-admin.php:1327
 msgid "No documents match the current filters."
 msgstr "Inga dokument matchar de aktuella filtren."
 
-#: includes/document-manager-admin.php:1345
+#: includes/document-manager-admin.php:1363
 msgid "Parts"
 msgstr "Delar"
 
 #. translators: %d: archive item ID.
-#: includes/document-manager-admin.php:1514
+#: includes/document-manager-admin.php:1532
 #, php-format
 msgid "Archive item #%d"
 msgstr "Arkivobjekt #%d"
 
-#: includes/document-manager-admin.php:1541
+#: includes/document-manager-admin.php:1559
 #: includes/photo-manager-admin.php:3678 includes/photo-manager-admin.php:3953
 msgid "Edit"
 msgstr "Redigera"
 
-#: includes/document-manager-admin.php:1567
+#: includes/document-manager-admin.php:1585
 #: includes/photo-manager-admin.php:3711 includes/photo-manager-admin.php:3984
 #: templates/tree.php:155
 msgid "View"
 msgstr "Visa"
 
 #. translators: %s: document source or provenance.
-#: includes/document-manager-admin.php:1591
+#: includes/document-manager-admin.php:1609
 #, php-format
 msgid "Source: %s"
 msgstr "Källa: %s"
