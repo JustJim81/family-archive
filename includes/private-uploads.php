@@ -33,19 +33,29 @@ function jfa_private_upload_subdir() {
     switch ( $post_type ) {
 
         case 'jfa_person':
-            return jfa_private_storage_relative_root() . '/personer';
+            return jfa_private_storage_upload_subdir(
+                'personer'
+            );
 
         case 'jfa_photo':
-            return jfa_private_storage_relative_root() . '/fotografier';
+            return jfa_private_storage_upload_subdir(
+                'fotografier'
+            );
 
         case 'jfa_archive':
-            return jfa_private_storage_relative_root() . '/arkiv';
+            return jfa_private_storage_upload_subdir(
+                'arkiv'
+            );
 
         case 'jfa_album':
-            return jfa_private_storage_relative_root() . '/fotoalbum';
+            return jfa_private_storage_upload_subdir(
+                'fotoalbum'
+            );
 
         case 'jfa_contribution':
-            return jfa_private_storage_relative_root() . '/inskickat';
+            return jfa_private_storage_upload_subdir(
+                'inskickat'
+            );
 
         default:
             return '';
@@ -68,6 +78,109 @@ function jfa_filter_private_upload_dir( $uploads ) {
         return $uploads;
     }
 
+    /*
+     * Outside-webroot använder en helt separat fysisk
+     * bas och får aldrig falla tillbaka till publika
+     * WordPress uploads om konfigurationen är felaktig.
+     */
+    if (
+        jfa_private_storage_strategy()
+        === 'outside_webroot'
+    ) {
+
+        $private_root =
+            jfa_private_storage_root();
+
+
+        if (
+            $private_root === ''
+            || ! jfa_private_storage_root_is_outside_webroot(
+                $private_root
+            )
+        ) {
+
+            $uploads['error'] =
+                __(
+                    'The private storage path is not a valid directory outside the web root.',
+                    'family-archive'
+                );
+
+            return $uploads;
+        }
+
+
+        if (
+            ! is_dir(
+                $private_root
+            )
+            && ! wp_mkdir_p(
+                $private_root
+            )
+        ) {
+
+            $uploads['error'] =
+                __(
+                    'The private storage directory could not be created.',
+                    'family-archive'
+                );
+
+            return $uploads;
+        }
+
+
+        if (
+            ! is_writable(
+                $private_root
+            )
+        ) {
+
+            $uploads['error'] =
+                __(
+                    'The private storage directory is not writable.',
+                    'family-archive'
+                );
+
+            return $uploads;
+        }
+
+
+        $uploads['basedir'] =
+            $private_root;
+
+        $uploads['subdir'] =
+            $private_subdir;
+
+        $uploads['path'] =
+            $private_root
+            . $private_subdir;
+
+
+        /*
+         * WordPress kräver fortfarande ett URL-fält när
+         * media_handle_upload skapar attachment-posten.
+         *
+         * Denna URL är avsiktligt ingen fil-URL och har
+         * ingen fysisk motsvarighet. JFA visar privata
+         * filer uteslutande genom jfa_private_media_url().
+         */
+        $uploads['baseurl'] =
+            home_url(
+                '/jfa-private-storage'
+            );
+
+        $uploads['url'] =
+            $uploads['baseurl']
+            . $private_subdir;
+
+
+        return $uploads;
+    }
+
+
+    /*
+     * Kompatibilitetsstrategin protected_uploads behåller
+     * exakt den historiska WordPress uploads-strukturen.
+     */
     $uploads['subdir'] =
         $private_subdir;
 
@@ -75,11 +188,6 @@ function jfa_filter_private_upload_dir( $uploads ) {
         $uploads['basedir']
         . $private_subdir;
 
-    /*
-     * URL:en blir tekniskt denna adress i WordPress,
-     * men Apache blockerar direkt åtkomst.
-     * Frontend ska använda vår privata media-route.
-     */
     $uploads['url'] =
         $uploads['baseurl']
         . $private_subdir;
@@ -124,19 +232,24 @@ function jfa_ensure_private_upload_directories() {
     }
 
     /*
-     * Apache-skyddet ska ligga i roten och ärvas
-     * av underkatalogerna.
+     * .htaccess behövs endast för kompatibilitetsstrategin
+     * som faktiskt ligger under webbserverns document root.
      */
-    $htaccess =
-        $private_root
-        . '/.htaccess';
+    if (
+        jfa_private_storage_requires_http_protection()
+    ) {
 
-    if ( ! file_exists( $htaccess ) ) {
+        $htaccess =
+            $private_root
+            . '/.htaccess';
 
-        file_put_contents(
-            $htaccess,
-            "Require all denied\n"
-        );
+        if ( ! file_exists( $htaccess ) ) {
+
+            file_put_contents(
+                $htaccess,
+                "Require all denied\n"
+            );
+        }
     }
 }
 
@@ -159,6 +272,77 @@ function jfa_check_private_upload_protection() {
 
     $private_dir =
         jfa_private_storage_root();
+
+
+    /*
+     * En korrekt outside-webroot-katalog har ingen publik
+     * URL att testa. Säkerheten avgörs därför av den
+     * fysiska sökvägen och skrivbarheten.
+     */
+    if (
+        ! jfa_private_storage_requires_http_protection()
+    ) {
+
+        if (
+            $private_dir === ''
+            || ! jfa_private_storage_root_is_outside_webroot(
+                $private_dir
+            )
+        ) {
+
+            return array(
+                'status' =>
+                    'unknown',
+
+                'detail' =>
+                    'outside_webroot_invalid',
+            );
+        }
+
+
+        if (
+            ! is_dir(
+                $private_dir
+            )
+            && ! wp_mkdir_p(
+                $private_dir
+            )
+        ) {
+
+            return array(
+                'status' =>
+                    'unknown',
+
+                'detail' =>
+                    'private_directory_unavailable',
+            );
+        }
+
+
+        if (
+            ! is_writable(
+                $private_dir
+            )
+        ) {
+
+            return array(
+                'status' =>
+                    'unknown',
+
+                'detail' =>
+                    'test_file_write_failed',
+            );
+        }
+
+
+        return array(
+            'status' =>
+                'protected',
+
+            'detail' =>
+                'outside_webroot',
+        );
+    }
 
     $private_url =
         jfa_private_storage_url_base();

@@ -184,6 +184,548 @@ function jfa_path_is_private( $path ) {
 }
 
 
+
+/**
+ * Lös fysisk attachment-sökväg för outside-webroot.
+ *
+ * WordPress sparar normalt _wp_attached_file relativt den
+ * upload-bas som var aktiv när filen laddades upp. När den
+ * basen ligger utanför vanliga wp-content/uploads måste JFA
+ * återkoppla den relativa nyckeln till aktuell storage-root.
+ */
+/**
+ * Avgör om ett attachment ägs av ett privat JFA-objekt.
+ *
+ * Normalfallet är WordPress post_parent. Äldre personporträtt
+ * kan däremot vara parentlösa attachments som ägs genom
+ * _thumbnail_id på en JFA-post.
+ *
+ * Funktionen använder endast explicita JFA-relationer och
+ * avgör inte privatitet utifrån filnamn eller katalognamn.
+ */
+function jfa_attachment_has_private_jfa_owner(
+    $attachment_id
+) {
+
+    $attachment_id =
+        absint(
+            $attachment_id
+        );
+
+
+    if ( ! $attachment_id ) {
+        return false;
+    }
+
+
+    $attachment =
+        get_post(
+            $attachment_id
+        );
+
+
+    if (
+        ! $attachment
+        || $attachment->post_type
+            !== 'attachment'
+    ) {
+        return false;
+    }
+
+
+    $owner_types =
+        array(
+            'jfa_person',
+            'jfa_photo',
+            'jfa_archive',
+            'jfa_album',
+            'jfa_contribution',
+        );
+
+
+    $parent_id =
+        absint(
+            $attachment->post_parent
+        );
+
+
+    if (
+        $parent_id
+        && in_array(
+            get_post_type(
+                $parent_id
+            ),
+            $owner_types,
+            true
+        )
+    ) {
+        return true;
+    }
+
+
+    /*
+     * Legacy/förväntat WordPress-fall:
+     * featured image kan vara parentlös men ändå explicit
+     * ägas av ett JFA-objekt genom _thumbnail_id.
+     */
+    global $wpdb;
+
+
+    $thumbnail_owner_id =
+        $wpdb->get_var(
+            $wpdb->prepare(
+                "SELECT pm.post_id
+                 FROM {$wpdb->postmeta} pm
+                 INNER JOIN {$wpdb->posts} p
+                    ON p.ID = pm.post_id
+                 WHERE pm.meta_key = '_thumbnail_id'
+                   AND pm.meta_value = %s
+                   AND p.post_type IN (
+                       'jfa_person',
+                       'jfa_photo',
+                       'jfa_archive',
+                       'jfa_album',
+                       'jfa_contribution'
+                   )
+                 LIMIT 1",
+                (string)
+                $attachment_id
+            )
+        );
+
+
+    return (
+        absint(
+            $thumbnail_owner_id
+        )
+        > 0
+    );
+}
+
+
+function jfa_resolve_outside_webroot_attached_file(
+    $file,
+    $attachment_id
+) {
+
+    if (
+        jfa_private_storage_strategy()
+        !== 'outside_webroot'
+    ) {
+        return $file;
+    }
+
+
+    $attachment_id =
+        absint(
+            $attachment_id
+        );
+
+
+    if ( ! $attachment_id ) {
+        return $file;
+    }
+
+
+    $attachment =
+        get_post(
+            $attachment_id
+        );
+
+
+    if (
+        ! $attachment
+        || $attachment->post_type
+            !== 'attachment'
+    ) {
+        return $file;
+    }
+
+
+    if (
+        ! jfa_attachment_has_private_jfa_owner(
+            $attachment_id
+        )
+    ) {
+        return $file;
+    }
+
+
+    $stored =
+        get_post_meta(
+            $attachment_id,
+            '_wp_attached_file',
+            true
+        );
+
+
+    $key =
+        jfa_private_storage_normalize_attachment_key(
+            $stored
+        );
+
+
+    if ( $key === '' ) {
+        return $file;
+    }
+
+
+    $candidate =
+        wp_normalize_path(
+            trailingslashit(
+                jfa_private_storage_root()
+            )
+            . $key
+        );
+
+
+    if (
+        ! jfa_private_storage_path_is_within_root(
+            $candidate
+        )
+    ) {
+        return $file;
+    }
+
+
+    /*
+     * Returnera outside-webroot-kandidaten när den finns.
+     *
+     * Under en kontrollerad migrering får en ännu ej kopierad
+     * fil däremot falla tillbaka till WordPress ursprungliga
+     * sökväg. Strategieskifte görs först efter att separat
+     * verifiering har bekräftat att hela target-setet finns.
+     */
+    if (
+        file_exists(
+            $candidate
+        )
+    ) {
+        return $candidate;
+    }
+
+
+    return $file;
+}
+
+add_filter(
+    'get_attached_file',
+    'jfa_resolve_outside_webroot_attached_file',
+    10,
+    2
+);
+
+
+/**
+ * Samla alla fysiska filer som hör till ett attachment i
+ * outside-webroot storage.
+ *
+ * WordPress kärna begränsar sin vanliga filradering till
+ * wp_upload_dir()['basedir']. Det är avsiktligt otillräckligt
+ * för JFA:s separata private-storage-root.
+ *
+ * Därför tar JFA själv ansvar för filer som:
+ *
+ * 1. tillhör ett privat JFA-attachment,
+ * 2. faktiskt ligger inom aktiv private-storage-root,
+ * 3. används av outside_webroot-strategin.
+ *
+ * Inga sökvägar utanför storage-root accepteras.
+ *
+ * @return string[]
+ */
+function jfa_outside_webroot_attachment_files(
+    $attachment_id
+) {
+
+    $attachment_id =
+        absint(
+            $attachment_id
+        );
+
+
+    if (
+        ! $attachment_id
+        || jfa_private_storage_strategy()
+            !== 'outside_webroot'
+    ) {
+        return array();
+    }
+
+
+    $attachment =
+        get_post(
+            $attachment_id
+        );
+
+
+    if (
+        ! $attachment
+        || $attachment->post_type
+            !== 'attachment'
+    ) {
+        return array();
+    }
+
+
+    if (
+        ! jfa_attachment_has_private_jfa_owner(
+            $attachment_id
+        )
+    ) {
+        return array();
+    }
+
+
+    $main_file =
+        get_attached_file(
+            $attachment_id
+        );
+
+
+    if (
+        ! is_string(
+            $main_file
+        )
+        || $main_file === ''
+        || ! jfa_private_storage_path_is_within_root(
+            $main_file
+        )
+    ) {
+        return array();
+    }
+
+
+    $main_file =
+        wp_normalize_path(
+            $main_file
+        );
+
+
+    $directory =
+        wp_normalize_path(
+            dirname(
+                $main_file
+            )
+        );
+
+
+    $files =
+        array(
+            $main_file,
+        );
+
+
+    $metadata =
+        wp_get_attachment_metadata(
+            $attachment_id
+        );
+
+
+    if (
+        is_array(
+            $metadata
+        )
+    ) {
+
+        if (
+            ! empty(
+                $metadata['original_image']
+            )
+        ) {
+
+            $files[] =
+                trailingslashit(
+                    $directory
+                )
+                . basename(
+                    (string)
+                    $metadata[
+                        'original_image'
+                    ]
+                );
+        }
+
+
+        if (
+            ! empty(
+                $metadata['sizes']
+            )
+            && is_array(
+                $metadata['sizes']
+            )
+        ) {
+
+            foreach (
+                $metadata['sizes']
+                as $size
+            ) {
+
+                if (
+                    ! is_array(
+                        $size
+                    )
+                    || empty(
+                        $size['file']
+                    )
+                ) {
+                    continue;
+                }
+
+
+                $files[] =
+                    trailingslashit(
+                        $directory
+                    )
+                    . basename(
+                        (string)
+                        $size['file']
+                    );
+            }
+        }
+    }
+
+
+    $backup_sizes =
+        get_post_meta(
+            $attachment_id,
+            '_wp_attachment_backup_sizes',
+            true
+        );
+
+
+    if (
+        is_array(
+            $backup_sizes
+        )
+    ) {
+
+        foreach (
+            $backup_sizes
+            as $backup
+        ) {
+
+            if (
+                ! is_array(
+                    $backup
+                )
+                || empty(
+                    $backup['file']
+                )
+            ) {
+                continue;
+            }
+
+
+            $files[] =
+                trailingslashit(
+                    $directory
+                )
+                . basename(
+                    (string)
+                    $backup['file']
+                );
+        }
+    }
+
+
+    $files =
+        array_values(
+            array_unique(
+                array_filter(
+                    array_map(
+                        'wp_normalize_path',
+                        $files
+                    )
+                )
+            )
+        );
+
+
+    return array_values(
+        array_filter(
+            $files,
+            static function ( $file ) {
+
+                return (
+                    jfa_private_storage_path_is_within_root(
+                        $file
+                    )
+                );
+            }
+        )
+    );
+}
+
+
+/**
+ * Radera outside-webroot-filer innan WordPress tar bort
+ * attachmentets metadata.
+ *
+ * WordPress kommer därefter själv försöka sin normala
+ * cleanup. Att filerna redan är borta är ofarligt.
+ */
+function jfa_delete_outside_webroot_attachment_files(
+    $attachment_id
+) {
+
+    if (
+        jfa_private_storage_strategy()
+        !== 'outside_webroot'
+    ) {
+        return;
+    }
+
+
+    $files =
+        jfa_outside_webroot_attachment_files(
+            $attachment_id
+        );
+
+
+    foreach (
+        $files
+        as $file
+    ) {
+
+        if (
+            ! file_exists(
+                $file
+            )
+            && ! is_link(
+                $file
+            )
+        ) {
+            continue;
+        }
+
+
+        /*
+         * Kontrollera root igen om någon filter/hook hunnit
+         * påverka omgivande tillstånd.
+         */
+        if (
+            ! jfa_private_storage_path_is_within_root(
+                $file
+            )
+        ) {
+            continue;
+        }
+
+
+        wp_delete_file(
+            $file
+        );
+    }
+}
+
+add_action(
+    'delete_attachment',
+    'jfa_delete_outside_webroot_attachment_files',
+    5
+);
+
+
 /**
  * Kontrollera om attachmentets huvudfil är privat.
  */
