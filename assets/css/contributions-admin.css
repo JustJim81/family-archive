@@ -1,0 +1,106 @@
+/* Contribution review --------------------------------------------- */
+
+.jfa-contribution-person-picker {
+    display: grid;
+    gap: 9px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.jfa-contribution-person-search {
+    width: 100%;
+}
+
+.jfa-contribution-selected-people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 28px;
+}
+
+.jfa-contribution-selected-people:empty {
+    display: none;
+}
+
+.jfa-contribution-person-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    padding: 4px 6px 4px 9px;
+    border-radius: 999px;
+    background: #f0f0f1;
+    font-size: 12px;
+}
+
+.jfa-contribution-person-chip > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.jfa-contribution-person-chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #50575e;
+    cursor: pointer;
+    font-size: 17px;
+    line-height: 1;
+}
+
+.jfa-contribution-person-chip-remove:hover,
+.jfa-contribution-person-chip-remove:focus {
+    background: #dcdcde;
+    color: #1d2327;
+}
+
+.jfa-contribution-person-options {
+    max-height: 260px;
+    overflow: auto;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.jfa-contribution-person-option {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    border-bottom: 1px solid #f0f0f1;
+    cursor: pointer;
+}
+
+.jfa-contribution-person-option:last-child {
+    border-bottom: 0;
+}
+
+.jfa-contribution-person-option:hover {
+    background: #f6f7f7;
+}
+
+.jfa-contribution-person-option[hidden] {
+    display: none;
+}
+
+.jfa-contribution-person-option input {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+}
+
+.jfa-contribution-person-empty {
+    margin: 0;
+    padding: 10px;
+    border-radius: 4px;
+    background: #f6f7f7;
+    color: #646970;
+}

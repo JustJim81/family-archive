@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-26T18:16:28+00:00\n"
+"POT-Creation-Date: 2026-08-27T15:28:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: family-archive\n"
@@ -186,7 +186,7 @@ msgid "Manage people, relationships, and genealogical data."
 msgstr ""
 
 #: includes/admin-navigation.php:359
-#: includes/contributions-admin.php:1031
+#: includes/contributions-admin.php:1104
 #: includes/document-manager-admin.php:1390
 #: includes/navigation.php:266
 #: includes/persons.php:14
@@ -233,7 +233,7 @@ msgstr ""
 #: includes/admin-navigation.php:437
 #: includes/contributions-admin.php:18
 #: includes/contributions-admin.php:22
-#: includes/contributions-admin.php:126
+#: includes/contributions-admin.php:189
 #: includes/contributions.php:26
 #: includes/contributions.php:34
 #: includes/contributions.php:38
@@ -346,8 +346,8 @@ msgstr ""
 
 #: includes/albums.php:172
 #: includes/archive.php:197
-#: includes/contributions-admin.php:345
-#: includes/contributions-admin.php:914
+#: includes/contributions-admin.php:408
+#: includes/contributions-admin.php:986
 #: includes/document-ingest-admin.php:1580
 #: includes/document-manager-admin.php:984
 #: includes/document-manager-admin.php:1381
@@ -369,7 +369,7 @@ msgstr ""
 
 #: includes/albums.php:204
 #: includes/archive.php:220
-#: includes/contributions-admin.php:938
+#: includes/contributions-admin.php:1010
 #: includes/document-ingest-admin.php:1660
 #: includes/photo-ingest-admin.php:1129
 #: includes/photos.php:176
@@ -743,38 +743,38 @@ msgstr ""
 msgid "Add selected files"
 msgstr ""
 
-#: includes/contributions-admin.php:135
+#: includes/contributions-admin.php:198
 msgid "Material submitted by family members is shown here."
 msgstr ""
 
-#: includes/contributions-admin.php:144
+#: includes/contributions-admin.php:207
 msgid "No submitted material is published automatically."
 msgstr ""
 
-#: includes/contributions-admin.php:159
+#: includes/contributions-admin.php:222
 msgid "There is no submitted material."
 msgstr ""
 
-#: includes/contributions-admin.php:297
+#: includes/contributions-admin.php:360
 #: includes/document-manager-admin.php:1399
 #: includes/review-admin.php:340
 #: includes/stories-admin.php:670
 msgid "Type"
 msgstr ""
 
-#: includes/contributions-admin.php:313
-#: includes/contributions-admin.php:867
+#: includes/contributions-admin.php:376
+#: includes/contributions-admin.php:939
 #: includes/document-ingest-admin.php:1684
 #: templates/contribution.php:196
 msgid "Description"
 msgstr ""
 
-#: includes/contributions-admin.php:330
+#: includes/contributions-admin.php:393
 #: templates/contribution.php:222
 msgid "Approximate date"
 msgstr ""
 
-#: includes/contributions-admin.php:360
+#: includes/contributions-admin.php:423
 #: includes/person-names.php:1321
 #: includes/stories-admin.php:694
 #: templates/archive.php:951
@@ -783,30 +783,30 @@ msgstr ""
 msgid "Source"
 msgstr ""
 
-#: includes/contributions-admin.php:375
-#: includes/contributions-admin.php:962
+#: includes/contributions-admin.php:438
+#: includes/contributions-admin.php:1034
 #: includes/photo-identifications-admin.php:212
 #: includes/stories-admin.php:730
 msgid "Submitted by"
 msgstr ""
 
-#: includes/contributions-admin.php:381
-#: includes/contributions-admin.php:971
+#: includes/contributions-admin.php:444
+#: includes/contributions-admin.php:1043
 #: includes/photo-identifications-admin.php:430
 #: includes/review-admin.php:402
 #: includes/stories-admin.php:741
 msgid "Unknown user"
 msgstr ""
 
-#: includes/contributions-admin.php:392
+#: includes/contributions-admin.php:455
 #: includes/photo-identifications-admin.php:213
 #: includes/review-admin.php:342
 #: includes/stories-admin.php:756
 msgid "Time"
 msgstr ""
 
-#: includes/contributions-admin.php:405
-#: includes/contributions-admin.php:1007
+#: includes/contributions-admin.php:468
+#: includes/contributions-admin.php:1079
 #: includes/document-manager-admin.php:1096
 #: includes/document-manager-admin.php:1417
 #: includes/person-names.php:1345
@@ -818,38 +818,39 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: includes/contributions-admin.php:446
+#: includes/contributions-admin.php:509
 msgid "Review"
 msgstr ""
 
-#: includes/contributions-admin.php:458
+#: includes/contributions-admin.php:521
 #: templates/contribution.php:305
 msgid "Files"
 msgstr ""
 
-#: includes/contributions-admin.php:521
-#: includes/contributions-admin.php:1259
+#: includes/contributions-admin.php:584
+#: includes/contributions-admin.php:1409
 msgid "No files found."
 msgstr ""
 
-#: includes/contributions-admin.php:584
-#: includes/contributions-admin.php:1473
+#: includes/contributions-admin.php:647
+#: includes/contributions-admin.php:1882
+#: includes/contributions-admin.php:2274
 msgid "The submission could not be found."
 msgstr ""
 
-#: includes/contributions-admin.php:714
+#: includes/contributions-admin.php:777
 msgid "← Back to submitted material"
 msgstr ""
 
-#: includes/contributions-admin.php:725
+#: includes/contributions-admin.php:788
 msgid "Review submitted material"
 msgstr ""
 
-#: includes/contributions-admin.php:735
+#: includes/contributions-admin.php:798
 msgid "Review the details before publishing the material in the archive."
 msgstr ""
 
-#: includes/contributions-admin.php:790
+#: includes/contributions-admin.php:853
 #: includes/document-ingest-admin.php:1543
 #: includes/photo-manager-admin.php:3285
 #: includes/stories.php:674
@@ -857,25 +858,16 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: includes/contributions-admin.php:814
+#: includes/contributions-admin.php:877
 msgid "Publish as"
 msgstr ""
 
-#: includes/contributions-admin.php:833
-#: includes/contributions.php:97
-#: includes/person-timeline.php:272
-#: includes/photo-identifications-admin.php:209
-#: includes/photo-identifications.php:165
-#: includes/photo-manager-admin.php:3761
-#: includes/photos.php:15
-#: includes/photos.php:17
-#: includes/review-admin.php:416
-#: includes/settings.php:618
-#: templates/photo.php:70
-msgid "Photo"
+#: includes/contributions-admin.php:896
+#: includes/person-removal-admin.php:113
+msgid "Photographs"
 msgstr ""
 
-#: includes/contributions-admin.php:850
+#: includes/contributions-admin.php:913
 #: includes/person-archive.php:67
 #: includes/person-removal-admin.php:755
 #: includes/person-timeline.php:278
@@ -883,7 +875,11 @@ msgstr ""
 msgid "Archive material"
 msgstr ""
 
-#: includes/contributions-admin.php:890
+#: includes/contributions-admin.php:924
+msgid "Photographs create one photograph for each submitted image. Archive material keeps all submitted files together as the ordered parts of one archive item."
+msgstr ""
+
+#: includes/contributions-admin.php:962
 #: includes/document-ingest-admin.php:1562
 #: includes/document-manager-admin.php:1008
 #: includes/document-manager-admin.php:1372
@@ -894,37 +890,97 @@ msgstr ""
 msgid "Date / period"
 msgstr ""
 
-#: includes/contributions-admin.php:985
+#: includes/contributions-admin.php:1057
 msgid "Submitted"
 msgstr ""
 
-#: includes/contributions-admin.php:1100
+#. translators: %s: person name.
+#: includes/contributions-admin.php:1122
+#: includes/photo-manager-admin.php:3396
+#, php-format
+msgid "Remove %s"
+msgstr ""
+
+#: includes/contributions-admin.php:1133
+#: includes/persons.php:38
+#: includes/photo-manager-admin.php:3407
+#: templates/person-overview.php:92
+msgid "Search people"
+msgstr ""
+
+#: includes/contributions-admin.php:1146
+#: includes/photo-manager-admin.php:3420
+msgid "Selected people"
+msgstr ""
+
+#: includes/contributions-admin.php:1239
+#: includes/photo-manager-admin.php:3485
+#: templates/person-overview.php:457
+msgid "No people match your search."
+msgstr ""
+
+#: includes/contributions-admin.php:1250
 msgid "Select the people this material should be linked to."
 msgstr ""
 
-#: includes/contributions-admin.php:1111
+#: includes/contributions-admin.php:1261
 msgid "No people found."
 msgstr ""
 
-#: includes/contributions-admin.php:1132
+#: includes/contributions-admin.php:1282
 msgid "Submitted files"
 msgstr ""
 
-#: includes/contributions-admin.php:1281
+#: includes/contributions-admin.php:1431
 msgid "Publish in archive"
 msgstr ""
 
-#: includes/contributions-admin.php:1298
+#: includes/contributions-admin.php:1448
 msgid "Are you sure you want to reject this material?"
 msgstr ""
 
-#: includes/contributions-admin.php:1307
+#: includes/contributions-admin.php:1457
 #: includes/photo-identifications-admin.php:595
 #: includes/stories-admin.php:912
 msgid "Reject"
 msgstr ""
 
-#: includes/contributions-admin.php:1441
+#: includes/contributions-admin.php:1899
+msgid "The submission is no longer pending review."
+msgstr ""
+
+#: includes/contributions-admin.php:1945
+#: includes/contributions-admin.php:2489
+msgid "The submission has no files."
+msgstr ""
+
+#: includes/contributions-admin.php:1970
+#: includes/contributions.php:260
+#: includes/stories.php:220
+msgid "Enter a title."
+msgstr ""
+
+#: includes/contributions-admin.php:2047
+msgid "One of the submitted files could not be found."
+msgstr ""
+
+#: includes/contributions-admin.php:2062
+msgid "One of the submitted files no longer belongs to this submission."
+msgstr ""
+
+#: includes/contributions-admin.php:2080
+msgid "One of the submitted files is not stored in protected storage."
+msgstr ""
+
+#: includes/contributions-admin.php:2104
+msgid "Only image files can be published as photographs."
+msgstr ""
+
+#: includes/contributions-admin.php:2130
+msgid "One of the submitted images is already linked to a photograph."
+msgstr ""
+
+#: includes/contributions-admin.php:2242
 #: includes/gedcom-import-admin.php:2029
 #: includes/parent-relations.php:375
 #: includes/person-removal-admin.php:606
@@ -938,7 +994,7 @@ msgstr ""
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/contributions-admin.php:1445
+#: includes/contributions-admin.php:2246
 #: includes/photo-identifications-admin.php:885
 #: includes/photo-identifications.php:267
 #: includes/review.php:306
@@ -946,37 +1002,21 @@ msgstr ""
 msgid "Access denied"
 msgstr ""
 
-#: includes/contributions-admin.php:1549
+#: includes/contributions-admin.php:2350
 #: includes/photo-identifications-admin.php:1056
 #: includes/users-admin.php:555
 msgid "Invalid action."
 msgstr ""
 
-#: includes/contributions-admin.php:1656
+#: includes/contributions-admin.php:2457
 msgid "Title is missing."
 msgstr ""
 
-#: includes/contributions-admin.php:1688
-msgid "The submission has no files."
-msgstr ""
-
-#: includes/contributions-admin.php:1705
-msgid "A photo submission must contain exactly one image file in this version."
-msgstr ""
-
-#: includes/contributions-admin.php:1729
-msgid "The file is not an image and cannot be published as a photo."
-msgstr ""
-
-#: includes/contributions-admin.php:1756
-msgid "The photo could not be created."
-msgstr ""
-
-#: includes/contributions-admin.php:1862
+#: includes/contributions-admin.php:2603
 msgid "The archive item could not be created."
 msgstr ""
 
-#: includes/contributions-admin.php:1964
+#: includes/contributions-admin.php:2705
 msgid "Choose whether the material should be published as a photo or archive material."
 msgstr ""
 
@@ -994,6 +1034,19 @@ msgstr ""
 
 #: includes/contributions.php:50
 msgid "No submitted material found"
+msgstr ""
+
+#: includes/contributions.php:97
+#: includes/person-timeline.php:272
+#: includes/photo-identifications-admin.php:209
+#: includes/photo-identifications.php:165
+#: includes/photo-manager-admin.php:3761
+#: includes/photos.php:15
+#: includes/photos.php:17
+#: includes/review-admin.php:416
+#: includes/settings.php:618
+#: templates/photo.php:70
+msgid "Photo"
 msgstr ""
 
 #: includes/contributions.php:103
@@ -1057,11 +1110,6 @@ msgstr ""
 #: includes/photo-identifications.php:118
 #: includes/stories.php:187
 msgid "The account is disabled."
-msgstr ""
-
-#: includes/contributions.php:260
-#: includes/stories.php:220
-msgid "Enter a title."
 msgstr ""
 
 #: includes/contributions.php:274
@@ -2453,10 +2501,6 @@ msgstr ""
 msgid "Remove person from archive"
 msgstr ""
 
-#: includes/person-removal-admin.php:113
-msgid "Photographs"
-msgstr ""
-
 #: includes/person-removal-admin.php:119
 msgid "Documents and archive items"
 msgstr ""
@@ -2641,12 +2685,6 @@ msgstr ""
 
 #: includes/persons.php:34
 msgid "View person profile"
-msgstr ""
-
-#: includes/persons.php:38
-#: includes/photo-manager-admin.php:3407
-#: templates/person-overview.php:92
-msgid "Search people"
 msgstr ""
 
 #: includes/photo-folders.php:34
@@ -3051,21 +3089,6 @@ msgstr ""
 
 #: includes/photo-manager-admin.php:3261
 msgid "Close"
-msgstr ""
-
-#. translators: %s: person name.
-#: includes/photo-manager-admin.php:3396
-#, php-format
-msgid "Remove %s"
-msgstr ""
-
-#: includes/photo-manager-admin.php:3420
-msgid "Selected people"
-msgstr ""
-
-#: includes/photo-manager-admin.php:3485
-#: templates/person-overview.php:457
-msgid "No people match your search."
 msgstr ""
 
 #: includes/photo-manager-admin.php:3520

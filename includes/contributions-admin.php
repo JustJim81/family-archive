@@ -36,6 +36,69 @@ add_action(
 );
 
 
+
+/**
+ * CSS och JavaScript för bidragsinkorg och granskning.
+ */
+function jfa_contributions_admin_assets(
+    $hook_suffix
+) {
+
+    if (
+        $hook_suffix
+        !== 'admin_page_jfa-contributions'
+    ) {
+        return;
+    }
+
+
+    $css_path =
+        dirname( __DIR__ )
+        . '/assets/css/contributions-admin.css';
+
+
+    wp_enqueue_style(
+        'jfa-contributions-admin',
+        plugins_url(
+            '../assets/css/contributions-admin.css',
+            __FILE__
+        ),
+        array(),
+        file_exists( $css_path )
+            ? (string) filemtime(
+                $css_path
+            )
+            : JFA_VERSION
+    );
+
+
+    $js_path =
+        dirname( __DIR__ )
+        . '/assets/js/contributions-admin.js';
+
+
+    wp_enqueue_script(
+        'jfa-contributions-admin',
+        plugins_url(
+            '../assets/js/contributions-admin.js',
+            __FILE__
+        ),
+        array(),
+        file_exists( $js_path )
+            ? (string) filemtime(
+                $js_path
+            )
+            : JFA_VERSION,
+        true
+    );
+}
+
+add_action(
+    'admin_enqueue_scripts',
+    'jfa_contributions_admin_assets'
+);
+
+
 /**
  * =========================================================
  * HÄMTA INSKICKAT MATERIAL
@@ -831,7 +894,7 @@ function jfa_contribution_review_page(
                             >
                                 <?php
                                 esc_html_e(
-                                    'Photo',
+                                    'Photographs',
                                     'family-archive'
                                 );
                                 ?>
@@ -855,6 +918,15 @@ function jfa_contribution_review_page(
                             </option>
 
                         </select>
+
+                        <p class="description">
+                            <?php
+                            esc_html_e(
+                                'Photographs create one photograph for each submitted image. Archive material keeps all submitted files together as the ordered parts of one archive item.',
+                                'family-archive'
+                            );
+                            ?>
+                        </p>
 
                     </td>
 
@@ -1028,7 +1100,12 @@ function jfa_contribution_review_page(
                 <tr>
 
                     <th scope="row">
-                        <?php esc_html_e( 'People', 'family-archive' ); ?>
+                        <?php
+                        esc_html_e(
+                            'People',
+                            'family-archive'
+                        );
+                        ?>
                     </th>
 
                     <td>
@@ -1036,62 +1113,135 @@ function jfa_contribution_review_page(
                         <?php if ( $people ) : ?>
 
                             <div
-                                style="
-                                    max-height:260px;
-                                    overflow:auto;
-                                    border:1px solid #ccd0d4;
-                                    background:#fff;
-                                    padding:10px;
-                                    max-width:500px;
-                                "
+                                class="jfa-contribution-person-picker"
+                                data-jfa-contribution-person-picker
+                                data-remove-label="<?php
+                                    /*
+                                     * translators: %s: person name.
+                                     */
+                                    echo esc_attr__(
+                                        'Remove %s',
+                                        'family-archive'
+                                    );
+                                ?>"
                             >
 
-                                <?php foreach (
-                                    $people
-                                    as $person
-                                ) : ?>
+                                <input
+                                    type="search"
+                                    class="jfa-contribution-person-search"
+                                    placeholder="<?php
+                                        echo esc_attr__(
+                                            'Search people',
+                                            'family-archive'
+                                        );
+                                    ?>"
+                                    autocomplete="off"
+                                    data-jfa-contribution-person-search
+                                >
 
-                                    <?php
+                                <div
+                                    class="jfa-contribution-selected-people"
+                                    data-jfa-contribution-selected-people
+                                    aria-label="<?php
+                                        echo esc_attr__(
+                                            'Selected people',
+                                            'family-archive'
+                                        );
+                                    ?>"
+                                    aria-live="polite"
+                                ></div>
 
-                                    if (
-                                        function_exists(
-                                            'jfa_is_person_profile_published'
-                                        )
-                                        && ! jfa_is_person_profile_published(
-                                            $person->ID
-                                        )
-                                    ) {
-                                        continue;
-                                    }
+                                <div
+                                    class="jfa-contribution-person-options"
+                                    data-jfa-contribution-person-options
+                                >
 
-                                    ?>
+                                    <?php foreach (
+                                        $people
+                                        as $person
+                                    ) : ?>
 
-                                    <label
-                                        style="
-                                            display:block;
-                                            padding:3px 0;
-                                        "
-                                    >
+                                        <?php
 
-                                        <input
-                                            type="checkbox"
-                                            name="jfa_publish_people[]"
-                                            value="<?php
-                                                echo esc_attr(
+                                        if (
+                                            function_exists(
+                                                'jfa_is_person_profile_published'
+                                            )
+                                            && ! jfa_is_person_profile_published(
+                                                $person->ID
+                                            )
+                                        ) {
+                                            continue;
+                                        }
+
+
+                                        $person_name =
+                                            function_exists(
+                                                'jfa_get_preferred_person_display_title'
+                                            )
+                                                ? jfa_get_preferred_person_display_title(
                                                     $person->ID
+                                                )
+                                                : '';
+
+
+                                        if (
+                                            $person_name === ''
+                                        ) {
+                                            $person_name =
+                                                $person->
+                                                    post_title;
+                                        }
+
+                                        ?>
+
+                                        <label
+                                            class="jfa-contribution-person-option"
+                                            data-jfa-contribution-person-option
+                                            data-person-name="<?php
+                                                echo esc_attr(
+                                                    $person_name
                                                 );
                                             ?>"
                                         >
 
-                                        <?php
-                                        echo esc_html(
-                                            $person->post_title
-                                        );
-                                        ?>
+                                            <input
+                                                type="checkbox"
+                                                name="jfa_publish_people[]"
+                                                value="<?php
+                                                    echo esc_attr(
+                                                        $person->ID
+                                                    );
+                                                ?>"
+                                                data-jfa-contribution-person-checkbox
+                                            >
 
-                                    </label>
+                                            <span>
+                                                <?php
+                                                echo esc_html(
+                                                    $person_name
+                                                );
+                                                ?>
+                                            </span>
 
-                                <?php endforeach; ?>
+                                        </label>
+
+                                    <?php endforeach; ?>
+
+                                </div>
+
+                                <p
+                                    class="jfa-contribution-person-empty"
+                                    data-jfa-contribution-person-empty
+                                    hidden
+                                >
+                                    <?php
+                                    esc_html_e(
+                                        'No people match your search.',
+                                        'family-archive'
+                                    );
+                                    ?>
+                                </p>
 
                             </div>
 
@@ -1389,13 +1539,118 @@ function jfa_copy_contribution_provenance(
 
 
 /**
+ * Hämta alla färdiga materialobjekt som skapats från
+ * ett bidrag.
+ *
+ * Ny kod använder _jfa_contribution_target_ids.
+ * Det äldre scalar-fältet behålls som fallback så
+ * tidigare bidrag fortsätter fungera.
+ */
+function jfa_get_contribution_target_ids(
+    $contribution_id
+) {
+
+    $contribution_id =
+        absint(
+            $contribution_id
+        );
+
+
+    if (
+        ! $contribution_id
+        || get_post_type(
+            $contribution_id
+        ) !== 'jfa_contribution'
+    ) {
+        return array();
+    }
+
+
+    $target_ids =
+        get_post_meta(
+            $contribution_id,
+            '_jfa_contribution_target_ids',
+            true
+        );
+
+
+    $target_ids =
+        array_values(
+            array_unique(
+                array_filter(
+                    array_map(
+                        'absint',
+                        is_array(
+                            $target_ids
+                        )
+                            ? $target_ids
+                            : array()
+                    )
+                )
+            )
+        );
+
+
+    if ( $target_ids ) {
+        return $target_ids;
+    }
+
+
+    $legacy_target_id =
+        absint(
+            get_post_meta(
+                $contribution_id,
+                '_jfa_contribution_target_id',
+                true
+            )
+        );
+
+
+    return $legacy_target_id
+        ? array(
+            $legacy_target_id,
+        )
+        : array();
+}
+
+
+/**
  * Markera bidraget som färdigbehandlat.
+ *
+ * Ett bidrag kan skapa flera materialobjekt, exempelvis
+ * när flera bilder publiceras som separata fotografier.
+ *
+ * Det äldre _jfa_contribution_target_id behålls och
+ * pekar på det första objektet för bakåtkompatibilitet.
  */
 function jfa_finish_contribution(
     $contribution_id,
     $status,
-    $target_id = 0
+    $target_ids = array()
 ) {
+
+    $contribution_id =
+        absint(
+            $contribution_id
+        );
+
+    $status =
+        sanitize_key(
+            $status
+        );
+
+    $target_ids =
+        array_values(
+            array_unique(
+                array_filter(
+                    array_map(
+                        'absint',
+                        (array) $target_ids
+                    )
+                )
+            )
+        );
+
 
     update_post_meta(
         $contribution_id,
@@ -1416,14 +1671,560 @@ function jfa_finish_contribution(
     );
 
 
-    if ( $target_id ) {
+    if ( $target_ids ) {
+
+        update_post_meta(
+            $contribution_id,
+            '_jfa_contribution_target_ids',
+            $target_ids
+        );
 
         update_post_meta(
             $contribution_id,
             '_jfa_contribution_target_id',
-            absint( $target_id )
+            $target_ids[0]
+        );
+
+    } else {
+
+        delete_post_meta(
+            $contribution_id,
+            '_jfa_contribution_target_ids'
+        );
+
+        delete_post_meta(
+            $contribution_id,
+            '_jfa_contribution_target_id'
         );
     }
+
+
+    return true;
+}
+
+
+/**
+ * Skapa en läsbar titel för ett fotografi som kommer
+ * från ett bidrag med flera bilder.
+ *
+ * Ett ensamt fotografi behåller bidragets titel.
+ * En batch får ett enkelt löpnummer och kan därefter
+ * finjusteras i Photo Manager.
+ */
+function jfa_contribution_photo_title(
+    $base_title,
+    $index,
+    $total
+) {
+
+    $base_title =
+        sanitize_text_field(
+            (string) $base_title
+        );
+
+    $index =
+        max(
+            0,
+            (int) $index
+        );
+
+    $total =
+        max(
+            1,
+            (int) $total
+        );
+
+
+    if ( $total <= 1 ) {
+        return $base_title;
+    }
+
+
+    return sanitize_text_field(
+        $base_title
+        . ' — '
+        . ( $index + 1 )
+    );
+}
+
+
+/**
+ * Återställ fotografier som hunnit skapas från ett
+ * bidrag om en senare bild i samma publicering misslyckas.
+ *
+ * Attachmentet flyttas tillbaka till contribution-posten
+ * innan det nyskapade fotografiet tas bort.
+ */
+function jfa_rollback_contribution_photo_targets(
+    $contribution_id,
+    $created
+) {
+
+    $contribution_id =
+        absint(
+            $contribution_id
+        );
+
+
+    foreach (
+        array_reverse(
+            (array) $created
+        )
+        as $item
+    ) {
+
+        if (
+            ! is_array(
+                $item
+            )
+        ) {
+            continue;
+        }
+
+
+        $photo_id =
+            isset(
+                $item['photo_id']
+            )
+                ? absint(
+                    $item['photo_id']
+                )
+                : 0;
+
+        $attachment_id =
+            isset(
+                $item['attachment_id']
+            )
+                ? absint(
+                    $item['attachment_id']
+                )
+                : 0;
+
+
+        if ( $attachment_id ) {
+
+            $attachment =
+                get_post(
+                    $attachment_id
+                );
+
+
+            if (
+                $attachment
+                && $attachment->post_type
+                    === 'attachment'
+                && absint(
+                    $attachment->post_parent
+                ) === $photo_id
+            ) {
+
+                wp_update_post(
+                    array(
+                        'ID' =>
+                            $attachment_id,
+
+                        'post_parent' =>
+                            $contribution_id,
+                    )
+                );
+            }
+        }
+
+
+        if (
+            $photo_id
+            && get_post_type(
+                $photo_id
+            ) === 'jfa_photo'
+        ) {
+
+            wp_delete_post(
+                $photo_id,
+                true
+            );
+        }
+    }
+}
+
+
+/**
+ * Publicera ett granskat bidrag som ett eller flera
+ * kanoniska fotografier.
+ *
+ * Varje bildfil blir ett eget jfa_photo.
+ * Ingen fil kopieras.
+ *
+ * Alla filer valideras innan det första fotografiet
+ * skapas så uppenbara fel inte ger delvis publicerade
+ * batcher.
+ *
+ * @return array|WP_Error Skapade photo-ID:n.
+ */
+function jfa_publish_contribution_as_photos(
+    $contribution_id,
+    $data
+) {
+
+    $contribution_id =
+        absint(
+            $contribution_id
+        );
+
+
+    if (
+        ! $contribution_id
+        || get_post_type(
+            $contribution_id
+        ) !== 'jfa_contribution'
+    ) {
+        return new WP_Error(
+            'jfa_contribution_photo_invalid',
+            __(
+                'The submission could not be found.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    if (
+        get_post_meta(
+            $contribution_id,
+            '_jfa_contribution_status',
+            true
+        ) !== 'pending'
+    ) {
+        return new WP_Error(
+            'jfa_contribution_photo_not_pending',
+            __(
+                'The submission is no longer pending review.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    if ( ! is_array( $data ) ) {
+        $data =
+            array();
+    }
+
+
+    $files =
+        isset(
+            $data['files']
+        )
+            ? $data['files']
+            : get_post_meta(
+                $contribution_id,
+                '_jfa_contribution_files',
+                true
+            );
+
+
+    $files =
+        array_values(
+            array_unique(
+                array_filter(
+                    array_map(
+                        'absint',
+                        is_array(
+                            $files
+                        )
+                            ? $files
+                            : array()
+                    )
+                )
+            )
+        );
+
+
+    if ( ! $files ) {
+        return new WP_Error(
+            'jfa_contribution_photo_no_files',
+            __(
+                'The submission has no files.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    $title =
+        isset(
+            $data['title']
+        )
+            ? sanitize_text_field(
+                (string) $data['title']
+            )
+            : sanitize_text_field(
+                get_the_title(
+                    $contribution_id
+                )
+            );
+
+
+    if ( $title === '' ) {
+        return new WP_Error(
+            'jfa_contribution_photo_title_required',
+            __(
+                'Enter a title.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    $description =
+        isset(
+            $data['description']
+        )
+            ? wp_kses_post(
+                (string) $data[
+                    'description'
+                ]
+            )
+            : '';
+
+    $date =
+        isset(
+            $data['date']
+        )
+            ? sanitize_text_field(
+                (string) $data['date']
+            )
+            : '';
+
+    $place =
+        isset(
+            $data['place']
+        )
+            ? sanitize_text_field(
+                (string) $data['place']
+            )
+            : '';
+
+    $source =
+        isset(
+            $data['source']
+        )
+            ? sanitize_text_field(
+                (string) $data['source']
+            )
+            : '';
+
+    $people =
+        isset(
+            $data['people']
+        )
+            ? jfa_normalize_photo_people(
+                $data['people']
+            )
+            : array();
+
+
+    /*
+     * Förvalidera hela batchen innan något skapas.
+     */
+    foreach (
+        $files
+        as $attachment_id
+    ) {
+
+        $attachment =
+            get_post(
+                $attachment_id
+            );
+
+
+        if (
+            ! $attachment
+            || $attachment->post_type
+                !== 'attachment'
+        ) {
+            return new WP_Error(
+                'jfa_contribution_photo_missing_attachment',
+                __(
+                    'One of the submitted files could not be found.',
+                    'family-archive'
+                )
+            );
+        }
+
+
+        if (
+            absint(
+                $attachment->post_parent
+            ) !== $contribution_id
+        ) {
+            return new WP_Error(
+                'jfa_contribution_photo_foreign_attachment',
+                __(
+                    'One of the submitted files no longer belongs to this submission.',
+                    'family-archive'
+                )
+            );
+        }
+
+
+        if (
+            function_exists(
+                'jfa_attachment_is_private'
+            )
+            && ! jfa_attachment_is_private(
+                $attachment_id
+            )
+        ) {
+            return new WP_Error(
+                'jfa_contribution_photo_not_private',
+                __(
+                    'One of the submitted files is not stored in protected storage.',
+                    'family-archive'
+                )
+            );
+        }
+
+
+        $mime =
+            (string)
+            get_post_mime_type(
+                $attachment_id
+            );
+
+
+        if (
+            $mime === ''
+            || strpos(
+                $mime,
+                'image/'
+            ) !== 0
+        ) {
+            return new WP_Error(
+                'jfa_contribution_photo_not_image',
+                __(
+                    'Only image files can be published as photographs.',
+                    'family-archive'
+                )
+            );
+        }
+
+
+        $existing_photo =
+            jfa_get_photo_id_for_attachment(
+                $attachment_id
+            );
+
+
+        if (
+            is_wp_error(
+                $existing_photo
+            )
+        ) {
+            return $existing_photo;
+        }
+
+
+        if ( $existing_photo ) {
+            return new WP_Error(
+                'jfa_contribution_photo_already_linked',
+                __(
+                    'One of the submitted images is already linked to a photograph.',
+                    'family-archive'
+                )
+            );
+        }
+    }
+
+
+    $created =
+        array();
+
+    $photo_ids =
+        array();
+
+    $total =
+        count(
+            $files
+        );
+
+
+    foreach (
+        $files
+        as $index => $attachment_id
+    ) {
+
+        $photo_id =
+            jfa_ensure_photo_for_attachment(
+                $attachment_id,
+                array(
+                    'title' =>
+                        jfa_contribution_photo_title(
+                            $title,
+                            $index,
+                            $total
+                        ),
+
+                    'content' =>
+                        $description,
+
+                    'date' =>
+                        $date,
+
+                    'place' =>
+                        $place,
+
+                    'source' =>
+                        $source,
+
+                    'people' =>
+                        $people,
+                )
+            );
+
+
+        if (
+            is_wp_error(
+                $photo_id
+            )
+        ) {
+
+            jfa_rollback_contribution_photo_targets(
+                $contribution_id,
+                $created
+            );
+
+            return $photo_id;
+        }
+
+
+        $photo_id =
+            absint(
+                $photo_id
+            );
+
+
+        $created[] =
+            array(
+                'photo_id' =>
+                    $photo_id,
+
+                'attachment_id' =>
+                    $attachment_id,
+            );
+
+
+        jfa_copy_contribution_provenance(
+            $contribution_id,
+            $photo_id
+        );
+
+
+        $photo_ids[] =
+            $photo_id;
+    }
+
+
+    return $photo_ids;
 }
 
 
@@ -1700,128 +2501,68 @@ function jfa_handle_contribution_admin_action() {
      */
     if ( $publish_as === 'photo' ) {
 
-        if ( count( $files ) !== 1 ) {
-            wp_die(
-                esc_html__(
-            'A photo submission must contain exactly one image file in this version.',
-            'family-archive'
-        )
-            );
-        }
-
-
-        $attachment_id =
-            $files[0];
-
-        $mime =
-            get_post_mime_type(
-                $attachment_id
-            );
-
-
-        if (
-            strpos(
-                (string) $mime,
-                'image/'
-            ) !== 0
-        ) {
-            wp_die(
-                esc_html__(
-            'The file is not an image and cannot be published as a photo.',
-            'family-archive'
-        )
-            );
-        }
-
-
-        $target_id =
-            wp_insert_post(
+        $target_ids =
+            jfa_publish_contribution_as_photos(
+                $contribution_id,
                 array(
-                    'post_type'    => 'jfa_photo',
-                    'post_status'  => 'publish',
-                    'post_title'   => $title,
-                    'post_content' => $description,
-                ),
-                true
+                    'title' =>
+                        $title,
+
+                    'description' =>
+                        $description,
+
+                    'date' =>
+                        $date,
+
+                    'place' =>
+                        $place,
+
+                    'source' =>
+                        $source,
+
+                    'people' =>
+                        $people,
+
+                    'files' =>
+                        $files,
+                )
             );
 
 
         if (
             is_wp_error(
-                $target_id
+                $target_ids
             )
-            || ! $target_id
         ) {
             wp_die(
-                esc_html__(
-            'The photo could not be created.',
-            'family-archive'
-        )
+                esc_html(
+                    $target_ids->
+                        get_error_message()
+                )
             );
         }
-
-
-        update_post_meta(
-            $target_id,
-            '_jfa_photo_date',
-            $date
-        );
-
-        update_post_meta(
-            $target_id,
-            '_jfa_photo_place',
-            $place
-        );
-
-        update_post_meta(
-            $target_id,
-            '_jfa_photo_source',
-            $source
-        );
-
-        update_post_meta(
-            $target_id,
-            '_jfa_photo_people',
-            $people
-        );
-
-
-        /*
-         * Attachmentet hör nu logiskt till
-         * fotografiet.
-         */
-        wp_update_post(
-            array(
-                'ID'          => $attachment_id,
-                'post_parent' => $target_id,
-            )
-        );
-
-
-        set_post_thumbnail(
-            $target_id,
-            $attachment_id
-        );
-
-
-        jfa_copy_contribution_provenance(
-            $contribution_id,
-            $target_id
-        );
 
 
         jfa_finish_contribution(
             $contribution_id,
             'published',
-            $target_id
+            $target_ids
         );
 
 
         wp_safe_redirect(
             add_query_arg(
                 array(
-                    'jfa_result' => 'published',
-                    'target_id'  => $target_id,
+                    'jfa_result' =>
+                        'published',
+
+                    'target_id' =>
+                        $target_ids[0],
+
+                    'target_count' =>
+                        count(
+                            $target_ids
+                        ),
                 ),
                 admin_url(
                     'admin.php?page=jfa-contributions'
