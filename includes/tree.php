@@ -172,6 +172,42 @@ add_filter(
 
 /**
  * =========================================================
+ * PUBLICERADE PERSONER I SLÄKTTRÄDET
+ * =========================================================
+ */
+
+/**
+ * Hämta personer som får användas som startpersoner.
+ *
+ * Sedan DB11 representeras synlighet enbart av WordPress
+ * post_status. Samma publiceringskontrakt används av
+ * personöversikten och övrig personruntime.
+ */
+function jfa_tree_active_profiles() {
+
+    return get_posts(
+        array(
+            'post_type'      =>
+                'jfa_person',
+
+            'post_status'    =>
+                'publish',
+
+            'posts_per_page' =>
+                -1,
+
+            'orderby'        =>
+                'title',
+
+            'order'          =>
+                'ASC',
+        )
+    );
+}
+
+
+/**
+ * =========================================================
  * VALD STARTPERSON
  * =========================================================
  */

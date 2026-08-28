@@ -22,6 +22,11 @@ $has_active_filters =
     || $filters['place'] !== ''
     || $filters['date'] !== '';
 
+/*
+ * Sedan DB11 representeras en persons synlighet enbart av
+ * WordPress post_status. Legacy active-meta används inte
+ * längre i runtime.
+ */
 $people = get_posts(
     array(
         'post_type'      => 'jfa_person',
@@ -29,8 +34,6 @@ $people = get_posts(
         'posts_per_page' => -1,
         'orderby'        => 'title',
         'order'          => 'ASC',
-        'meta_query'     =>
-            jfa_person_profile_active_meta_query(),
     )
 );
 
