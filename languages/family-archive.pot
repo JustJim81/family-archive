@@ -9,16 +9,16 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-28T15:55:02+00:00\n"
+"POT-Creation-Date: 2026-08-28T17:51:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: family-archive\n"
 
 #. Plugin Name of the plugin
 #: family-archive.php
-#: family-archive.php:104
-#: family-archive.php:108
-#: family-archive.php:165
+#: family-archive.php:105
+#: family-archive.php:109
+#: family-archive.php:166
 #: includes/navigation.php:268
 msgid "Family Archive"
 msgstr ""
@@ -43,30 +43,30 @@ msgstr ""
 msgid "https://codeberg.org/Jimmi"
 msgstr ""
 
-#: family-archive.php:178
+#: family-archive.php:179
 msgid "Genealogy engine:"
 msgstr ""
 
-#: family-archive.php:191
+#: family-archive.php:192
 msgid "Available"
 msgstr ""
 
-#: family-archive.php:200
+#: family-archive.php:201
 #: includes/photo-identifications.php:340
 msgid "Not available"
 msgstr ""
 
-#: family-archive.php:213
+#: family-archive.php:214
 msgid "The native genealogy engine is not available."
 msgstr ""
 
 #. translators: 1: current image number, 2: total number of images.
-#: family-archive.php:528
+#: family-archive.php:529
 #, php-format
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: family-archive.php:534
+#: family-archive.php:535
 #: templates/photo-overview.php:423
 msgid "People:"
 msgstr ""
@@ -570,6 +570,7 @@ msgstr ""
 
 #: includes/archive.php:16
 #: includes/navigation.php:296
+#: includes/onboarding.php:731
 #: templates/archive-overview.php:61
 #: templates/family-archive.php:761
 msgid "Archive"
@@ -2079,84 +2080,84 @@ msgstr ""
 msgid "The source links could not be updated: %s"
 msgstr ""
 
-#: includes/installer.php:492
+#: includes/installer.php:687
 msgid "The legacy genealogy provider setting could not be removed."
 msgstr ""
 
-#: includes/installer.php:525
+#: includes/installer.php:720
 msgid "The private storage strategy could not be initialized."
 msgstr ""
 
-#: includes/installer.php:587
+#: includes/installer.php:782
 #, php-format
 msgid "The persistent person identity column could not be installed: %s"
 msgstr ""
 
-#: includes/installer.php:621
+#: includes/installer.php:816
 #, php-format
 msgid "The persistent person identity index could not be installed: %s"
 msgstr ""
 
-#: includes/installer.php:662
+#: includes/installer.php:857
 #, php-format
 msgid "The persistent family identity column could not be installed: %s"
 msgstr ""
 
-#: includes/installer.php:696
+#: includes/installer.php:891
 #, php-format
 msgid "The persistent family identity index could not be installed: %s"
 msgstr ""
 
-#: includes/installer.php:768
+#: includes/installer.php:963
 #, php-format
 msgid "Existing persistent person identities could not be migrated: %s"
 msgstr ""
 
-#: includes/installer.php:840
+#: includes/installer.php:1035
 #, php-format
 msgid "Existing persistent family identities could not be migrated: %s"
 msgstr ""
 
-#: includes/installer.php:898
+#: includes/installer.php:1093
 #, php-format
 msgid "The persistent exclusion identity column could not be installed: %s"
 msgstr ""
 
-#: includes/installer.php:932
+#: includes/installer.php:1127
 #, php-format
 msgid "The persistent exclusion identity index could not be installed: %s"
 msgstr ""
 
-#: includes/installer.php:986
+#: includes/installer.php:1181
 msgid "The photo model is unavailable during the database upgrade."
 msgstr ""
 
 #. translators: 1: album ID, 2: attachment ID.
-#: includes/installer.php:1036
+#: includes/installer.php:1231
 #, php-format
 msgid "Album %1$d contains an invalid image attachment (%2$d)."
 msgstr ""
 
 #. translators: 1: attachment ID, 2: error message.
-#: includes/installer.php:1070
+#: includes/installer.php:1265
 #, php-format
 msgid "Attachment %1$d could not be normalized as a photograph: %2$s"
 msgstr ""
 
 #. translators: %d: attachment ID.
-#: includes/installer.php:1088
+#: includes/installer.php:1283
 #, php-format
 msgid "The normalized photograph for attachment %d could not be verified."
 msgstr ""
 
 #. translators: %d: attachment ID.
-#: includes/installer.php:1107
+#: includes/installer.php:1302
 #, php-format
 msgid "The owner of attachment %d could not be updated to its photograph."
 msgstr ""
 
 #. translators: 1: attachment ID, 2: person ID.
-#: includes/installer.php:1146
+#: includes/installer.php:1341
 #, php-format
 msgid "Attachment %1$d lost its link to person %2$d during photo normalization."
 msgstr ""
@@ -2191,6 +2192,184 @@ msgstr ""
 
 #: includes/navigation.php:437
 msgid "Log out"
+msgstr ""
+
+#: includes/onboarding.php:190
+#: includes/onboarding.php:194
+#: includes/onboarding.php:1507
+#: includes/onboarding.php:1558
+msgid "Set up Family Archive"
+msgstr ""
+
+#: includes/onboarding.php:225
+msgid "The archive settings could not be read."
+msgstr ""
+
+#: includes/onboarding.php:267
+msgid "Enter a name for the family archive."
+msgstr ""
+
+#: includes/onboarding.php:362
+msgid "The archive settings could not be saved."
+msgstr ""
+
+#: includes/onboarding.php:386
+#: includes/onboarding.php:488
+msgid "You do not have permission to configure Family Archive."
+msgstr ""
+
+#: includes/onboarding.php:689
+msgid "Family Archive setup is not finished."
+msgstr ""
+
+#: includes/onboarding.php:704
+msgid "Continue setup"
+msgstr ""
+
+#: includes/onboarding.php:737
+msgid "Genealogy"
+msgstr ""
+
+#: includes/onboarding.php:743
+msgid "Ready"
+msgstr ""
+
+#: includes/onboarding.php:844
+msgid "Name your family archive"
+msgstr ""
+
+#: includes/onboarding.php:853
+msgid "Start with the basic identity of the archive. Logo, colours, homepage text, and advanced URL settings can be changed later under Family Archive Settings."
+msgstr ""
+
+#: includes/onboarding.php:895
+#: includes/settings.php:1979
+msgid "Archive name"
+msgstr ""
+
+#: includes/onboarding.php:921
+msgid "For example: The Andersson Family Archive."
+msgstr ""
+
+#: includes/onboarding.php:934
+#: includes/settings.php:2323
+msgid "Website homepage"
+msgstr ""
+
+#: includes/onboarding.php:962
+msgid "Keep the WordPress homepage"
+msgstr ""
+
+#: includes/onboarding.php:972
+msgid "Family Archive remains available at its own archive address. This is the safest choice for an existing WordPress website."
+msgstr ""
+
+#: includes/onboarding.php:1000
+msgid "Use Family Archive as the homepage"
+msgstr ""
+
+#: includes/onboarding.php:1010
+msgid "The main website address opens Family Archive. WordPress global homepage settings are not changed."
+msgstr ""
+
+#: includes/onboarding.php:1026
+msgid "Language"
+msgstr ""
+
+#. translators: %s: link to WordPress General Settings.
+#: includes/onboarding.php:1048
+#, php-format
+msgid "Family Archive follows the WordPress site language. You can change it under %s."
+msgstr ""
+
+#: includes/onboarding.php:1059
+msgid "Settings → General"
+msgstr ""
+
+#: includes/onboarding.php:1075
+msgid "Continue to genealogy"
+msgstr ""
+
+#: includes/onboarding.php:1112
+msgid "Add genealogical context"
+msgstr ""
+
+#: includes/onboarding.php:1121
+msgid "Genealogy gives photos, documents, and stories their family context. It is optional during setup."
+msgstr ""
+
+#: includes/onboarding.php:1133
+msgid "Import a GEDCOM file"
+msgstr ""
+
+#: includes/onboarding.php:1142
+msgid "If you already use a genealogy program or service, export a GEDCOM file and import it into Family Archive."
+msgstr ""
+
+#: includes/onboarding.php:1151
+msgid "The GEDCOM importer first shows a preview before anything is written to the archive."
+msgstr ""
+
+#: includes/onboarding.php:1179
+msgid "Open GEDCOM importer"
+msgstr ""
+
+#. translators: %d: number of people currently in the archive.
+#: includes/onboarding.php:1194
+#, php-format
+msgid "People currently in the archive: %d"
+msgstr ""
+
+#: includes/onboarding.php:1208
+msgid "You can also skip this step and import GEDCOM later from People & Genealogy."
+msgstr ""
+
+#: includes/onboarding.php:1228
+msgid "Continue"
+msgstr ""
+
+#: includes/onboarding.php:1248
+msgid "Back"
+msgstr ""
+
+#: includes/onboarding.php:1277
+msgid "Family Archive setup is complete."
+msgstr ""
+
+#: includes/onboarding.php:1291
+msgid "Your family archive is ready"
+msgstr ""
+
+#: includes/onboarding.php:1300
+msgid "The foundation is configured. You can now add archive material, refine the visual profile, create family accounts, and continue working with genealogy."
+msgstr ""
+
+#: includes/onboarding.php:1339
+msgid "Finish setup"
+msgstr ""
+
+#: includes/onboarding.php:1365
+msgid "Open Family Archive administration"
+msgstr ""
+
+#: includes/onboarding.php:1385
+msgid "Archive settings"
+msgstr ""
+
+#: includes/onboarding.php:1407
+msgid "View archive"
+msgstr ""
+
+#: includes/onboarding.php:1426
+msgid "Back to genealogy"
+msgstr ""
+
+#: includes/onboarding.php:1517
+msgid "First-time setup is already complete for this installation."
+msgstr ""
+
+#: includes/onboarding.php:1537
+msgid "Open Archive settings"
 msgstr ""
 
 #: includes/parent-relations.php:187
@@ -3548,10 +3727,6 @@ msgstr ""
 msgid "Configure the archive name and visual identity. Branding images are public WordPress media and must not contain private family material."
 msgstr ""
 
-#: includes/settings.php:1979
-msgid "Archive name"
-msgstr ""
-
 #: includes/settings.php:2006
 msgid "Logo"
 msgstr ""
@@ -3606,10 +3781,6 @@ msgstr ""
 
 #: includes/settings.php:2309
 msgid "These colours control the common Family Archive design variables. Some older views still use fixed colours and will be migrated later."
-msgstr ""
-
-#: includes/settings.php:2323
-msgid "Website homepage"
 msgstr ""
 
 #: includes/settings.php:2332

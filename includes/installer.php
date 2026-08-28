@@ -37,6 +37,150 @@ function jfa_install_private_storage_defaults() {
 
 
 /**
+ * Säkerställ en permanent identitet för installationen.
+ *
+ * Detta är inte en databasversion och används inte för
+ * importidentitet. Syftet är endast att kunna känna igen
+ * samma Family Archive-installation över framtida
+ * pluginuppdateringar och återaktiveringar.
+ */
+function jfa_ensure_installation_identity() {
+
+    $installation_id =
+        trim(
+            (string)
+            get_option(
+                'jfa_installation_id',
+                ''
+            )
+        );
+
+
+    if (
+        preg_match(
+            '/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i',
+            $installation_id
+        ) === 1
+    ) {
+        return $installation_id;
+    }
+
+
+    $installation_id =
+        wp_generate_uuid4();
+
+
+    update_option(
+        'jfa_installation_id',
+        $installation_id,
+        false
+    );
+
+
+    return $installation_id;
+}
+
+
+/**
+ * Finns spår av en tidigare Family Archive-installation?
+ *
+ * Kontrollen är avsiktligt bredare än bara jfa_settings
+ * och jfa_db_version. Om någon av dessa options manuellt
+ * har försvunnit ska kvarvarande JFA-tabeller eller
+ * WordPress-innehåll ändå hindra first-install onboarding.
+ */
+function jfa_installation_has_existing_footprint() {
+
+    global $wpdb;
+
+
+    $option_names =
+        array(
+            'jfa_installation_id',
+            'jfa_db_version',
+            'jfa_plugin_version',
+            'jfa_settings',
+            'jfa_private_storage_strategy',
+        );
+
+
+    foreach (
+        $option_names
+        as $option_name
+    ) {
+
+        if (
+            get_option(
+                $option_name,
+                null
+            ) !== null
+        ) {
+            return true;
+        }
+    }
+
+
+    /*
+     * JFA-innehåll i wp_posts räknas som installationsspår
+     * även om posttypen inte hunnit registreras i den
+     * aktuella activation-requesten.
+     */
+    $post_type_pattern =
+        $wpdb->esc_like(
+            'jfa_'
+        )
+        . '%';
+
+
+    $existing_post_id =
+        $wpdb->get_var(
+            $wpdb->prepare(
+                "SELECT ID
+                 FROM {$wpdb->posts}
+                 WHERE post_type LIKE %s
+                 LIMIT 1",
+                $post_type_pattern
+            )
+        );
+
+
+    if ( $existing_post_id ) {
+        return true;
+    }
+
+
+    /*
+     * Även en tom äldre installation har normalt JFA:s
+     * egna tabeller. De är därför en sista durable signal
+     * när både options och innehåll saknas.
+     */
+    $table_pattern =
+        $wpdb->esc_like(
+            $wpdb->prefix
+            . 'jfa_'
+        )
+        . '%';
+
+
+    $existing_table =
+        $wpdb->get_var(
+            $wpdb->prepare(
+                'SHOW TABLES LIKE %s',
+                $table_pattern
+            )
+        );
+
+
+    return (
+        is_string(
+            $existing_table
+        )
+        && $existing_table !== ''
+    );
+}
+
+
+/**
  * Installera grundläggande plugin-data.
  *
  * Funktionen är medvetet icke-destruktiv.
@@ -55,6 +199,8 @@ function jfa_install_plugin_data() {
     jfa_install_genealogy_import_tables();
 
     jfa_install_private_storage_defaults();
+
+    jfa_ensure_installation_identity();
 
 
     if (
@@ -103,6 +249,18 @@ function jfa_install_plugin_data() {
 function jfa_activate_plugin() {
 
     /*
+     * First-install onboarding får endast starta när JFA
+     * verkligen saknade tidigare installationsspår före
+     * aktiveringen.
+     *
+     * Det förhindrar att återaktivering eller uppgradering av
+     * en befintlig installation plötsligt visar setupguiden.
+     */
+    $is_fresh_install =
+        ! jfa_installation_has_existing_footprint();
+
+
+    /*
      * Läs installerad dataversion INNAN grundinstallationen
      * uppdaterar versionsinformationen.
      *
@@ -120,8 +278,20 @@ function jfa_activate_plugin() {
     jfa_install_plugin_data();
 
 
+    $upgrade_result =
+        true;
+
+
+    /*
+     * En verklig nyinstallation har precis fått det aktuella
+     * schemat direkt genom jfa_install_plugin_data().
+     *
+     * Historiska datamigreringar gäller endast installationer
+     * som redan fanns före denna aktivering.
+     */
     if (
-        version_compare(
+        ! $is_fresh_install
+        && version_compare(
             $installed_db_version,
             JFA_DB_VERSION,
             '<'
@@ -155,6 +325,31 @@ function jfa_activate_plugin() {
                 false
             );
         }
+    }
+
+
+    /*
+     * Setup markeras först när grundinstallation och eventuella
+     * migreringar har gått igenom utan WP_Error.
+     */
+    if (
+        $is_fresh_install
+        && ! is_wp_error(
+            $upgrade_result
+        )
+    ) {
+
+        update_option(
+            'jfa_onboarding_status',
+            'pending',
+            false
+        );
+
+        update_option(
+            'jfa_onboarding_redirect_pending',
+            1,
+            false
+        );
     }
 }
 
@@ -1499,6 +1694,14 @@ function jfa_run_upgrades(
  * Kontrollera om pluginets datamodell behöver uppgraderas.
  */
 function jfa_maybe_upgrade() {
+
+    /*
+     * Befintliga aktiva installationer får installations-ID
+     * automatiskt när de uppdateras till en version som
+     * introducerar denna identitet.
+     */
+    jfa_ensure_installation_identity();
+
 
     $installed_db_version =
         (string) get_option(

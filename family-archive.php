@@ -55,6 +55,7 @@ require_once __DIR__ . '/includes/gedcom-relation-writer.php';
 require_once __DIR__ . '/includes/gedcom-event-writer.php';
 require_once __DIR__ . '/includes/gedcom-importer.php';
 require_once __DIR__ . '/includes/installer.php';
+require_once __DIR__ . '/includes/onboarding.php';
 require_once __DIR__ . '/includes/parent-relations.php';
 require_once __DIR__ . '/includes/persons.php';
 require_once __DIR__ . '/includes/providers/class-jfa-native-genealogy-provider.php';
