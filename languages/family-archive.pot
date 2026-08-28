@@ -9,17 +9,17 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-27T15:28:06+00:00\n"
+"POT-Creation-Date: 2026-08-28T15:55:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: family-archive\n"
 
 #. Plugin Name of the plugin
 #: family-archive.php
-#: family-archive.php:103
-#: family-archive.php:107
-#: family-archive.php:164
-#: includes/navigation.php:259
+#: family-archive.php:104
+#: family-archive.php:108
+#: family-archive.php:165
+#: includes/navigation.php:268
 msgid "Family Archive"
 msgstr ""
 
@@ -43,30 +43,30 @@ msgstr ""
 msgid "https://codeberg.org/Jimmi"
 msgstr ""
 
-#: family-archive.php:177
+#: family-archive.php:178
 msgid "Genealogy engine:"
 msgstr ""
 
-#: family-archive.php:190
+#: family-archive.php:191
 msgid "Available"
 msgstr ""
 
-#: family-archive.php:199
+#: family-archive.php:200
 #: includes/photo-identifications.php:340
 msgid "Not available"
 msgstr ""
 
-#: family-archive.php:212
+#: family-archive.php:213
 msgid "The native genealogy engine is not available."
 msgstr ""
 
 #. translators: 1: current image number, 2: total number of images.
-#: family-archive.php:527
+#: family-archive.php:528
 #, php-format
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: family-archive.php:533
+#: family-archive.php:534
 #: templates/photo-overview.php:423
 msgid "People:"
 msgstr ""
@@ -138,7 +138,7 @@ msgid "Manage the photos, albums, and documents in the family archive."
 msgstr ""
 
 #: includes/admin-navigation.php:284
-#: includes/navigation.php:273
+#: includes/navigation.php:282
 #: includes/person-photos.php:115
 #: includes/photo-manager-admin.php:28
 #: includes/photo-manager-admin.php:32
@@ -146,8 +146,8 @@ msgstr ""
 #: includes/photo-overview.php:94
 #: includes/photos.php:14
 #: includes/photos.php:16
-#: includes/settings.php:579
-#: templates/family-archive.php:751
+#: includes/settings.php:1870
+#: templates/family-archive.php:727
 #: templates/photo-overview.php:48
 msgid "Photos"
 msgstr ""
@@ -159,9 +159,9 @@ msgstr ""
 #: includes/admin-navigation.php:299
 #: includes/albums.php:29
 #: includes/albums.php:31
-#: includes/navigation.php:280
+#: includes/navigation.php:289
 #: templates/album-overview.php:38
-#: templates/family-archive.php:768
+#: templates/family-archive.php:744
 msgid "Photo albums"
 msgstr ""
 
@@ -173,7 +173,7 @@ msgstr ""
 #: includes/document-manager-admin.php:18
 #: includes/document-manager-admin.php:22
 #: includes/document-manager-admin.php:824
-#: includes/settings.php:591
+#: includes/settings.php:1882
 msgid "Documents"
 msgstr ""
 
@@ -188,13 +188,13 @@ msgstr ""
 #: includes/admin-navigation.php:359
 #: includes/contributions-admin.php:1104
 #: includes/document-manager-admin.php:1390
-#: includes/navigation.php:266
+#: includes/navigation.php:275
 #: includes/persons.php:14
 #: includes/photo-manager-admin.php:2947
 #: includes/photo-manager-admin.php:3382
 #: includes/photo-manager-admin.php:3788
-#: includes/settings.php:573
-#: templates/family-archive.php:734
+#: includes/settings.php:1864
+#: templates/family-archive.php:710
 #: templates/person-overview.php:59
 msgid "People"
 msgstr ""
@@ -492,7 +492,7 @@ msgstr ""
 #: includes/document-manager-admin.php:930
 #: includes/persons.php:18
 #: includes/photo-manager-admin.php:4692
-#: includes/settings.php:612
+#: includes/settings.php:1903
 #: includes/stories-admin.php:613
 #: templates/archive-overview.php:171
 #: templates/photo-overview.php:97
@@ -569,9 +569,9 @@ msgid "Archive item"
 msgstr ""
 
 #: includes/archive.php:16
-#: includes/navigation.php:287
+#: includes/navigation.php:296
 #: templates/archive-overview.php:61
-#: templates/family-archive.php:785
+#: templates/family-archive.php:761
 msgid "Archive"
 msgstr ""
 
@@ -617,7 +617,7 @@ msgstr ""
 #: includes/archive.php:68
 #: includes/document-ingest-admin.php:1602
 #: includes/document-manager-admin.php:1036
-#: includes/settings.php:636
+#: includes/settings.php:1927
 #: templates/archive-overview.php:114
 msgid "Document type"
 msgstr ""
@@ -1044,14 +1044,14 @@ msgstr ""
 #: includes/photos.php:15
 #: includes/photos.php:17
 #: includes/review-admin.php:416
-#: includes/settings.php:618
+#: includes/settings.php:1909
 #: templates/photo.php:70
 msgid "Photo"
 msgstr ""
 
 #: includes/contributions.php:103
 #: includes/document-manager-admin.php:1354
-#: includes/settings.php:630
+#: includes/settings.php:1921
 #: templates/archive.php:330
 msgid "Document"
 msgstr ""
@@ -2161,35 +2161,35 @@ msgstr ""
 msgid "Attachment %1$d lost its link to person %2$d during photo normalization."
 msgstr ""
 
-#: includes/navigation.php:294
-#: includes/settings.php:597
-#: templates/family-archive.php:802
+#: includes/navigation.php:303
+#: includes/settings.php:1888
+#: templates/family-archive.php:778
 #: templates/person.php:1395
 #: templates/tree.php:56
 msgid "Family tree"
 msgstr ""
 
-#: includes/navigation.php:304
-#: includes/settings.php:603
+#: includes/navigation.php:313
+#: includes/settings.php:1894
 msgid "Contribute"
 msgstr ""
 
-#: includes/navigation.php:320
+#: includes/navigation.php:329
 msgid "Family archive main menu"
 msgstr ""
 
 #. translators: %s: archive name.
-#: includes/navigation.php:335
+#: includes/navigation.php:344
 #: templates/family-archive.php:266
 #, php-format
 msgid "%s – family archive home"
 msgstr ""
 
-#: includes/navigation.php:386
+#: includes/navigation.php:385
 msgid "Menu"
 msgstr ""
 
-#: includes/navigation.php:438
+#: includes/navigation.php:437
 msgid "Log out"
 msgstr ""
 
@@ -2960,7 +2960,7 @@ msgstr ""
 
 #: includes/photo-ingest-admin.php:1080
 #: includes/photo-manager-admin.php:4812
-#: includes/settings.php:624
+#: includes/settings.php:1915
 msgid "Album"
 msgstr ""
 
@@ -3070,7 +3070,7 @@ msgstr ""
 
 #: includes/photo-manager-admin.php:2988
 #: includes/photo-manager-admin.php:3806
-#: includes/settings.php:585
+#: includes/settings.php:1876
 msgid "Albums"
 msgstr ""
 
@@ -3333,53 +3333,65 @@ msgstr ""
 msgid "Select all people who have been reliably identified in the photo."
 msgstr ""
 
-#: includes/private-media.php:523
+#: includes/private-media.php:1065
 msgid "You do not have permission to access this file."
 msgstr ""
 
-#: includes/private-media.php:546
-#: includes/private-media.php:605
+#: includes/private-media.php:1088
+#: includes/private-media.php:1147
 msgid "The file could not be found."
 msgstr ""
 
-#: includes/private-uploads.php:402
+#: includes/private-uploads.php:103
+msgid "The private storage path is not a valid directory outside the web root."
+msgstr ""
+
+#: includes/private-uploads.php:122
+msgid "The private storage directory could not be created."
+msgstr ""
+
+#: includes/private-uploads.php:138
+msgid "The private storage directory is not writable."
+msgstr ""
+
+#: includes/private-uploads.php:586
 msgid "Family Archive private storage is exposed."
 msgstr ""
 
-#: includes/private-uploads.php:412
+#: includes/private-uploads.php:596
 msgid "Files in the private archive directory can be accessed directly from the web. Do not store sensitive family material until the web server blocks direct access to this directory."
 msgstr ""
 
-#: includes/private-uploads.php:425
-#: includes/private-uploads.php:511
+#: includes/private-uploads.php:609
+#: includes/private-uploads.php:695
 msgid "Check private storage again"
 msgstr ""
 
-#: includes/private-uploads.php:452
+#: includes/private-uploads.php:636
 msgid "Automatic private storage verification could not be completed."
 msgstr ""
 
-#: includes/private-uploads.php:460
+#: includes/private-uploads.php:644
 msgid "Family Archive private storage is not writable."
 msgstr ""
 
-#: includes/private-uploads.php:466
+#: includes/private-uploads.php:650
 msgid "Family Archive could not verify private storage protection."
 msgstr ""
 
-#: includes/private-uploads.php:482
+#: includes/private-uploads.php:666
 msgid "The server did not allow the automatic direct-access test to complete. This does not mean that private files are exposed, but Family Archive could not verify the protection automatically from this server."
 msgstr ""
 
-#: includes/private-uploads.php:490
+#: includes/private-uploads.php:674
 msgid "WordPress cannot write to the private archive directory. Check the ownership and permissions of the WordPress uploads directory before adding archive material."
 msgstr ""
 
-#: includes/private-uploads.php:496
+#: includes/private-uploads.php:680
 msgid "The plugin could not determine whether direct web access to the private archive directory is blocked. Check the web server configuration before storing sensitive family material."
 msgstr ""
 
-#: includes/private-uploads.php:539
+#: includes/private-uploads.php:723
 msgid "You do not have permission to perform this check."
 msgstr ""
 
@@ -3483,41 +3495,187 @@ msgstr ""
 msgid "Example: My face is visible in the photo and I do not want it to be published."
 msgstr ""
 
-#: includes/settings.php:529
-#: includes/settings.php:533
+#: includes/settings.php:262
+msgid "Family history."
+msgstr ""
+
+#: includes/settings.php:274
+msgid "Alive and close."
+msgstr ""
+
+#: includes/settings.php:286
+msgid "Explore people, photos, documents, and family relationships — and discover stories that might otherwise be lost over time."
+msgstr ""
+
+#: includes/settings.php:1765
+#: includes/settings.php:1769
 msgid "Settings"
 msgstr ""
 
-#: includes/settings.php:567
+#: includes/settings.php:1825
+msgid "Background"
+msgstr ""
+
+#: includes/settings.php:1831
+msgid "Headings"
+msgstr ""
+
+#: includes/settings.php:1837
+msgid "Primary accent"
+msgstr ""
+
+#: includes/settings.php:1843
+msgid "Secondary accent"
+msgstr ""
+
+#: includes/settings.php:1849
+msgid "Supporting accent"
+msgstr ""
+
+#: includes/settings.php:1858
 msgid "Archive home"
 msgstr ""
 
-#: includes/settings.php:647
+#: includes/settings.php:1938
 msgid "Family Archive Settings"
 msgstr ""
 
-#: includes/settings.php:670
+#: includes/settings.php:1957
+msgid "Archive profile"
+msgstr ""
+
+#: includes/settings.php:1966
+msgid "Configure the archive name and visual identity. Branding images are public WordPress media and must not contain private family material."
+msgstr ""
+
+#: includes/settings.php:1979
 msgid "Archive name"
 msgstr ""
 
-#: includes/settings.php:696
-msgid "Contributions"
+#: includes/settings.php:2006
+msgid "Logo"
 msgstr ""
 
-#: includes/settings.php:720
-msgid "Allow family members to submit material."
+#: includes/settings.php:2018
+msgid "Choose archive logo"
 msgstr ""
 
-#: includes/settings.php:733
+#: includes/settings.php:2024
+msgid "Use as archive logo"
+msgstr ""
+
+#: includes/settings.php:2069
+msgid "Choose logo"
+msgstr ""
+
+#: includes/settings.php:2087
+msgid "Remove logo"
+msgstr ""
+
+#: includes/settings.php:2097
+msgid "Displayed by Family Archive instead of the built-in archive mark when configured."
+msgstr ""
+
+#: includes/settings.php:2110
+msgid "Favicon"
+msgstr ""
+
+#: includes/settings.php:2122
+msgid "Choose archive favicon"
+msgstr ""
+
+#: includes/settings.php:2128
+msgid "Use as archive favicon"
+msgstr ""
+
+#: includes/settings.php:2173
+msgid "Choose favicon"
+msgstr ""
+
+#: includes/settings.php:2193
+msgid "Remove favicon"
+msgstr ""
+
+#: includes/settings.php:2203
+msgid "Used in the browser tab on Family Archive pages without changing the WordPress site icon."
+msgstr ""
+
+#: includes/settings.php:2216
+msgid "Colours"
+msgstr ""
+
+#: includes/settings.php:2309
+msgid "These colours control the common Family Archive design variables. Some older views still use fixed colours and will be migrated later."
+msgstr ""
+
+#: includes/settings.php:2323
+msgid "Website homepage"
+msgstr ""
+
+#: includes/settings.php:2332
+msgid "Choose whether Family Archive should be the main website or remain a separate section of the WordPress site."
+msgstr ""
+
+#: includes/settings.php:2344
+msgid "Homepage behaviour"
+msgstr ""
+
+#: includes/settings.php:2371
+msgid "Use Family Archive as the website homepage"
+msgstr ""
+
+#: includes/settings.php:2382
+msgid "Visitors to the main website address see Family Archive. Existing WordPress homepage settings are preserved and return unchanged if this option is later disabled."
+msgstr ""
+
+#: includes/settings.php:2409
+msgid "Keep the existing WordPress homepage"
+msgstr ""
+
+#. translators: %s: URL to the standalone Family Archive page.
+#: includes/settings.php:2422
+#, php-format
+msgid "Family Archive remains available at %s."
+msgstr ""
+
+#: includes/settings.php:2445
+msgid "Homepage text"
+msgstr ""
+
+#: includes/settings.php:2454
+msgid "Customize the main introduction on the signed-in archive homepage. Leave a field blank to use Family Archive’s translated default text."
+msgstr ""
+
+#: includes/settings.php:2467
+msgid "Main heading"
+msgstr ""
+
+#: includes/settings.php:2510
+msgid "Emphasized line"
+msgstr ""
+
+#: includes/settings.php:2553
+msgid "Introduction"
+msgstr ""
+
+#: includes/settings.php:2590
+msgid "Only this introductory homepage text is configurable in this release. Navigation, buttons, section headings, and other interface text remain part of Family Archive."
+msgstr ""
+
+#: includes/settings.php:2603
 msgid "Routes"
 msgstr ""
 
-#: includes/settings.php:741
+#: includes/settings.php:2611
 msgid "These slugs control the public archive routes."
 msgstr ""
 
-#: includes/settings.php:810
+#: includes/settings.php:2680
 msgid "Content URLs"
+msgstr ""
+
+#: includes/storage/class-jfa-outside-webroot-storage.php:105
+msgid "Storage outside the web root"
 msgstr ""
 
 #: includes/stories-admin.php:175
@@ -3767,7 +3925,7 @@ msgid "Username"
 msgstr ""
 
 #: includes/users-admin.php:747
-#: templates/family-archive.php:416
+#: templates/family-archive.php:397
 msgid "Password"
 msgstr ""
 
@@ -3925,7 +4083,7 @@ msgid "This album does not contain any images yet."
 msgstr ""
 
 #: templates/archive-overview.php:52
-#: templates/family-archive.php:720
+#: templates/family-archive.php:696
 msgid "Explore the archive"
 msgstr ""
 
@@ -4033,7 +4191,7 @@ msgid "Contributed by"
 msgstr ""
 
 #: templates/contribution.php:21
-#: templates/family-archive.php:902
+#: templates/family-archive.php:878
 msgid "Contribute material"
 msgstr ""
 
@@ -4093,147 +4251,135 @@ msgstr ""
 msgid "Incorrect username/email address or password."
 msgstr ""
 
-#: templates/family-archive.php:306
+#: templates/family-archive.php:296
 msgid "Private family archive"
 msgstr ""
 
-#: templates/family-archive.php:310
+#: templates/family-archive.php:300
 msgid "Family history,"
 msgstr ""
 
-#: templates/family-archive.php:312
+#: templates/family-archive.php:302
 msgid "kept together in one place."
 msgstr ""
 
-#: templates/family-archive.php:318
+#: templates/family-archive.php:308
 msgid "Photos, documents, stories, and family relationships from several generations — preserved for the family."
 msgstr ""
 
-#: templates/family-archive.php:357
+#: templates/family-archive.php:338
 msgid "Welcome"
 msgstr ""
 
-#: templates/family-archive.php:360
-#: templates/family-archive.php:444
+#: templates/family-archive.php:341
+#: templates/family-archive.php:425
 msgid "Log in"
 msgstr ""
 
-#: templates/family-archive.php:364
+#: templates/family-archive.php:345
 msgid "The archive is private and only available to users with an account."
 msgstr ""
 
-#: templates/family-archive.php:399
+#: templates/family-archive.php:380
 msgid "Username or email address"
 msgstr ""
 
-#: templates/family-archive.php:434
+#: templates/family-archive.php:415
 msgid "Keep me logged in"
 msgstr ""
 
-#: templates/family-archive.php:452
+#: templates/family-archive.php:433
 msgid "The family archive is private and its contents require you to log in."
 msgstr ""
 
-#: templates/family-archive.php:512
+#: templates/family-archive.php:483
 msgid "Family archive"
 msgstr ""
 
-#: templates/family-archive.php:515
+#: templates/family-archive.php:486
 msgid "Access unavailable"
 msgstr ""
 
-#: templates/family-archive.php:519
+#: templates/family-archive.php:490
 msgid "Your account is signed in but does not have access to the family archive. Contact the administrator if the account should be activated."
 msgstr ""
 
-#: templates/family-archive.php:535
+#: templates/family-archive.php:506
 msgid "Log out →"
 msgstr ""
 
-#: templates/family-archive.php:580
+#: templates/family-archive.php:551
 msgid "The review request has been submitted."
 msgstr ""
 
-#: templates/family-archive.php:589
+#: templates/family-archive.php:560
 msgid "The material is temporarily hidden while an administrator reviews it."
 msgstr ""
 
 #. translators: %s: family member display name.
-#: templates/family-archive.php:609
+#: templates/family-archive.php:580
 #, php-format
 msgid "Welcome back, %s"
 msgstr ""
 
-#: templates/family-archive.php:621
-msgid "Family history."
-msgstr ""
-
-#: templates/family-archive.php:623
-msgid "Alive and close."
-msgstr ""
-
-#: templates/family-archive.php:629
-msgid "Explore people, photos, documents, and family relationships — and discover stories that might otherwise be lost over time."
-msgstr ""
-
-#: templates/family-archive.php:641
+#: templates/family-archive.php:625
 msgid "Explore people"
 msgstr ""
 
-#: templates/family-archive.php:649
+#: templates/family-archive.php:633
 msgid "Browse photos"
 msgstr ""
 
-#: templates/family-archive.php:669
+#: templates/family-archive.php:653
 msgid "Open item in the family archive"
 msgstr ""
 
-#: templates/family-archive.php:723
+#: templates/family-archive.php:699
 msgid "What would you like to find?"
 msgstr ""
 
-#: templates/family-archive.php:737
+#: templates/family-archive.php:713
 msgid "Relatives, families, biographies, and relationships."
 msgstr ""
 
-#: templates/family-archive.php:754
+#: templates/family-archive.php:730
 msgid "Browse photos and identified people."
 msgstr ""
 
-#: templates/family-archive.php:771
+#: templates/family-archive.php:747
 msgid "Albums, photo series, and memories kept together."
 msgstr ""
 
-#: templates/family-archive.php:788
+#: templates/family-archive.php:764
 msgid "Records, wills, letters, and other documents."
 msgstr ""
 
-#: templates/family-archive.php:805
+#: templates/family-archive.php:781
 msgid "Follow relationships and generations through the family."
 msgstr ""
 
-#: templates/family-archive.php:826
-#: templates/family-archive.php:859
+#: templates/family-archive.php:802
+#: templates/family-archive.php:835
 msgid "From the family archive"
 msgstr ""
 
-#: templates/family-archive.php:829
+#: templates/family-archive.php:805
 msgid "A few glimpses"
 msgstr ""
 
-#: templates/family-archive.php:837
+#: templates/family-archive.php:813
 msgid "View all photos →"
 msgstr ""
 
-#: templates/family-archive.php:883
+#: templates/family-archive.php:859
 msgid "Do you have something to add?"
 msgstr ""
 
-#: templates/family-archive.php:886
+#: templates/family-archive.php:862
 msgid "The family archive grows stronger together."
 msgstr ""
 
-#: templates/family-archive.php:890
+#: templates/family-archive.php:866
 msgid "If you have photos, documents, videos, or information that belongs here, you can submit it for review."
 msgstr ""
 

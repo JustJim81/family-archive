@@ -46,9 +46,18 @@ add_filter(
  */
 function jfa_is_family_archive_home() {
 
-    return (bool) get_query_var(
-        'jfa_family_archive'
-    );
+    if (
+        (bool) get_query_var(
+            'jfa_family_archive'
+        )
+    ) {
+        return true;
+    }
+
+
+    return
+        jfa_archive_uses_site_home()
+        && is_front_page();
 }
 
 
@@ -341,25 +350,15 @@ function jfa_render_private_navigation() {
                     );
                 ?>"
             >
-                <svg
-                    class="jfa-private-nav-mark"
-                    viewBox="0 0 92 106"
-                    aria-hidden="true"
-                    focusable="false"
-                >
-                    <path
-                        d="M46 7 C19 23 19 40 45 53 C71 66 72 83 46 99"
-                        class="jfa-brand-helix-pink"
-                    />
-                    <path
-                        d="M46 7 C73 23 73 40 47 53 C21 66 20 83 46 99"
-                        class="jfa-brand-helix-teal"
-                    />
-                    <path d="M32 28 L60 28" class="jfa-brand-helix-rung" />
-                    <path d="M28 43 L64 43" class="jfa-brand-helix-rung" />
-                    <path d="M28 64 L64 64" class="jfa-brand-helix-rung" />
-                    <path d="M32 79 L60 79" class="jfa-brand-helix-rung" />
-                </svg>
+                <?php
+                echo jfa_get_archive_brand_mark_html(
+                    'jfa-private-nav-mark',
+                    array(
+                        'size' =>
+                            'medium',
+                    )
+                );
+                ?>
 
                 <span class="jfa-private-nav-wordmark">
                     <?php

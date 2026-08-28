@@ -787,3 +787,27 @@ body.jfa-page .jfa-home-status p {
     margin: 0;
     color: var(--jfa-muted);
 }
+
+
+/*
+ * Archive Profile logo.
+ *
+ * Samma helper används för de små identitetsmärkena och de
+ * större dekorativa märkena. object-fit gör att logotypens
+ * proportioner bevaras.
+ */
+body.jfa-page img.jfa-archive-brand-logo {
+    display: block;
+    object-fit: contain;
+}
+
+body.jfa-page .jfa-home-public-mark.jfa-archive-brand-logo,
+body.jfa-page .jfa-home-login-art-mark.jfa-archive-brand-logo,
+body.jfa-page .jfa-home-hero-graphic-mark.jfa-archive-brand-logo {
+    object-fit: contain;
+}
+
+body.jfa-page .jfa-home-hero-graphic-mark {
+    width: 100%;
+    height: 100%;
+}

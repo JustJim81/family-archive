@@ -272,25 +272,15 @@ if ( ! is_user_logged_in() ) :
                 );
             ?>"
         >
-            <svg
-                class="jfa-home-public-mark"
-                viewBox="0 0 92 106"
-                aria-hidden="true"
-                focusable="false"
-            >
-                <path
-                    d="M46 7 C19 23 19 40 45 53 C71 66 72 83 46 99"
-                    class="jfa-brand-helix-pink"
-                />
-                <path
-                    d="M46 7 C73 23 73 40 47 53 C21 66 20 83 46 99"
-                    class="jfa-brand-helix-teal"
-                />
-                <path d="M32 28 L60 28" class="jfa-brand-helix-rung" />
-                <path d="M28 43 L64 43" class="jfa-brand-helix-rung" />
-                <path d="M28 64 L64 64" class="jfa-brand-helix-rung" />
-                <path d="M32 79 L60 79" class="jfa-brand-helix-rung" />
-            </svg>
+            <?php
+            echo jfa_get_archive_brand_mark_html(
+                'jfa-home-public-mark',
+                array(
+                    'size' =>
+                        'medium',
+                )
+            );
+            ?>
 
             <span>
                 <?php
@@ -324,24 +314,15 @@ if ( ! is_user_logged_in() ) :
         </div>
 
         <div class="jfa-home-login-art" aria-hidden="true">
-            <svg
-                class="jfa-home-login-art-mark"
-                viewBox="0 0 92 106"
-                focusable="false"
-            >
-                <path
-                    d="M46 7 C19 23 19 40 45 53 C71 66 72 83 46 99"
-                    class="jfa-brand-helix-pink"
-                />
-                <path
-                    d="M46 7 C73 23 73 40 47 53 C21 66 20 83 46 99"
-                    class="jfa-brand-helix-teal"
-                />
-                <path d="M32 28 L60 28" class="jfa-brand-helix-rung" />
-                <path d="M28 43 L64 43" class="jfa-brand-helix-rung" />
-                <path d="M28 64 L64 64" class="jfa-brand-helix-rung" />
-                <path d="M32 79 L60 79" class="jfa-brand-helix-rung" />
-            </svg>
+            <?php
+            echo jfa_get_archive_brand_mark_html(
+                'jfa-home-login-art-mark',
+                array(
+                    'size' =>
+                        'medium_large',
+                )
+            );
+            ?>
 
             <span class="jfa-home-spark jfa-home-spark-1"></span>
             <span class="jfa-home-spark jfa-home-spark-2"></span>
@@ -478,25 +459,15 @@ elseif ( ! jfa_user_can_view_private_archive() ) :
         class="jfa-home-public-brand"
         href="<?php echo esc_url( jfa_family_archive_entry_url() ); ?>"
     >
-        <svg
-            class="jfa-home-public-mark"
-            viewBox="0 0 92 106"
-            aria-hidden="true"
-            focusable="false"
-        >
-            <path
-                d="M46 7 C19 23 19 40 45 53 C71 66 72 83 46 99"
-                class="jfa-brand-helix-pink"
-            />
-            <path
-                d="M46 7 C73 23 73 40 47 53 C21 66 20 83 46 99"
-                class="jfa-brand-helix-teal"
-            />
-            <path d="M32 28 L60 28" class="jfa-brand-helix-rung" />
-            <path d="M28 43 L64 43" class="jfa-brand-helix-rung" />
-            <path d="M28 64 L64 64" class="jfa-brand-helix-rung" />
-            <path d="M32 79 L60 79" class="jfa-brand-helix-rung" />
-        </svg>
+        <?php
+            echo jfa_get_archive_brand_mark_html(
+                'jfa-home-public-mark',
+                array(
+                    'size' =>
+                        'medium',
+                )
+            );
+            ?>
 
         <span>
             <?php
@@ -618,17 +589,30 @@ else :
             </p>
 
             <h1>
-                <?php esc_html_e( 'Family history.', 'family-archive' ); ?><br>
+                <?php
+                echo esc_html(
+                    jfa_get_homepage_text(
+                        'heading'
+                    )
+                );
+                ?><br>
                 <em>
-                    <?php esc_html_e( 'Alive and close.', 'family-archive' ); ?>
+                    <?php
+                    echo esc_html(
+                        jfa_get_homepage_text(
+                            'emphasis'
+                        )
+                    );
+                    ?>
                 </em>
             </h1>
 
             <p class="jfa-home-hero-lead">
                 <?php
-                esc_html_e(
-                    'Explore people, photos, documents, and family relationships — and discover stories that might otherwise be lost over time.',
-                    'family-archive'
+                echo esc_html(
+                    jfa_get_homepage_text(
+                        'intro'
+                    )
                 );
                 ?>
             </p>
@@ -687,23 +671,15 @@ else :
             <?php else : ?>
 
                 <div class="jfa-home-hero-graphic" aria-hidden="true">
-                    <svg
-                        viewBox="0 0 92 106"
-                        focusable="false"
-                    >
-                        <path
-                            d="M46 7 C19 23 19 40 45 53 C71 66 72 83 46 99"
-                            class="jfa-brand-helix-pink"
-                        />
-                        <path
-                            d="M46 7 C73 23 73 40 47 53 C21 66 20 83 46 99"
-                            class="jfa-brand-helix-teal"
-                        />
-                        <path d="M32 28 L60 28" class="jfa-brand-helix-rung" />
-                        <path d="M28 43 L64 43" class="jfa-brand-helix-rung" />
-                        <path d="M28 64 L64 64" class="jfa-brand-helix-rung" />
-                        <path d="M32 79 L60 79" class="jfa-brand-helix-rung" />
-                    </svg>
+                    <?php
+            echo jfa_get_archive_brand_mark_html(
+                'jfa-home-hero-graphic-mark',
+                array(
+                    'size' =>
+                        'medium_large',
+                )
+            );
+            ?>
                 </div>
 
             <?php endif; ?>

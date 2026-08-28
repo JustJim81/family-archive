@@ -468,3 +468,15 @@ body.jfa-page .jfa-family-archive-header p {
         max-width: 160px;
     }
 }
+
+
+/*
+ * Archive Profile logo.
+ *
+ * Behåll samma footprint som fallback-helixen utan att
+ * deformera en logotyp med annan proportion.
+ */
+.jfa-private-nav-mark.jfa-archive-brand-logo {
+    display: block;
+    object-fit: contain;
+}
