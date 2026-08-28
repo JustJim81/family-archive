@@ -70,18 +70,15 @@
              * Uppdatera toolbaren när upload-statusen för
              * en vald attachment ändras.
              */
-            var libraryState =
-                frame.state();
-
+            /*
+             * MediaFrame.Select aktiverar sin Library-state
+             * först när mediaframen renderas/öppnas.
+             *
+             * Selection hämtas därför i frame.open-eventet,
+             * inte direkt efter wp.media().
+             */
             var selection =
-                (
-                    libraryState
-                    && libraryState.get
-                )
-                    ? libraryState.get(
-                        'selection'
-                    )
-                    : null;
+                null;
 
 
             function refreshMediaToolbarAfterUpload(
@@ -121,15 +118,38 @@
             }
 
 
-            if (
-                selection
-                && selection.on
-            ) {
-                selection.on(
-                    'change:uploading',
-                    refreshMediaToolbarAfterUpload
-                );
+            function bindMediaUploadCompletion() {
+                var libraryState =
+                    frame.state();
+
+
+                selection =
+                    (
+                        libraryState
+                        && libraryState.get
+                    )
+                        ? libraryState.get(
+                            'selection'
+                        )
+                        : null;
+
+
+                if (
+                    selection
+                    && selection.on
+                ) {
+                    selection.on(
+                        'change:uploading',
+                        refreshMediaToolbarAfterUpload
+                    );
+                }
             }
+
+
+            frame.on(
+                'open',
+                bindMediaUploadCompletion
+            );
 
 
             frame.on(
