@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Family Archive 0.5.0\n"
+"Project-Id-Version: Family Archive 0.6.0-rc1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/family-archive-"
 "public\n"
 "POT-Creation-Date: 2026-08-29T18:25:31+00:00\n"

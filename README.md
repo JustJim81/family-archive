@@ -10,6 +10,8 @@ Family Archive is not intended to replace dedicated genealogy platforms. Genealo
 
 Family Archive 0.5.0 is the first public stable release.
 
+The current release candidate is **Family Archive 0.6.0-rc1**.
+
 ## Features
 
 ### Family archive

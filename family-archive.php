@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Family Archive
  * Description: Private family archive with genealogy, photos, documents, stories, and contributions.
- * Version: 0.5.0
+ * Version: 0.6.0-rc1
  * Requires at least: 6.2
  * Requires PHP: 8.0
  * Author: Jimmi
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define(
     'JFA_VERSION',
-    '0.5.0'
+    '0.6.0-rc1'
 );
 
 define(

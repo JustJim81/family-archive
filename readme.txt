@@ -1,6 +1,6 @@
 === Family Archive ===
 Tags: genealogy, family history, archive, photos, private
-Stable tag: 0.5.0
+Stable tag: 0.6.0-rc1
 Requires at least: 6.2
 Requires PHP: 8.0
 License: GPLv2 or later
@@ -89,6 +89,20 @@ MyHeritage, Ancestry, and Gramps.
 Yes. Source strings are English and a Swedish translation is bundled.
 
 == Changelog ==
+
+= 0.6.0-rc1 =
+
+* Added first-install onboarding and archive profile configuration.
+* Added Neutral, Classic, and Modern design presets.
+* Added improved photo and document management and ingest workflows.
+* Added searchable person selection across administration workflows.
+* Distinguished people pictured in photographs from people who are contextually related.
+* Added optional source, provenance, creator, institution, rights, and digitization metadata.
+* Improved PDF and multi-part document handling, including direct PDF downloads and complete ZIP downloads.
+* Added support for private storage outside the public web root.
+* Improved contribution review and canonical publication workflows.
+* Improved archive, person, genealogy, and installer reliability.
+* Completed and polished the Swedish translation catalogue and translation metadata.
 
 = 0.5.0 =
 
