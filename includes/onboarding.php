@@ -969,9 +969,17 @@ function jfa_onboarding_render_archive_step() {
 
                         <p class="description">
                             <?php
-                            esc_html_e(
-                                'Family Archive remains available at its own archive address. This is the safest choice for an existing WordPress website.',
-                                'family-archive'
+                            printf(
+                                /* translators: %s: standalone Family Archive URL. */
+                                esc_html__(
+                                    'Family Archive remains available at %s. This is the safest choice for an existing WordPress website.',
+                                    'family-archive'
+                                ),
+                                esc_html(
+                                    jfa_get_standalone_route_url(
+                                        'archive'
+                                    )
+                                )
                             );
                             ?>
                         </p>

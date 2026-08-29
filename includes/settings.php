@@ -12,6 +12,318 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 
 /**
+ * Tillgängliga grafiska profiler.
+ *
+ * Färgerna är profilernas rekommenderade utgångspunkter.
+ * Administratören kan därefter finjustera dem separat.
+ *
+ * Tokens beskriver profilens strukturella formspråk:
+ * typografi, ytor, radier och skuggor.
+ */
+function jfa_design_presets() {
+
+    return array(
+
+        'neutral' => array(
+
+            'label' =>
+                __(
+                    'Neutral',
+                    'family-archive'
+                ),
+
+            'description' =>
+                __(
+                    'Light, cool and understated. Designed to stay behind the archive material rather than signal a particular era or style.',
+                    'family-archive'
+                ),
+
+            'colors' => array(
+                'background' => '#f8fafa',
+                'heading'    => '#182321',
+                'primary'    => '#35635d',
+                'secondary'  => '#94a6a2',
+                'accent'     => '#5f7f79',
+            ),
+
+            'tokens' => array(
+                '--jfa-surface' =>
+                    '#ffffff',
+
+                '--jfa-surface-soft' =>
+                    '#e2e8e6',
+
+                '--jfa-text' =>
+                    '#34413e',
+
+                '--jfa-muted' =>
+                    '#687572',
+
+                '--jfa-border' =>
+                    '#dce4e1',
+
+                '--jfa-font-body' =>
+                    'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+
+                '--jfa-font-heading' =>
+                    'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+
+                '--jfa-radius-sm' =>
+                    '8px',
+
+                '--jfa-radius' =>
+                    '12px',
+
+                '--jfa-radius-lg' =>
+                    '18px',
+
+                '--jfa-radius-button' =>
+                    '12px',
+
+                '--jfa-shadow-sm' =>
+                    '0 1px 2px rgb(24 35 33 / .04), 0 6px 18px rgb(24 35 33 / .05)',
+
+                '--jfa-shadow-hover' =>
+                    '0 2px 4px rgb(24 35 33 / .05), 0 12px 28px rgb(24 35 33 / .08)',
+            ),
+        ),
+
+
+        'classic' => array(
+
+            'label' =>
+                __(
+                    'Classic',
+                    'family-archive'
+                ),
+
+            'description' =>
+                __(
+                    'Editorial, bookish and restrained. Its character comes from typography and proportion rather than sepia or nostalgic colours.',
+                    'family-archive'
+                ),
+
+            'colors' => array(
+                'background' => '#f7f7f4',
+                'heading'    => '#232a31',
+                'primary'    => '#42566b',
+                'secondary'  => '#87939d',
+                'accent'     => '#60778a',
+            ),
+
+            'tokens' => array(
+                '--jfa-surface' =>
+                    '#fcfcfa',
+
+                '--jfa-surface-soft' =>
+                    '#e3e5e2',
+
+                '--jfa-text' =>
+                    '#343b42',
+
+                '--jfa-muted' =>
+                    '#6f777e',
+
+                '--jfa-border' =>
+                    '#d4d8d7',
+
+                '--jfa-font-body' =>
+                    'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+
+                '--jfa-font-heading' =>
+                    'Georgia, "Times New Roman", serif',
+
+                '--jfa-radius-sm' =>
+                    '3px',
+
+                '--jfa-radius' =>
+                    '4px',
+
+                '--jfa-radius-lg' =>
+                    '6px',
+
+                '--jfa-radius-button' =>
+                    '4px',
+
+                '--jfa-shadow-sm' =>
+                    '0 1px 2px rgb(35 42 49 / .035), 0 4px 12px rgb(35 42 49 / .035)',
+
+                '--jfa-shadow-hover' =>
+                    '0 2px 4px rgb(35 42 49 / .04), 0 9px 22px rgb(35 42 49 / .065)',
+            ),
+        ),
+
+
+        'modern' => array(
+
+            'label' =>
+                __(
+                    'Modern',
+                    'family-archive'
+                ),
+
+            'description' =>
+                __(
+                    'Contemporary, image-led and more graphic. Stronger contrast and larger visual gestures give the archive a distinctly digital identity.',
+                    'family-archive'
+                ),
+
+            'colors' => array(
+                'background' => '#ffffff',
+                'heading'    => '#12191f',
+                'primary'    => '#176b78',
+                'secondary'  => '#5c8292',
+                'accent'     => '#2f8794',
+            ),
+
+            'tokens' => array(
+                '--jfa-surface' =>
+                    '#ffffff',
+
+                '--jfa-surface-soft' =>
+                    '#e5f0f2',
+
+                '--jfa-text' =>
+                    '#263238',
+
+                '--jfa-muted' =>
+                    '#66747a',
+
+                '--jfa-border' =>
+                    '#dfe5e7',
+
+                '--jfa-font-body' =>
+                    'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+
+                '--jfa-font-heading' =>
+                    'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+
+                '--jfa-radius-sm' =>
+                    '10px',
+
+                '--jfa-radius' =>
+                    '16px',
+
+                '--jfa-radius-lg' =>
+                    '24px',
+
+                '--jfa-radius-button' =>
+                    '14px',
+
+                '--jfa-shadow-sm' =>
+                    '0 1px 2px rgb(18 25 31 / .035), 0 8px 22px rgb(18 25 31 / .055)',
+
+                '--jfa-shadow-hover' =>
+                    '0 2px 5px rgb(18 25 31 / .045), 0 16px 34px rgb(18 25 31 / .085)',
+            ),
+        ),
+    );
+}
+
+
+/**
+ * Färgprofilen som användes före N14.
+ *
+ * Den finns endast för bakåtkompatibilitet. Den visas inte
+ * som ett val för nya installationer.
+ */
+function jfa_legacy_design_colors() {
+
+    return array(
+        'background' => '#f0eee9',
+        'heading'    => '#1c1917',
+        'primary'    => '#1f5c63',
+        'secondary'  => '#c67b4a',
+        'accent'     => '#8fa38a',
+    );
+}
+
+
+/**
+ * Aktiv grafisk profil.
+ *
+ * Äldre installationer saknar design_preset i den råa
+ * settings-optionen. De betraktas då som legacy tills
+ * administratören aktivt väljer en av de nya profilerna.
+ */
+function jfa_get_design_preset() {
+
+    $saved =
+        get_option(
+            'jfa_settings',
+            array()
+        );
+
+
+    if (
+        ! is_array(
+            $saved
+        )
+        || ! array_key_exists(
+            'design_preset',
+            $saved
+        )
+    ) {
+        return 'legacy';
+    }
+
+
+    $preset =
+        sanitize_key(
+            (string)
+            $saved[
+                'design_preset'
+            ]
+        );
+
+
+    $presets =
+        jfa_design_presets();
+
+
+    return isset(
+        $presets[
+            $preset
+        ]
+    )
+        ? $preset
+        : 'legacy';
+}
+
+
+/**
+ * Definition för en grafisk profil.
+ */
+function jfa_get_design_preset_definition(
+    $preset = ''
+) {
+
+    $preset =
+        $preset !== ''
+            ? sanitize_key(
+                (string)
+                $preset
+            )
+            : jfa_get_design_preset();
+
+
+    $presets =
+        jfa_design_presets();
+
+
+    return isset(
+        $presets[
+            $preset
+        ]
+    )
+        ? $presets[
+            $preset
+        ]
+        : null;
+}
+
+
+/**
  * Standardinställningar för JFA.
  *
  * Slugs lagras redan här, även om befintliga rewrite-regler
@@ -19,8 +331,20 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function jfa_default_settings() {
 
+    $presets =
+        jfa_design_presets();
+
+    $neutral =
+        $presets[
+            'neutral'
+        ];
+
+
     return array(
         'archive_name' => 'Family Archive',
+
+        'design_preset' =>
+            'neutral',
 
         /*
          * Archive Profile.
@@ -43,13 +367,10 @@ function jfa_default_settings() {
          * Dessa fem värden styr den gemensamma designbasen
          * och kan utökas i den större designfasen.
          */
-        'colors' => array(
-            'background' => '#f0eee9',
-            'heading'    => '#1c1917',
-            'primary'    => '#1f5c63',
-            'secondary'  => '#c67b4a',
-            'accent'     => '#8fa38a',
-        ),
+        'colors' =>
+            $neutral[
+                'colors'
+            ],
 
         /*
          * Startsidan använder JFA:s översatta standardtext
@@ -117,6 +438,17 @@ function jfa_get_settings() {
         $defaults,
         $saved
     );
+
+
+    /*
+     * design_preset infördes efter att JFA redan hade
+     * installationer i drift. Saknas nyckeln i rå settings
+     * ska den befintliga designen bevaras.
+     */
+    $settings[
+        'design_preset'
+    ] =
+        jfa_get_design_preset();
 
 
     $saved_colors =
@@ -736,40 +1068,122 @@ function jfa_get_archive_profile_colors() {
  */
 function jfa_get_archive_profile_css() {
 
-    $defaults =
-        jfa_default_settings();
+    $preset =
+        jfa_get_design_preset();
+
+    $definition =
+        jfa_get_design_preset_definition(
+            $preset
+        );
 
     $colors =
         jfa_get_archive_profile_colors();
 
 
     $declarations =
-        array(
-            '--jfa-cream: '
-                . $colors['background'],
-
-            '--jfa-navy: '
-                . $colors['heading'],
-
-            '--jfa-pink: '
-                . $colors['primary'],
-
-            '--jfa-purple: '
-                . $colors['secondary'],
-
-            '--jfa-teal: '
-                . $colors['accent'],
-        );
+        array();
 
 
     /*
-     * Behåll de exakta befintliga dark-varianterna när
-     * standardprofilen används. Vid egna accentfärger får
-     * webbläsaren skapa en närliggande mörk variant.
+     * Legacy lämnar jfa-base:s befintliga strukturella
+     * design orörd. De nya profilerna lägger däremot sina
+     * formspråkstokens ovanpå samma bas.
      */
     if (
-        $colors['primary']
-        !== $defaults['colors']['primary']
+        is_array(
+            $definition
+        )
+        && isset(
+            $definition[
+                'tokens'
+            ]
+        )
+        && is_array(
+            $definition[
+                'tokens'
+            ]
+        )
+    ) {
+
+        foreach (
+            $definition[
+                'tokens'
+            ]
+            as $property => $value
+        ) {
+
+            $declarations[] =
+                $property
+                . ': '
+                . $value;
+        }
+    }
+
+
+    /*
+     * Nya semantiska färgnamn.
+     *
+     * De äldre variabelnamnen behålls som alias under
+     * migrationen så befintliga frontendvyer fortsätter
+     * fungera medan CSS flyttas över stegvis.
+     */
+    $declarations[] =
+        '--jfa-color-background: '
+        . $colors['background'];
+
+    $declarations[] =
+        '--jfa-color-heading: '
+        . $colors['heading'];
+
+    $declarations[] =
+        '--jfa-color-primary: '
+        . $colors['primary'];
+
+    $declarations[] =
+        '--jfa-color-secondary: '
+        . $colors['secondary'];
+
+    $declarations[] =
+        '--jfa-color-accent: '
+        . $colors['accent'];
+
+
+    $declarations[] =
+        '--jfa-cream: '
+        . 'var(--jfa-color-background)';
+
+    $declarations[] =
+        '--jfa-navy: '
+        . 'var(--jfa-color-heading)';
+
+    $declarations[] =
+        '--jfa-pink: '
+        . 'var(--jfa-color-primary)';
+
+    $declarations[] =
+        '--jfa-purple: '
+        . 'var(--jfa-color-secondary)';
+
+    $declarations[] =
+        '--jfa-teal: '
+        . 'var(--jfa-color-accent)';
+
+
+    /*
+     * Nya profiler får alltid mörkare varianter härledda
+     * från sina redigerbara accentfärger.
+     *
+     * Legacy behåller däremot exakt den gamla basdesignens
+     * dark-värden så länge dess ursprungliga färger används.
+     */
+    $legacy_colors =
+        jfa_legacy_design_colors();
+
+
+    if (
+        $preset !== 'legacy'
+        || $colors['primary']
+        !== $legacy_colors['primary']
     ) {
 
         $declarations[] =
@@ -781,8 +1195,9 @@ function jfa_get_archive_profile_css() {
 
 
     if (
-        $colors['accent']
-        !== $defaults['colors']['accent']
+        $preset !== 'legacy'
+        || $colors['accent']
+        !== $legacy_colors['accent']
     ) {
 
         $declarations[] =
@@ -832,6 +1247,38 @@ add_action(
     'wp_enqueue_scripts',
     'jfa_enqueue_archive_profile_styles',
     30
+);
+
+
+/**
+ * Exponera aktiv designprofil som body-klass.
+ *
+ * Det ger senare komponentmigreringar ett stabilt hook utan
+ * att skapa separata stylesheets eller WordPress-teman.
+ */
+function jfa_archive_profile_body_classes(
+    $classes
+) {
+
+    if (
+        function_exists(
+            'jfa_is_private_archive_page'
+        )
+        && jfa_is_private_archive_page()
+    ) {
+
+        $classes[] =
+            'jfa-design-preset-'
+            . jfa_get_design_preset();
+    }
+
+
+    return $classes;
+}
+
+add_filter(
+    'body_class',
+    'jfa_archive_profile_body_classes'
 );
 
 
@@ -1247,6 +1694,70 @@ function jfa_sanitize_settings( $input ) {
     $output = $defaults;
 
 
+    $current_design_preset =
+        jfa_get_design_preset();
+
+    $design_preset =
+        isset(
+            $input[
+                'design_preset'
+            ]
+        )
+            ? sanitize_key(
+                wp_unslash(
+                    $input[
+                        'design_preset'
+                    ]
+                )
+            )
+            : $current_design_preset;
+
+
+    $design_presets =
+        jfa_design_presets();
+
+
+    if (
+        isset(
+            $design_presets[
+                $design_preset
+            ]
+        )
+    ) {
+
+        $output[
+            'design_preset'
+        ] =
+            $design_preset;
+
+    } elseif (
+        $design_preset === 'legacy'
+        && $current_design_preset
+        === 'legacy'
+    ) {
+
+        $output[
+            'design_preset'
+        ] =
+            'legacy';
+
+    } else {
+
+        $output[
+            'design_preset'
+        ] =
+            isset(
+                $design_presets[
+                    $current_design_preset
+                ]
+            )
+                ? $current_design_preset
+                : $defaults[
+                    'design_preset'
+                ];
+    }
+
+
     if ( isset( $input['archive_name'] ) ) {
 
         $name = sanitize_text_field(
@@ -1261,18 +1772,71 @@ function jfa_sanitize_settings( $input ) {
     }
 
 
-    $homepage_mode =
-        isset(
-            $input['homepage_mode']
-        )
-            ? sanitize_key(
-                wp_unslash(
-                    $input['homepage_mode']
-                )
+    /*
+     * Settings-sidan innehåller flera oberoende delar.
+     *
+     * Webbläsare kan återställa ett tidigare radio-state
+     * utan att användaren aktivt har ändrat fältet. När
+     * settings-admin.js skickar en touched-markör ska därför
+     * homepage_mode endast ändras om användaren faktiskt har
+     * gjort ett nytt val.
+     *
+     * Saknas markören helt behålls det äldre API-beteendet,
+     * så programmatisk sanering och befintliga anrop kan
+     * fortfarande skicka homepage_mode direkt.
+     */
+    $homepage_mode_touch_marker =
+        array_key_exists(
+            'homepage_mode_touched',
+            $input
+        );
+
+
+    $homepage_mode_touched =
+        ! $homepage_mode_touch_marker
+        || (
+            isset(
+                $input[
+                    'homepage_mode_touched'
+                ]
             )
-            : $defaults[
-                'homepage_mode'
-            ];
+            && sanitize_text_field(
+                wp_unslash(
+                    $input[
+                        'homepage_mode_touched'
+                    ]
+                )
+            ) === '1'
+        );
+
+
+    if (
+        $homepage_mode_touch_marker
+        && ! $homepage_mode_touched
+    ) {
+
+        $homepage_mode =
+            jfa_get_homepage_mode();
+
+    } else {
+
+        $homepage_mode =
+            isset(
+                $input[
+                    'homepage_mode'
+                ]
+            )
+                ? sanitize_key(
+                    wp_unslash(
+                        $input[
+                            'homepage_mode'
+                        ]
+                    )
+                )
+                : $defaults[
+                    'homepage_mode'
+                ];
+    }
 
 
     $output['homepage_mode'] =
@@ -1799,6 +2363,13 @@ function jfa_settings_admin_page() {
     $settings = jfa_get_settings();
 
 
+    $design_presets =
+        jfa_design_presets();
+
+    $design_preset =
+        jfa_get_design_preset();
+
+
     $logo_attachment_id =
         jfa_get_archive_logo_attachment_id();
 
@@ -2214,6 +2785,162 @@ function jfa_settings_admin_page() {
                     <th scope="row">
                         <?php
                         esc_html_e(
+                            'Design profile',
+                            'family-archive'
+                        );
+                        ?>
+                    </th>
+
+                    <td>
+
+                        <?php if (
+                            $design_preset
+                            === 'legacy'
+                        ) : ?>
+
+                            <label class="jfa-design-preset-legacy">
+
+                                <input
+                                    type="radio"
+                                    name="jfa_settings[design_preset]"
+                                    value="legacy"
+                                    checked
+                                >
+
+                                <span>
+                                    <strong>
+                                        <?php
+                                        esc_html_e(
+                                            'Previous design',
+                                            'family-archive'
+                                        );
+                                        ?>
+                                    </strong>
+
+                                    <span>
+                                        <?php
+                                        esc_html_e(
+                                            'This installation keeps its existing appearance until you actively choose a new design profile.',
+                                            'family-archive'
+                                        );
+                                        ?>
+                                    </span>
+                                </span>
+
+                            </label>
+
+                        <?php endif; ?>
+
+
+                        <div class="jfa-design-presets">
+
+                            <?php foreach (
+                                $design_presets
+                                as $preset_key => $preset
+                            ) : ?>
+
+                                <label
+                                    class="jfa-design-preset"
+                                    data-jfa-design-preset-card
+                                >
+
+                                    <input
+                                        type="radio"
+                                        name="jfa_settings[design_preset]"
+                                        value="<?php
+                                            echo esc_attr(
+                                                $preset_key
+                                            );
+                                        ?>"
+                                        data-jfa-design-preset
+                                        data-jfa-preset-colors="<?php
+                                            echo esc_attr(
+                                                wp_json_encode(
+                                                    $preset[
+                                                        'colors'
+                                                    ]
+                                                )
+                                            );
+                                        ?>"
+                                        <?php
+                                        checked(
+                                            $design_preset,
+                                            $preset_key
+                                        );
+                                        ?>
+                                    >
+
+                                    <span class="jfa-design-preset-content">
+
+                                        <strong>
+                                            <?php
+                                            echo esc_html(
+                                                $preset[
+                                                    'label'
+                                                ]
+                                            );
+                                            ?>
+                                        </strong>
+
+                                        <span class="jfa-design-preset-description">
+                                            <?php
+                                            echo esc_html(
+                                                $preset[
+                                                    'description'
+                                                ]
+                                            );
+                                            ?>
+                                        </span>
+
+                                        <span
+                                            class="jfa-design-preset-swatches"
+                                            aria-hidden="true"
+                                        >
+
+                                            <?php foreach (
+                                                $preset[
+                                                    'colors'
+                                                ]
+                                                as $preset_color
+                                            ) : ?>
+
+                                                <span
+                                                    style="background: <?php
+                                                        echo esc_attr(
+                                                            $preset_color
+                                                        );
+                                                    ?>;"
+                                                ></span>
+
+                                            <?php endforeach; ?>
+
+                                        </span>
+
+                                    </span>
+
+                                </label>
+
+                            <?php endforeach; ?>
+
+                        </div>
+
+                        <p class="description">
+                            <?php
+                            esc_html_e(
+                                'Choosing a profile sets its recommended colour palette. You can fine-tune the colours below afterwards.',
+                                'family-archive'
+                            );
+                            ?>
+                        </p>
+
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <th scope="row">
+                        <?php
+                        esc_html_e(
                             'Colours',
                             'family-archive'
                         );
@@ -2250,6 +2977,11 @@ function jfa_settings_admin_page() {
                                             );
                                         ?>"
                                         data-jfa-color-picker
+                                        data-jfa-color-key="<?php
+                                            echo esc_attr(
+                                                $color_key
+                                            );
+                                        ?>"
                                     >
 
                                     <div class="jfa-profile-color-fields">
@@ -2294,6 +3026,11 @@ function jfa_settings_admin_page() {
                                             spellcheck="false"
                                             autocomplete="off"
                                             data-jfa-color-text
+                                            data-jfa-color-key="<?php
+                                                echo esc_attr(
+                                                    $color_key
+                                                );
+                                            ?>"
                                         >
 
                                     </div>
@@ -2350,7 +3087,14 @@ function jfa_settings_admin_page() {
 
                     <td>
 
-                        <fieldset>
+                        <fieldset
+                            data-jfa-homepage-mode-group
+                            data-jfa-homepage-mode-current="<?php
+                                echo esc_attr(
+                                    jfa_get_homepage_mode()
+                                );
+                            ?>"
+                        >
 
                             <label>
 
@@ -2358,6 +3102,8 @@ function jfa_settings_admin_page() {
                                     type="radio"
                                     name="jfa_settings[homepage_mode]"
                                     value="archive"
+                                    autocomplete="off"
+                                    data-jfa-homepage-mode
                                     <?php
                                     checked(
                                         jfa_get_homepage_mode(),
@@ -2396,6 +3142,8 @@ function jfa_settings_admin_page() {
                                     type="radio"
                                     name="jfa_settings[homepage_mode]"
                                     value="wordpress"
+                                    autocomplete="off"
+                                    data-jfa-homepage-mode
                                     <?php
                                     checked(
                                         jfa_get_homepage_mode(),
@@ -2437,7 +3185,116 @@ function jfa_settings_admin_page() {
                     </td>
                 </tr>
 
-            </table>
+
+
+                <tr>
+                    <th scope="row">
+                        <?php
+                        esc_html_e(
+                            'Archive address',
+                            'family-archive'
+                        );
+                        ?>
+                    </th>
+
+                    <td>
+
+                        <div
+                            class="jfa-archive-address"
+                            data-jfa-archive-address
+                            data-jfa-archive-standalone-url="<?php
+                                echo esc_url(
+                                    jfa_get_standalone_route_url(
+                                        'archive'
+                                    )
+                                );
+                            ?>"
+                            data-jfa-archive-home-url="<?php
+                                echo esc_url(
+                                    home_url(
+                                        '/'
+                                    )
+                                );
+                            ?>"
+                        >
+
+                            <input
+                                type="url"
+                                class="regular-text code"
+                                value="<?php
+                                    echo esc_url(
+                                        jfa_family_archive_entry_url()
+                                    );
+                                ?>"
+                                readonly
+                                data-jfa-archive-address-input
+                            >
+
+                            <button
+                                type="button"
+                                class="button"
+                                data-jfa-copy-archive-address
+                                data-jfa-copy-success="<?php
+                                    echo esc_attr__(
+                                        'Copied.',
+                                        'family-archive'
+                                    );
+                                ?>"
+                                data-jfa-copy-failure="<?php
+                                    echo esc_attr__(
+                                        'Could not copy the address.',
+                                        'family-archive'
+                                    );
+                                ?>"
+                            >
+                                <?php
+                                esc_html_e(
+                                    'Copy address',
+                                    'family-archive'
+                                );
+                                ?>
+                            </button>
+
+                            <a
+                                class="button"
+                                href="<?php
+                                    echo esc_url(
+                                        jfa_family_archive_entry_url()
+                                    );
+                                ?>"
+                                target="_blank"
+                                rel="noopener"
+                                data-jfa-open-archive-address
+                            >
+                                <?php
+                                esc_html_e(
+                                    'Open archive',
+                                    'family-archive'
+                                );
+                                ?>
+                            </a>
+
+                            <span
+                                class="description"
+                                aria-live="polite"
+                                data-jfa-copy-archive-status
+                            ></span>
+
+                        </div>
+
+                        <p class="description">
+                            <?php
+                            esc_html_e(
+                                'Use this address when linking to Family Archive from the WordPress homepage, a menu, an email, or another website.',
+                                'family-archive'
+                            );
+                            ?>
+                        </p>
+
+                    </td>
+                </tr>
+
+</table>
 
 
             <h2>
@@ -2684,8 +3541,12 @@ function jfa_settings_admin_page() {
             ?></h2>
 
             <p>
-                URL bases for individual archive items.
-                Keep these different from the overview routes above.
+                <?php
+                esc_html_e(
+                    'URL bases for individual archive items. Keep these different from the overview routes above.',
+                    'family-archive'
+                );
+                ?>
             </p>
 
             <table class="form-table" role="presentation">

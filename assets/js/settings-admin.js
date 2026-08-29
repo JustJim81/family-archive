@@ -316,3 +316,379 @@
         }
     );
 })(jQuery);
+
+
+/*
+ * N14: design preset colour application.
+ *
+ * Ett profilval fyller de befintliga färgfälten med
+ * profilens rekommenderade palett. Därefter är fälten helt
+ * vanliga och kan finjusteras före eller efter sparning.
+ */
+(function () {
+    'use strict';
+
+    const presetInputs =
+        document.querySelectorAll(
+            '[data-jfa-design-preset]'
+        );
+
+    if (!presetInputs.length) {
+        return;
+    }
+
+    const applyPresetColors =
+        function (input) {
+
+            let colors = null;
+
+            try {
+
+                colors =
+                    JSON.parse(
+                        input.dataset.jfaPresetColors
+                        || '{}'
+                    );
+
+            } catch (error) {
+
+                return;
+            }
+
+
+            Object.entries(
+                colors
+            ).forEach(
+                function (
+                    entry
+                ) {
+
+                    const key =
+                        entry[0];
+
+                    const value =
+                        entry[1];
+
+
+                    const picker =
+                        document.querySelector(
+                            '[data-jfa-color-picker]'
+                            + '[data-jfa-color-key="'
+                            + key
+                            + '"]'
+                        );
+
+                    const text =
+                        document.querySelector(
+                            '[data-jfa-color-text]'
+                            + '[data-jfa-color-key="'
+                            + key
+                            + '"]'
+                        );
+
+
+                    if (picker) {
+                        picker.value =
+                            value;
+                    }
+
+
+                    if (text) {
+                        text.value =
+                            value;
+                    }
+                }
+            );
+        };
+
+
+    presetInputs.forEach(
+        function (
+            input
+        ) {
+
+            input.addEventListener(
+                'change',
+                function () {
+
+                    if (
+                        input.checked
+                    ) {
+                        applyPresetColors(
+                            input
+                        );
+                    }
+                }
+            );
+        }
+    );
+}());
+
+
+/*
+ * N14: homepage mode save isolation.
+ *
+ * Utgå alltid från serverns faktiskt sparade värde när
+ * settings-sidan laddas. Det neutraliserar eventuell
+ * formuläråterställning från webbläsaren.
+ *
+ * En separat touched-markör talar sedan om för PHP om
+ * användaren verkligen har ändrat startsideläget under den
+ * aktuella sidvisningen.
+ */
+(function () {
+    'use strict';
+
+    const group =
+        document.querySelector(
+            '[data-jfa-homepage-mode-group]'
+        );
+
+    if (!group) {
+        return;
+    }
+
+
+    const radios =
+        group.querySelectorAll(
+            '[data-jfa-homepage-mode]'
+        );
+
+    const current =
+        group.dataset
+            .jfaHomepageModeCurrent
+        || 'wordpress';
+
+
+    radios.forEach(
+        function (radio) {
+
+            radio.checked =
+                radio.value === current;
+        }
+    );
+
+
+    const archiveAddress =
+        document.querySelector(
+            '[data-jfa-archive-address]'
+        );
+
+
+    const syncArchiveAddress =
+        function () {
+
+            if (
+                ! archiveAddress
+            ) {
+                return;
+            }
+
+
+            const selected =
+                group.querySelector(
+                    '[data-jfa-homepage-mode]:checked'
+                );
+
+
+            const url =
+                selected
+                && selected.value
+                    === 'archive'
+                    ? archiveAddress.dataset
+                        .jfaArchiveHomeUrl
+                    : archiveAddress.dataset
+                        .jfaArchiveStandaloneUrl;
+
+
+            const input =
+                archiveAddress.querySelector(
+                    '[data-jfa-archive-address-input]'
+                );
+
+            const openLink =
+                archiveAddress.querySelector(
+                    '[data-jfa-open-archive-address]'
+                );
+
+
+            if (input) {
+                input.value =
+                    url || '';
+            }
+
+
+            if (openLink) {
+                openLink.href =
+                    url || '#';
+            }
+        };
+
+
+    syncArchiveAddress();
+
+
+    const touched =
+        document.createElement(
+            'input'
+        );
+
+    touched.type =
+        'hidden';
+
+    touched.name =
+        'jfa_settings[homepage_mode_touched]';
+
+    touched.value =
+        '0';
+
+    group.appendChild(
+        touched
+    );
+
+
+    radios.forEach(
+        function (radio) {
+
+            radio.addEventListener(
+                'change',
+                function () {
+
+                    touched.value =
+                        '1';
+
+                    syncArchiveAddress();
+                }
+            );
+        }
+    );
+}());
+
+
+/*
+ * N14: copy archive address.
+ *
+ * Clipboard API kräver normalt secure context. Därför finns
+ * även en kompatibel fallback för lokal HTTP-utveckling.
+ */
+(function () {
+    'use strict';
+
+    const container =
+        document.querySelector(
+            '[data-jfa-archive-address]'
+        );
+
+    if (!container) {
+        return;
+    }
+
+
+    const input =
+        container.querySelector(
+            '[data-jfa-archive-address-input]'
+        );
+
+    const button =
+        container.querySelector(
+            '[data-jfa-copy-archive-address]'
+        );
+
+    const status =
+        container.querySelector(
+            '[data-jfa-copy-archive-status]'
+        );
+
+
+    if (
+        ! input
+        || ! button
+    ) {
+        return;
+    }
+
+
+    const showStatus =
+        function (
+            message
+        ) {
+
+            if (status) {
+                status.textContent =
+                    message;
+            }
+        };
+
+
+    const fallbackCopy =
+        function () {
+
+            input.focus();
+            input.select();
+            input.setSelectionRange(
+                0,
+                input.value.length
+            );
+
+            const copied =
+                document.execCommand(
+                    'copy'
+                );
+
+            input.blur();
+
+            return copied;
+        };
+
+
+    button.addEventListener(
+        'click',
+        async function () {
+
+            let copied =
+                false;
+
+
+            try {
+
+                if (
+                    navigator.clipboard
+                    && window.isSecureContext
+                ) {
+
+                    await navigator.clipboard
+                        .writeText(
+                            input.value
+                        );
+
+                    copied =
+                        true;
+
+                } else {
+
+                    copied =
+                        fallbackCopy();
+                }
+
+            } catch (error) {
+
+                try {
+                    copied =
+                        fallbackCopy();
+                } catch (fallbackError) {
+                    copied =
+                        false;
+                }
+            }
+
+
+            showStatus(
+                copied
+                    ? button.dataset
+                        .jfaCopySuccess
+                    : button.dataset
+                        .jfaCopyFailure
+            );
+        }
+    );
+}());

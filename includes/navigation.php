@@ -55,9 +55,68 @@ function jfa_is_family_archive_home() {
     }
 
 
-    return
-        jfa_archive_uses_site_home()
-        && is_front_page();
+    if (
+        ! jfa_archive_uses_site_home()
+        || ! is_front_page()
+    ) {
+        return false;
+    }
+
+
+    /*
+     * JFA:s virtuella routes kan sakna ett vanligt
+     * WordPress-inlägg eller en vanlig sida. WordPress kan
+     * därför i vissa konfigurationer samtidigt betrakta en
+     * sådan request som front page.
+     *
+     * Site-home-läget får aldrig vinna över en explicit
+     * JFA-route.
+     */
+    foreach (
+        array(
+            'jfa_person_overview',
+            'jfa_photo_overview',
+            'jfa_album_overview',
+            'jfa_archive_overview',
+            'jfa_tree',
+            'jfa_contribution_page',
+        )
+        as $route_query_var
+    ) {
+
+        if (
+            (bool) get_query_var(
+                $route_query_var
+            )
+        ) {
+            return false;
+        }
+    }
+
+
+    /*
+     * När Family Archive använder webbplatsens huvud-URL
+     * ska endast den faktiska root-requesten betraktas som
+     * arkivstartsida.
+     */
+    global $wp;
+
+
+    if (
+        isset(
+            $wp->request
+        )
+        && trim(
+            (string)
+            $wp->request,
+            '/'
+        ) !== ''
+    ) {
+        return false;
+    }
+
+
+    return true;
 }
 
 
@@ -212,6 +271,182 @@ function jfa_archive_body_classes( $classes ) {
 add_filter(
     'body_class',
     'jfa_archive_body_classes'
+);
+
+
+/**
+ * Titel för aktuell JFA-vy.
+ *
+ * WordPress-webbplatsens globala namn används inte som
+ * dokumentidentitet inne i Family Archive.
+ */
+function jfa_archive_document_section_title() {
+
+    if (
+        jfa_is_family_archive_home()
+    ) {
+        return '';
+    }
+
+
+    if (
+        function_exists(
+            'jfa_is_person_overview'
+        )
+        && jfa_is_person_overview()
+    ) {
+        return __(
+            'People',
+            'family-archive'
+        );
+    }
+
+
+    if (
+        function_exists(
+            'jfa_is_photo_overview'
+        )
+        && jfa_is_photo_overview()
+    ) {
+        return __(
+            'Photos',
+            'family-archive'
+        );
+    }
+
+
+    if (
+        function_exists(
+            'jfa_is_album_overview'
+        )
+        && jfa_is_album_overview()
+    ) {
+        return __(
+            'Photo albums',
+            'family-archive'
+        );
+    }
+
+
+    if (
+        function_exists(
+            'jfa_is_archive_overview'
+        )
+        && jfa_is_archive_overview()
+    ) {
+        return __(
+            'Archive',
+            'family-archive'
+        );
+    }
+
+
+    if (
+        function_exists(
+            'jfa_is_tree_page'
+        )
+        && jfa_is_tree_page()
+    ) {
+        return __(
+            'Family tree',
+            'family-archive'
+        );
+    }
+
+
+    if (
+        function_exists(
+            'jfa_is_contribution_page'
+        )
+        && jfa_is_contribution_page()
+    ) {
+        return __(
+            'Contribute material',
+            'family-archive'
+        );
+    }
+
+
+    if (
+        is_singular(
+            array(
+                'jfa_person',
+                'jfa_photo',
+                'jfa_album',
+                'jfa_archive',
+            )
+        )
+    ) {
+
+        $title =
+            trim(
+                (string)
+                get_the_title(
+                    get_queried_object_id()
+                )
+            );
+
+
+        if (
+            $title !== ''
+        ) {
+            return $title;
+        }
+    }
+
+
+    return '';
+}
+
+
+/**
+ * JFA:s dokumenttitel.
+ *
+ * Exempel:
+ *
+ *   Photos – Family Archive
+ *   Anna Andersson – Family Archive
+ *
+ * Vanliga WordPress-sidor påverkas inte.
+ */
+function jfa_archive_document_title(
+    $title
+) {
+
+    if (
+        ! jfa_is_private_archive_page()
+    ) {
+        return $title;
+    }
+
+
+    $archive_name =
+        jfa_get_archive_name();
+
+    $section_title =
+        jfa_archive_document_section_title();
+
+
+    if (
+        $section_title === ''
+        || $section_title
+        === $archive_name
+    ) {
+        return $archive_name;
+    }
+
+
+    return sprintf(
+        '%1$s – %2$s',
+        $section_title,
+        $archive_name
+    );
+}
+
+add_filter(
+    'pre_get_document_title',
+    'jfa_archive_document_title',
+    100
 );
 
 
@@ -500,6 +735,10 @@ function jfa_enqueue_navigation_assets() {
         plugin_dir_path( __FILE__ )
         . '../assets/css/navigation.css';
 
+    $design_presets_css_path =
+        plugin_dir_path( __FILE__ )
+        . '../assets/css/design-presets.css';
+
     $navigation_js_path =
         plugin_dir_path( __FILE__ )
         . '../assets/js/navigation.js';
@@ -532,6 +771,27 @@ function jfa_enqueue_navigation_assets() {
             )
             : JFA_VERSION
     );
+
+
+    wp_enqueue_style(
+        'jfa-design-presets',
+        plugins_url(
+            '../assets/css/design-presets.css',
+            __FILE__
+        ),
+        array(
+            'jfa-base',
+            'jfa-navigation',
+        ),
+        file_exists(
+            $design_presets_css_path
+        )
+            ? (string) filemtime(
+                $design_presets_css_path
+            )
+            : JFA_VERSION
+    );
+
 
     if ( jfa_user_can_view_private_archive() ) {
         wp_enqueue_script(
