@@ -1276,23 +1276,6 @@ if ( $portrait_id ) {
         <?php endif; ?>
 
 
-        <!-- =================================================
-             TIDSLINJE
-             ================================================= -->
-
-        <?php
-
-        $timeline_html =
-            jfa_render_person_timeline(
-                $post_id,
-                $person
-            );
-
-        if ( $timeline_html ) {
-            echo $timeline_html;
-        }
-
-        ?>
 
 
         <!-- =================================================
