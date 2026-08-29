@@ -91,6 +91,201 @@ function jfa_normalize_photo_people( $people ) {
 }
 
 
+
+/**
+ * Hämta fotografiets kanoniska personrelationer.
+ *
+ * pictured:
+ * Personen är faktiskt avbildad.
+ *
+ * related:
+ * Personen har anknytning till fotografiet men är inte
+ * avbildad.
+ *
+ * Om äldre data råkar innehålla samma person i båda
+ * relationerna har pictured alltid företräde.
+ */
+function jfa_get_photo_person_relations( $photo_id ) {
+
+    $photo_id =
+        absint(
+            $photo_id
+        );
+
+    if (
+        ! $photo_id
+        || get_post_type(
+            $photo_id
+        ) !== 'jfa_photo'
+    ) {
+        return array(
+            'pictured' =>
+                array(),
+
+            'related' =>
+                array(),
+        );
+    }
+
+
+    $pictured =
+        get_post_meta(
+            $photo_id,
+            '_jfa_photo_people',
+            true
+        );
+
+    $related =
+        get_post_meta(
+            $photo_id,
+            '_jfa_photo_related_people',
+            true
+        );
+
+
+    $pictured =
+        jfa_normalize_photo_people(
+            is_array( $pictured )
+                ? $pictured
+                : array()
+        );
+
+    $related =
+        jfa_normalize_photo_people(
+            is_array( $related )
+                ? $related
+                : array()
+        );
+
+
+    /*
+     * En avbildad person ska aldrig samtidigt beskrivas som
+     * endast relaterad till samma fotografi.
+     */
+    $related =
+        array_values(
+            array_diff(
+                $related,
+                $pictured
+            )
+        );
+
+
+    return array(
+        'pictured' =>
+            $pictured,
+
+        'related' =>
+            $related,
+    );
+}
+
+
+/**
+ * Uppdatera fotografiets personrelationer kanoniskt.
+ *
+ * Endast nycklar som skickas in ändras.
+ *
+ * Tillåtna nycklar:
+ * - pictured
+ * - related
+ *
+ * pictured har alltid företräde framför related.
+ *
+ * @return true|WP_Error
+ */
+function jfa_update_photo_person_relations(
+    $photo_id,
+    $changes
+) {
+
+    $photo_id =
+        absint(
+            $photo_id
+        );
+
+    if (
+        ! $photo_id
+        || get_post_type(
+            $photo_id
+        ) !== 'jfa_photo'
+    ) {
+        return new WP_Error(
+            'jfa_invalid_photo_relation_target',
+            __(
+                'The photograph could not be found.',
+                'family-archive'
+            )
+        );
+    }
+
+
+    $current =
+        jfa_get_photo_person_relations(
+            $photo_id
+        );
+
+
+    $pictured =
+        array_key_exists(
+            'pictured',
+            $changes
+        )
+            ? jfa_normalize_photo_people(
+                (array) $changes[
+                    'pictured'
+                ]
+            )
+            : $current[
+                'pictured'
+            ];
+
+
+    $related =
+        array_key_exists(
+            'related',
+            $changes
+        )
+            ? jfa_normalize_photo_people(
+                (array) $changes[
+                    'related'
+                ]
+            )
+            : $current[
+                'related'
+            ];
+
+
+    /*
+     * Kanonisk regel:
+     * avbildad person vinner alltid över relaterad person.
+     */
+    $related =
+        array_values(
+            array_diff(
+                $related,
+                $pictured
+            )
+        );
+
+
+    update_post_meta(
+        $photo_id,
+        '_jfa_photo_people',
+        $pictured
+    );
+
+    update_post_meta(
+        $photo_id,
+        '_jfa_photo_related_people',
+        $related
+    );
+
+
+    return true;
+}
+
+
 /**
  * Skapa eller reparera det kanoniska jfa_photo-objektet
  * för ett privat bild-attachment.
@@ -187,31 +382,36 @@ function jfa_ensure_photo_for_attachment(
 
         if ( $incoming_people ) {
 
-            $existing_people =
-                get_post_meta(
-                    $existing,
-                    '_jfa_photo_people',
-                    true
+            $relations =
+                jfa_get_photo_person_relations(
+                    $existing
                 );
 
-            if ( ! is_array( $existing_people ) ) {
-                $existing_people = array();
-            }
-
-            update_post_meta(
-                $existing,
-                '_jfa_photo_people',
-                array_values(
-                    array_unique(
-                        array_merge(
-                            jfa_normalize_photo_people(
-                                $existing_people
+            $relation_result =
+                jfa_update_photo_person_relations(
+                    $existing,
+                    array(
+                        'pictured' =>
+                            array_values(
+                                array_unique(
+                                    array_merge(
+                                        $relations[
+                                            'pictured'
+                                        ],
+                                        $incoming_people
+                                    )
+                                )
                             ),
-                            $incoming_people
-                        )
                     )
+                );
+
+            if (
+                is_wp_error(
+                    $relation_result
                 )
-            );
+            ) {
+                return $relation_result;
+            }
         }
 
         return $existing;
@@ -302,11 +502,29 @@ function jfa_ensure_photo_for_attachment(
         sanitize_text_field( (string) $args['source'] )
     );
 
-    update_post_meta(
-        $photo_id,
-        '_jfa_photo_people',
-        jfa_normalize_photo_people( $args['people'] )
-    );
+    $relation_result =
+        jfa_update_photo_person_relations(
+            $photo_id,
+            array(
+                'pictured' =>
+                    $args[
+                        'people'
+                    ],
+            )
+        );
+
+    if (
+        is_wp_error(
+            $relation_result
+        )
+    ) {
+        wp_delete_post(
+            $photo_id,
+            true
+        );
+
+        return $relation_result;
+    }
 
     update_post_meta(
         $photo_id,

@@ -514,41 +514,22 @@ function jfa_update_photo_archive_meta(
     }
 
 
+    $relation_changes =
+        array();
+
+
     if (
         array_key_exists(
             'people',
             $data
         )
     ) {
-
-        $people =
-            function_exists(
-                'jfa_normalize_photo_people'
-            )
-                ? jfa_normalize_photo_people(
-                    (array) $data[
-                        'people'
-                    ]
-                )
-                : array_values(
-                    array_unique(
-                        array_filter(
-                            array_map(
-                                'absint',
-                                (array) $data[
-                                    'people'
-                                ]
-                            )
-                        )
-                    )
-                );
-
-
-        update_post_meta(
-            $post_id,
-            '_jfa_photo_people',
-            $people
-        );
+        $relation_changes[
+            'pictured'
+        ] =
+            (array) $data[
+                'people'
+            ];
     }
 
 
@@ -558,35 +539,30 @@ function jfa_update_photo_archive_meta(
             $data
         )
     ) {
+        $relation_changes[
+            'related'
+        ] =
+            (array) $data[
+                'related_people'
+            ];
+    }
 
-        $related_people =
-            function_exists(
-                'jfa_normalize_photo_people'
+
+    if ( $relation_changes ) {
+
+        $relation_result =
+            jfa_update_photo_person_relations(
+                $post_id,
+                $relation_changes
+            );
+
+        if (
+            is_wp_error(
+                $relation_result
             )
-                ? jfa_normalize_photo_people(
-                    (array) $data[
-                        'related_people'
-                    ]
-                )
-                : array_values(
-                    array_unique(
-                        array_filter(
-                            array_map(
-                                'absint',
-                                (array) $data[
-                                    'related_people'
-                                ]
-                            )
-                        )
-                    )
-                );
-
-
-        update_post_meta(
-            $post_id,
-            '_jfa_photo_related_people',
-            $related_people
-        );
+        ) {
+            return $relation_result;
+        }
     }
 
 

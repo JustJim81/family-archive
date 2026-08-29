@@ -28,25 +28,20 @@ $source = get_post_meta(
     true
 );
 
-$people = get_post_meta(
-    $post_id,
-    '_jfa_photo_people',
-    true
-);
+$person_relations =
+    jfa_get_photo_person_relations(
+        $post_id
+    );
 
-$related_people = get_post_meta(
-    $post_id,
-    '_jfa_photo_related_people',
-    true
-);
+$people =
+    $person_relations[
+        'pictured'
+    ];
 
-if ( ! is_array( $people ) ) {
-    $people = array();
-}
-
-if ( ! is_array( $related_people ) ) {
-    $related_people = array();
-}
+$related_people =
+    $person_relations[
+        'related'
+    ];
 
 $description = trim(
     get_post_field(

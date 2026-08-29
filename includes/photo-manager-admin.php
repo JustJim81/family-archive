@@ -477,50 +477,75 @@ function jfa_photo_manager_bulk_add_person_to_photos(
         as $photo_id
     ) {
 
+        $relations =
+            jfa_get_photo_person_relations(
+                $photo_id
+            );
+
         $existing =
+            $relations[
+                'pictured'
+            ];
+
+
+        /*
+         * Läs även den råa related-metan här.
+         *
+         * Den kanoniska läsaren döljer medvetet äldre
+         * dubbelrelationer, men bulkåtgärden ska kunna
+         * upptäcka och städa dem när fotografiet ändå ändras.
+         */
+        $raw_related =
             get_post_meta(
                 $photo_id,
-                '_jfa_photo_people',
+                '_jfa_photo_related_people',
                 true
             );
 
-
-        if (
-            ! is_array(
-                $existing
-            )
-        ) {
-            $existing =
-                array();
-        }
-
-
-        $existing =
+        $raw_related =
             jfa_normalize_photo_people(
-                $existing
+                is_array(
+                    $raw_related
+                )
+                    ? $raw_related
+                    : array()
             );
 
 
-        if (
+        $was_pictured =
             in_array(
                 $person_id,
                 $existing,
                 true
-            )
+            );
+
+        $was_related =
+            in_array(
+                $person_id,
+                $raw_related,
+                true
+            );
+
+
+        if (
+            $was_pictured
+            && ! $was_related
         ) {
             continue;
         }
 
 
-        $existing[] =
-            $person_id;
+        if ( ! $was_pictured ) {
+            $existing[] =
+                $person_id;
+        }
 
 
         $result =
-            jfa_update_photo_archive_meta(
+            jfa_update_photo_person_relations(
                 $photo_id,
                 array(
-                    'people' =>
+                    'pictured' =>
                         $existing,
                 )
             );

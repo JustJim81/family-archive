@@ -1137,48 +1137,58 @@ function jfa_handle_identification_decision() {
 
 
     /*
-     * Lägg till personen bland fotografiets befintliga
-     * identifierade personer utan att skriva över någon.
+     * Ett godkänt identifieringsförslag betyder att personen
+     * faktiskt är avbildad. Om personen tidigare bara var
+     * relaterad flyttas relationen därför automatiskt till
+     * pictured.
      */
-    $people =
-        get_post_meta(
-            $photo_id,
-            '_jfa_photo_people',
-            true
+    $relations =
+        jfa_get_photo_person_relations(
+            $photo_id
         );
 
-
-    if ( ! is_array( $people ) ) {
-        $people = array();
-    }
-
-
-    $people =
-        array_map(
-            'absint',
-            $people
-        );
-
+    $pictured =
+        $relations[
+            'pictured'
+        ];
 
     if (
         ! in_array(
             $person_id,
-            $people,
+            $pictured,
             true
         )
     ) {
+        $pictured[] =
+            $person_id;
+    }
 
-        $people[] = $person_id;
 
-        update_post_meta(
+    $relation_result =
+        jfa_update_photo_person_relations(
             $photo_id,
-            '_jfa_photo_people',
-            array_values(
-                array_unique(
-                    $people
+            array(
+                'pictured' =>
+                    $pictured,
+            )
+        );
+
+    if (
+        is_wp_error(
+            $relation_result
+        )
+    ) {
+        wp_safe_redirect(
+            add_query_arg(
+                'jfa_identification_message',
+                'invalid_photo',
+                admin_url(
+                    'admin.php?page=jfa-identifications'
                 )
             )
         );
+
+        exit;
     }
 
 

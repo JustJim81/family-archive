@@ -1343,16 +1343,15 @@ function jfa_save_album_image_people(
             );
 
 
-        $existing_people =
-            get_post_meta(
-                $photo_id,
-                '_jfa_photo_people',
-                true
+        $relations =
+            jfa_get_photo_person_relations(
+                $photo_id
             );
 
-        if ( ! is_array( $existing_people ) ) {
-            $existing_people = array();
-        }
+        $existing_people =
+            $relations[
+                'pictured'
+            ];
 
 
         $unpublished_existing =
@@ -1406,11 +1405,22 @@ function jfa_save_album_image_people(
             );
 
 
-        update_post_meta(
-            $photo_id,
-            '_jfa_photo_people',
-            $people
-        );
+        $relation_result =
+            jfa_update_photo_person_relations(
+                $photo_id,
+                array(
+                    'pictured' =>
+                        $people,
+                )
+            );
+
+        if (
+            is_wp_error(
+                $relation_result
+            )
+        ) {
+            continue;
+        }
 
 
         delete_post_meta(
