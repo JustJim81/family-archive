@@ -362,7 +362,121 @@ function jfa_archive_people_box( $post ) {
 
 
 /**
- * Hämta sidbeskrivningar.
+ * Hämta arkivobjektets kanoniska ordnade dokumentfiler.
+ *
+ * Den här läshjälparen är avsedd för normal visning och
+ * leverans. Document Managers integritetskontroll läser
+ * fortfarande rå metadata separat så att exempelvis
+ * duplicerade referenser kan upptäckas.
+ */
+function jfa_get_archive_files( $archive_id ) {
+
+    $archive_id =
+        absint(
+            $archive_id
+        );
+
+    if (
+        ! $archive_id
+        || get_post_type(
+            $archive_id
+        ) !== 'jfa_archive'
+    ) {
+        return array();
+    }
+
+    $files =
+        get_post_meta(
+            $archive_id,
+            '_jfa_archive_files',
+            true
+        );
+
+    if ( ! is_array( $files ) ) {
+        return array();
+    }
+
+    return array_values(
+        array_unique(
+            array_filter(
+                array_map(
+                    'absint',
+                    $files
+                )
+            )
+        )
+    );
+}
+
+
+/**
+ * Hämta attachment-ID om arkivobjektet består av
+ * exakt en PDF-fil.
+ *
+ * PDF:ens interna sidantal påverkar inte dokumentets
+ * fil-/delmodell: en PDF-fil är fortfarande en del.
+ */
+function jfa_get_archive_single_pdf_attachment_id(
+    $archive_id
+) {
+
+    $archive_id =
+        absint(
+            $archive_id
+        );
+
+    if (
+        ! $archive_id
+        || get_post_type(
+            $archive_id
+        ) !== 'jfa_archive'
+    ) {
+        return 0;
+    }
+
+    $files =
+        jfa_get_archive_files(
+            $archive_id
+        );
+
+    if ( count( $files ) !== 1 ) {
+        return 0;
+    }
+
+    $attachment_id =
+        absint(
+            $files[0]
+        );
+
+    $attachment =
+        get_post(
+            $attachment_id
+        );
+
+    if (
+        ! $attachment
+        || $attachment->post_type !== 'attachment'
+        || absint(
+            $attachment->post_parent
+        ) !== $archive_id
+    ) {
+        return 0;
+    }
+
+    if (
+        get_post_mime_type(
+            $attachment_id
+        ) !== 'application/pdf'
+    ) {
+        return 0;
+    }
+
+    return $attachment_id;
+}
+
+
+/**
+ * Hämta delbeskrivningar.
  */
 function jfa_get_archive_file_captions( $post_id ) {
 
@@ -991,7 +1105,7 @@ function jfa_archive_render_file_item(
 
 
 /**
- * Filer / sidor.
+ * Dokumentfiler / delar.
  */
 function jfa_archive_files_box( $post ) {
 
@@ -1243,7 +1357,7 @@ add_action(
 
 
 /**
- * Spara dokumentets filer, ordning och sidbeskrivningar.
+ * Spara dokumentets filer, ordning och delbeskrivningar.
  */
 function jfa_save_archive_files( $post_id ) {
 

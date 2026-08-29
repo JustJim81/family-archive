@@ -4531,10 +4531,6 @@ msgstr "Del %s"
 msgid "Open file"
 msgstr "Öppna fil"
 
-#: templates/archive.php:729
-msgid "Download this part"
-msgstr "Ladda ner den här delen"
-
 #: templates/archive.php:780
 msgid "of"
 msgstr "av"

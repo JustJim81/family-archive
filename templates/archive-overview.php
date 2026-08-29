@@ -395,9 +395,9 @@ $people = get_posts(
                     );
 
                 $single_pdf =
-                    $file_count === 1
-                    && $first_mime ===
-                        'application/pdf';
+                    jfa_get_archive_single_pdf_attachment_id(
+                        $archive_id
+                    ) > 0;
 
                 ?>
 

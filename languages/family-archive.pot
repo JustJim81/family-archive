@@ -4458,10 +4458,6 @@ msgstr ""
 msgid "Open file"
 msgstr ""
 
-#: templates/archive.php:729
-msgid "Download this part"
-msgstr ""
-
 #: templates/archive.php:780
 msgid "of"
 msgstr ""

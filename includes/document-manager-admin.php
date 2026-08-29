@@ -1361,7 +1361,7 @@ function jfa_document_manager_admin_page() {
                             <th>
                                 <?php
                                 esc_html_e(
-                                    'Parts',
+                                    'Document files / parts',
                                     'family-archive'
                                 );
                                 ?>
@@ -1437,6 +1437,11 @@ function jfa_document_manager_admin_page() {
 
                             $integrity =
                                 jfa_document_manager_integrity(
+                                    $archive->ID
+                                );
+
+                            $single_pdf_attachment_id =
+                                jfa_get_archive_single_pdf_attachment_id(
                                     $archive->ID
                                 );
 
@@ -1624,15 +1629,25 @@ function jfa_document_manager_admin_page() {
 
                                 <td>
 
-                                    <?php
-                                    echo esc_html(
-                                        count(
-                                            $integrity[
-                                                'files'
-                                            ]
-                                        )
-                                    );
-                                    ?>
+                                    <?php if (
+                                        $single_pdf_attachment_id
+                                    ) : ?>
+
+                                        PDF
+
+                                    <?php else : ?>
+
+                                        <?php
+                                        echo esc_html(
+                                            count(
+                                                $integrity[
+                                                    'files'
+                                                ]
+                                            )
+                                        );
+                                        ?>
+
+                                    <?php endif; ?>
 
                                 </td>
 

@@ -6,7 +6,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 /**
- * URL till ZIP-nedladdning av ett helt arkivobjekt.
+ * URL till nedladdning av ett helt arkivobjekt.
+ *
+ * En ensam PDF levereras direkt som originalfil.
+ * Flerfiliga dokument levereras via ZIP-routen.
  */
 function jfa_archive_download_url( $archive_id ) {
 
@@ -14,6 +17,20 @@ function jfa_archive_download_url( $archive_id ) {
 
     if ( ! $archive_id ) {
         return '';
+    }
+
+    $single_pdf_attachment_id =
+        jfa_get_archive_single_pdf_attachment_id(
+            $archive_id
+        );
+
+    if ( $single_pdf_attachment_id ) {
+
+        return jfa_private_media_url(
+            $single_pdf_attachment_id,
+            true,
+            'full'
+        );
     }
 
     return jfa_get_internal_route_url(
@@ -69,7 +86,7 @@ add_filter(
 
 
 /**
- * Leverera hela arkivobjektet som ZIP.
+ * Leverera ensam PDF direkt och flerfiliga dokument som ZIP.
  */
 function jfa_serve_archive_download() {
 
@@ -111,7 +128,7 @@ function jfa_serve_archive_download() {
     }
 
     /*
-     * ZIP-routen ska följa exakt samma review-skydd
+     * Nedladdningsrouten ska följa exakt samma review-skydd
      * som visning av ett enskilt arkivobjekt.
      *
      * Administratörer får fortfarande åtkomst via
@@ -137,16 +154,12 @@ function jfa_serve_archive_download() {
         exit;
     }
 
-    $files = get_post_meta(
-        $archive_id,
-        '_jfa_archive_files',
-        true
-    );
+    $files =
+        jfa_get_archive_files(
+            $archive_id
+        );
 
-    if (
-        ! is_array( $files )
-        || empty( $files )
-    ) {
+    if ( empty( $files ) ) {
 
         status_header( 404 );
         nocache_headers();
@@ -155,6 +168,46 @@ function jfa_serve_archive_download() {
             'The archive item does not contain any files.',
             'family-archive'
         );
+        exit;
+    }
+
+    /*
+     * Äldre eller manuellt konstruerade länkar till
+     * /archive-download/<id> ska inte kunna tvinga en
+     * ensam PDF genom ZIP-flödet.
+     */
+    $single_pdf_attachment_id =
+        jfa_get_archive_single_pdf_attachment_id(
+            $archive_id
+        );
+
+    if ( $single_pdf_attachment_id ) {
+
+        $download_url =
+            jfa_private_media_url(
+                $single_pdf_attachment_id,
+                true,
+                'full'
+            );
+
+        nocache_headers();
+
+        if (
+            $download_url === ''
+            || ! wp_safe_redirect(
+                $download_url
+            )
+        ) {
+
+            status_header( 404 );
+
+            esc_html_e(
+                'The archive item could not be found.',
+                'family-archive'
+            );
+            exit;
+        }
+
         exit;
     }
 
@@ -267,7 +320,7 @@ if ( ! function_exists( 'wp_tempnam' ) ) {
         );
 
         /*
-         * Lägg till sidnummer framför filnamnet.
+         * Lägg till delnummer framför filnamnet.
          * Exempel:
          * 001-Lars-o-Karin-01-scaled.jpg
          */

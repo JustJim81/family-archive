@@ -66,34 +66,20 @@ $document_types = get_the_terms(
     'jfa_document_type'
 );
 
-$archive_download_url = '';
-$single_pdf = false;
+$single_pdf_attachment_id =
+    jfa_get_archive_single_pdf_attachment_id(
+        $post_id
+    );
 
-if ( $files ) {
+$single_pdf =
+    $single_pdf_attachment_id > 0;
 
-    $single_pdf =
-        count( $files ) === 1
-        && get_post_mime_type(
-            $files[0]
-        ) === 'application/pdf';
-
-    if ( $single_pdf ) {
-
-        $archive_download_url =
-            jfa_private_media_url(
-                $files[0],
-                true,
-                'full'
-            );
-
-    } else {
-
-        $archive_download_url =
-            jfa_archive_download_url(
-                $post_id
-            );
-    }
-}
+$archive_download_url =
+    $files
+        ? jfa_archive_download_url(
+            $post_id
+        )
+        : '';
 
 $description = trim(
     get_post_field(
@@ -271,106 +257,6 @@ $people =
         <?php endif; ?>
 
 
-        <?php if ( $archive_download_url ) : ?>
-
-            <section
-                class="
-                    jfa-card
-                    jfa-archive-download-all
-                "
-            >
-
-                <div>
-
-                    <h2>
-
-                        <?php if ( $single_pdf ) : ?>
-
-                            <?php
-                            esc_html_e(
-                                'Download PDF',
-                                'family-archive'
-                            );
-                            ?>
-
-                        <?php else : ?>
-
-                            <?php
-                            esc_html_e(
-                                'Download the complete document',
-                                'family-archive'
-                            );
-                            ?>
-
-                        <?php endif; ?>
-
-                    </h2>
-
-                    <p>
-
-                        <?php if ( $single_pdf ) : ?>
-
-                            <?php
-                            esc_html_e(
-                                'Download the original PDF file directly.',
-                                'family-archive'
-                            );
-                            ?>
-
-                        <?php else : ?>
-
-                            <?php
-                            esc_html_e(
-                                'Download all parts as a ZIP file in document order.',
-                                'family-archive'
-                            );
-                            ?>
-
-                        <?php endif; ?>
-
-                    </p>
-
-                </div>
-
-                <a
-                    href="<?php
-                        echo esc_url(
-                            $archive_download_url
-                        );
-                    ?>"
-                    class="
-                        button
-                        jfa-archive-download-button
-                    "
-                >
-
-                    <?php if ( $single_pdf ) : ?>
-
-                        <?php
-                        esc_html_e(
-                            'Download PDF',
-                            'family-archive'
-                        );
-                        ?>
-
-                    <?php else : ?>
-
-                        <?php
-                        esc_html_e(
-                            'Download the complete document',
-                            'family-archive'
-                        );
-                        ?>
-
-                    <?php endif; ?>
-
-                </a>
-
-            </section>
-
-        <?php endif; ?>
-
-
         <?php if ( $files ) : ?>
 
             <section
@@ -509,12 +395,6 @@ $people =
                                     'full'
                                 );
 
-                            $download_url =
-                                jfa_private_media_url(
-                                    $attachment_id,
-                                    true,
-                                    'full'
-                                );
 
                             $title =
                                 get_the_title(
@@ -704,32 +584,7 @@ $people =
                                 <?php endif; ?>
 
 
-                                <?php if ( ! $single_pdf ) : ?>
 
-                                    <p class="jfa-document-download">
-
-                                        <a
-                                            href="<?php
-                                                echo esc_url(
-                                                    $download_url
-                                                );
-                                            ?>"
-                                            class="
-                                                button
-                                                jfa-archive-download-button
-                                            "
-                                        >
-                                            <?php
-                                            esc_html_e(
-                                                'Download this part',
-                                                'family-archive'
-                                            );
-                                            ?>
-                                        </a>
-
-                                    </p>
-
-                                <?php endif; ?>
 
                             </div>
 
@@ -1092,6 +947,106 @@ $people =
             <?php endif; ?>
 
         </div>
+
+
+        <?php if ( $archive_download_url ) : ?>
+
+            <section
+                class="
+                    jfa-card
+                    jfa-archive-download-all
+                "
+            >
+
+                <div>
+
+                    <h2>
+
+                        <?php if ( $single_pdf ) : ?>
+
+                            <?php
+                            esc_html_e(
+                                'Download PDF',
+                                'family-archive'
+                            );
+                            ?>
+
+                        <?php else : ?>
+
+                            <?php
+                            esc_html_e(
+                                'Download the complete document',
+                                'family-archive'
+                            );
+                            ?>
+
+                        <?php endif; ?>
+
+                    </h2>
+
+                    <p>
+
+                        <?php if ( $single_pdf ) : ?>
+
+                            <?php
+                            esc_html_e(
+                                'Download the original PDF file directly.',
+                                'family-archive'
+                            );
+                            ?>
+
+                        <?php else : ?>
+
+                            <?php
+                            esc_html_e(
+                                'Download all parts as a ZIP file in document order.',
+                                'family-archive'
+                            );
+                            ?>
+
+                        <?php endif; ?>
+
+                    </p>
+
+                </div>
+
+                <a
+                    href="<?php
+                        echo esc_url(
+                            $archive_download_url
+                        );
+                    ?>"
+                    class="
+                        button
+                        jfa-archive-download-button
+                    "
+                >
+
+                    <?php if ( $single_pdf ) : ?>
+
+                        <?php
+                        esc_html_e(
+                            'Download PDF',
+                            'family-archive'
+                        );
+                        ?>
+
+                    <?php else : ?>
+
+                        <?php
+                        esc_html_e(
+                            'Download the complete document',
+                            'family-archive'
+                        );
+                        ?>
+
+                    <?php endif; ?>
+
+                </a>
+
+            </section>
+
+        <?php endif; ?>
 
 
         <?php
