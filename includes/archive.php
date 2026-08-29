@@ -124,7 +124,7 @@ function jfa_archive_add_meta_boxes() {
 
     add_meta_box(
         'jfa_archive_files',
-        __( 'Document parts / pages', 'family-archive' ),
+        __( 'Document files / parts', 'family-archive' ),
         'jfa_archive_files_box',
         'jfa_archive',
         'normal',
@@ -900,7 +900,7 @@ function jfa_archive_render_file_item(
                 <strong>
                     <?php
                     esc_html_e(
-                        'Page description',
+                        'Part description',
                         'family-archive'
                     );
                     ?>
@@ -1004,7 +1004,7 @@ function jfa_archive_files_box( $post ) {
         <p class="description">
             <?php
             esc_html_e(
-                'All files belong to the same document sequence regardless of file type. Drag the rows to change their order. You can also give each part its own page description.',
+                'Each file is one part of the document sequence. A PDF can contain several pages but still counts as one part. Drag the rows to change their order and optionally describe each part.',
                 'family-archive'
             );
             ?>
@@ -1277,7 +1277,7 @@ function jfa_archive_admin_assets( $hook ) {
 
                 'pageDescription' =>
                     __(
-                        'Page description',
+                        'Part description',
                         'family-archive'
                     ),
 

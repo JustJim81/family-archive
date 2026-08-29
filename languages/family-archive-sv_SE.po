@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Family Archive 0.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/family-archive\n"
-"POT-Creation-Date: 2026-08-29T12:48:48+00:00\n"
-"PO-Revision-Date: 2026-08-29 14:48+0200\n"
+"POT-Creation-Date: 2026-08-29T13:32:14+00:00\n"
+"PO-Revision-Date: 2026-08-29 15:32+0200\n"
 "Last-Translator: Jimmi\n"
 "Language-Team: Swedish\n"
 "Language: sv_SE\n"
@@ -314,7 +314,7 @@ msgstr "Exempel: sommaren 1965"
 #: includes/photo-manager-admin.php:2970 includes/photo-manager-admin.php:3377
 #: includes/photo-manager-admin.php:3958 includes/photo-manager-admin.php:4931
 #: includes/photos.php:162 templates/archive-overview.php:233
-#: templates/archive.php:200 templates/contribution.php:248
+#: templates/archive.php:220 templates/contribution.php:248
 #: templates/photo-overview.php:147
 msgid "Place"
 msgstr "Plats"
@@ -508,7 +508,7 @@ msgstr "Inga tillgängliga filer kunde läggas till i ZIP-arkivet."
 msgid "Archive items"
 msgstr "Arkivobjekt"
 
-#: includes/archive.php:15 includes/archive.php:17 templates/archive.php:123
+#: includes/archive.php:15 includes/archive.php:17 templates/archive.php:143
 msgid "Archive item"
 msgstr "Arkivobjekt"
 
@@ -542,7 +542,7 @@ msgstr "Alla arkivobjekt"
 msgid "Search archive items"
 msgstr "Sök arkivobjekt"
 
-#: includes/archive.php:25 templates/archive-overview.php:683
+#: includes/archive.php:25 templates/archive-overview.php:697
 msgid "No archive items found"
 msgstr "Inga arkivobjekt hittades"
 
@@ -590,13 +590,13 @@ msgid "Archive information"
 msgstr "Arkivinformation"
 
 #: includes/archive.php:118 includes/photo-manager-admin.php:3552
-#: includes/photos.php:92 templates/archive.php:883 templates/photo.php:339
+#: includes/photos.php:92 templates/archive.php:986 templates/photo.php:339
 msgid "Related people"
 msgstr "Personer med anknytning"
 
 #: includes/archive.php:127
-msgid "Document parts / pages"
-msgstr "Dokumentets delar / sidor"
+msgid "Document files / parts"
+msgstr "Dokumentfiler / delar"
 
 #: includes/archive.php:186
 msgid "Example: January 1996 or 1947–1952"
@@ -650,8 +650,8 @@ msgid "Unknown file type"
 msgstr "Okänd filtyp"
 
 #: includes/archive.php:902 includes/archive.php:1279
-msgid "Page description"
-msgstr "Sidbeskrivning"
+msgid "Part description"
+msgstr "Beskrivning av del"
 
 #: includes/archive.php:921 includes/archive.php:1285
 msgid "Example: Front page, decision, attachment, or page 3"
@@ -667,12 +667,13 @@ msgstr "Lägg till filer"
 
 #: includes/archive.php:1006
 msgid ""
-"All files belong to the same document sequence regardless of file type. Drag "
-"the rows to change their order. You can also give each part its own page "
-"description."
+"Each file is one part of the document sequence. A PDF can contain several "
+"pages but still counts as one part. Drag the rows to change their order and "
+"optionally describe each part."
 msgstr ""
-"Alla filer hör till samma dokumentföljd oavsett filtyp. Dra raderna för att "
-"ändra ordningen. Du kan också ge varje del en egen sidbeskrivning."
+"Varje fil är en del i dokumentföljden. En PDF kan innehålla flera sidor men "
+"räknas ändå som en del. Dra raderna för att ändra ordningen och beskriv "
+"varje del om du vill."
 
 #: includes/archive.php:1297
 msgid "Add files to document"
@@ -710,8 +711,8 @@ msgid "Approximate date"
 msgstr "Ungefärligt datum"
 
 #: includes/contributions-admin.php:423 includes/person-names.php:1321
-#: includes/stories-admin.php:694 templates/archive.php:951
-#: templates/archive.php:960 templates/photo.php:401
+#: includes/stories-admin.php:694 templates/archive.php:1054
+#: templates/archive.php:1063 templates/photo.php:401
 msgid "Source"
 msgstr "Källa"
 
@@ -803,7 +804,7 @@ msgstr ""
 #: includes/document-manager-admin.php:1008
 #: includes/document-manager-admin.php:1372
 #: includes/photo-manager-admin.php:3357 includes/photo-manager-admin.php:4961
-#: templates/archive.php:174 templates/photo-overview.php:168
+#: templates/archive.php:194 templates/photo-overview.php:168
 msgid "Date / period"
 msgstr "Datum / period"
 
@@ -952,7 +953,7 @@ msgid "Photo"
 msgstr "Fotografi"
 
 #: includes/contributions.php:103 includes/document-manager-admin.php:1354
-#: includes/settings.php:2492 templates/archive.php:330
+#: includes/settings.php:2492 templates/archive.php:407
 msgid "Document"
 msgstr "Dokument"
 
@@ -4399,12 +4400,12 @@ msgstr "Det finns inga fotoalbum ännu."
 msgid "← All photo albums"
 msgstr "← Alla fotoalbum"
 
-#: templates/album.php:178 templates/archive-overview.php:640
+#: templates/album.php:178 templates/archive-overview.php:654
 #: templates/photo-overview.php:573
 msgid "Source:"
 msgstr "Källa:"
 
-#: templates/album.php:301 templates/archive.php:659
+#: templates/album.php:301 templates/archive.php:762
 msgid "← Previous"
 msgstr "← Föregående"
 
@@ -4414,7 +4415,7 @@ msgstr "← Föregående"
 msgid "1 of %s"
 msgstr "1 av %s"
 
-#: templates/album.php:337 templates/archive.php:701
+#: templates/album.php:337 templates/archive.php:804
 msgid "Next →"
 msgstr "Nästa →"
 
@@ -4468,70 +4469,86 @@ msgstr[0] "%s arkivobjekt"
 msgstr[1] "%s arkivobjekt"
 
 #. translators: %s: number of document parts.
-#: templates/archive-overview.php:461 templates/archive.php:357
+#: templates/archive-overview.php:474 templates/archive.php:454
 #, php-format
 msgid "%s part"
 msgid_plural "%s parts"
 msgstr[0] "%s del"
 msgstr[1] "%s delar"
 
-#: templates/archive-overview.php:578
+#: templates/archive-overview.php:592
 msgid "RELATED PEOPLE"
 msgstr "PERSONER MED ANKNYTNING"
 
-#: templates/archive-overview.php:676
+#: templates/archive-overview.php:690
 msgid "No archive items match the current filters."
 msgstr "Inga arkivobjekt matchar de aktuella filtren."
 
-#: templates/archive.php:109
+#: templates/archive.php:129
 msgid "← All archive items"
 msgstr "← Alla arkivobjekt"
 
-#: templates/archive.php:237
+#: templates/archive.php:257
 msgid "About this archive item"
 msgstr "Om det här arkivobjektet"
 
-#: templates/archive.php:273 templates/archive.php:303
+#: templates/archive.php:296 templates/archive.php:356
+msgid "Download PDF"
+msgstr "Ladda ner PDF"
+
+#: templates/archive.php:305 templates/archive.php:365
 msgid "Download the complete document"
 msgstr "Ladda ner hela dokumentet"
 
-#: templates/archive.php:282
+#: templates/archive.php:320
+msgid "Download the original PDF file directly."
+msgstr "Ladda ner den ursprungliga PDF-filen direkt."
+
+#: templates/archive.php:329
 msgid "Download all parts as a ZIP file in document order."
 msgstr "Ladda ner alla delar som en ZIP-fil i dokumentordning."
 
-#: templates/archive.php:339
+#: templates/archive.php:398
+msgid "PDF document"
+msgstr "PDF-dokument"
+
+#: templates/archive.php:422
+msgid "Read the document"
+msgstr "Läs dokumentet"
+
+#: templates/archive.php:431
 msgid "Browse the parts"
 msgstr "Bläddra bland delarna"
 
 #. translators: %s: document part number.
-#: templates/archive.php:436 templates/archive.php:735
+#: templates/archive.php:535 templates/archive.php:838
 #, php-format
 msgid "Part %s"
 msgstr "Del %s"
 
-#: templates/archive.php:588
+#: templates/archive.php:687
 msgid "Open file"
 msgstr "Öppna fil"
 
-#: templates/archive.php:628
+#: templates/archive.php:729
 msgid "Download this part"
 msgstr "Ladda ner den här delen"
 
-#: templates/archive.php:677
+#: templates/archive.php:780
 msgid "of"
 msgstr "av"
 
 #. translators: %s: document part number.
-#: templates/archive.php:761
+#: templates/archive.php:864
 #, php-format
 msgid "View part %s"
 msgstr "Visa del %s"
 
-#: templates/archive.php:1002
+#: templates/archive.php:1105
 msgid "Contribution"
 msgstr "Bidrag"
 
-#: templates/archive.php:1011 templates/photo.php:434
+#: templates/archive.php:1114 templates/photo.php:434
 msgid "Contributed by"
 msgstr "Bidrag från"
 
@@ -4925,6 +4942,20 @@ msgstr ""
 "Klicka på ett personkort för att öppna personens profil med berättelser, "
 "fotografier och arkivmaterial. Klicka på %s för att centrera släktträdet på "
 "den personen."
+
+#~ msgid "Document parts / pages"
+#~ msgstr "Dokumentets delar / sidor"
+
+#~ msgid "Page description"
+#~ msgstr "Sidbeskrivning"
+
+#~ msgid ""
+#~ "All files belong to the same document sequence regardless of file type. "
+#~ "Drag the rows to change their order. You can also give each part its own "
+#~ "page description."
+#~ msgstr ""
+#~ "Alla filer hör till samma dokumentföljd oavsett filtyp. Dra raderna för "
+#~ "att ändra ordningen. Du kan också ge varje del en egen sidbeskrivning."
 
 #~ msgid "Manage people"
 #~ msgstr "Hantera personer"

@@ -394,6 +394,11 @@ $people = get_posts(
                         $files
                     );
 
+                $single_pdf =
+                    $file_count === 1
+                    && $first_mime ===
+                        'application/pdf';
+
                 ?>
 
                 <article class="jfa-archive-card">
@@ -455,22 +460,31 @@ $people = get_posts(
                         <span class="jfa-archive-card-file-badge">
                             <?php
 
-                            printf(
-                                esc_html(
-                                    /* translators: %s: number of document parts. */
-                                    _n(
-                                        '%s part',
-                                        '%s parts',
-                                        $file_count,
-                                        'family-archive'
+                            if ( $single_pdf ) {
+
+                                echo esc_html(
+                                    'PDF'
+                                );
+
+                            } else {
+
+                                printf(
+                                    esc_html(
+                                        /* translators: %s: number of document parts. */
+                                        _n(
+                                            '%s part',
+                                            '%s parts',
+                                            $file_count,
+                                            'family-archive'
+                                        )
+                                    ),
+                                    esc_html(
+                                        number_format_i18n(
+                                            $file_count
+                                        )
                                     )
-                                ),
-                                esc_html(
-                                    number_format_i18n(
-                                        $file_count
-                                    )
-                                )
-                            );
+                                );
+                            }
 
                             ?>
                         </span>

@@ -183,7 +183,7 @@ jQuery(function ($) {
                         <strong>${escapeHtml(
                             getString(
                                 'pageDescription',
-                                'Page description'
+                                'Part description'
                             )
                         )}</strong>
                     </label>
