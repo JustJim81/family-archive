@@ -283,7 +283,7 @@ foreach (
     if ( $parent_1_id !== '' ) {
 
         $father_profile =
-            jfa_get_active_person_profile_by_genealogy_id(
+            jfa_get_published_person_profile_by_genealogy_id(
                 $tree_id,
                 $parent_1_id,
                 $provider_id
@@ -361,7 +361,7 @@ foreach (
     if ( $parent_2_id !== '' ) {
 
         $mother_profile =
-            jfa_get_active_person_profile_by_genealogy_id(
+            jfa_get_published_person_profile_by_genealogy_id(
                 $tree_id,
                 $parent_2_id,
                 $provider_id
@@ -545,7 +545,7 @@ foreach (
     if ( $spouse_id !== '' ) {
 
         $spouse_profile =
-            jfa_get_active_person_profile_by_genealogy_id(
+            jfa_get_published_person_profile_by_genealogy_id(
                 $tree_id,
                 $spouse_id,
                 $provider_id
@@ -658,7 +658,7 @@ foreach (
 
 
             $child_profile =
-                jfa_get_active_person_profile_by_genealogy_id(
+                jfa_get_published_person_profile_by_genealogy_id(
                     $tree_id,
                     $child_id,
                     $provider_id
