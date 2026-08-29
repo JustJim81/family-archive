@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Family Archive 0.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/family-archive\n"
-"POT-Creation-Date: 2026-08-29T13:32:14+00:00\n"
+"POT-Creation-Date: 2026-08-29T15:16:07+00:00\n"
 "PO-Revision-Date: 2026-08-29 15:32+0200\n"
 "Last-Translator: Jimmi\n"
 "Language-Team: Swedish\n"
@@ -344,8 +344,8 @@ msgstr "Albuminnehåll"
 msgid "Image #%d"
 msgstr "Bild #%d"
 
-#: includes/albums.php:438 includes/albums.php:1105 includes/archive.php:818
-#: includes/archive.php:1273
+#: includes/albums.php:438 includes/albums.php:1105 includes/archive.php:847
+#: includes/archive.php:1349
 msgid "Drag to reorder"
 msgstr "Dra för att ändra ordning"
 
@@ -480,7 +480,7 @@ msgid "You do not have permission to download this document."
 msgstr "Du har inte behörighet att ladda ner det här dokumentet."
 
 #: includes/archive-download.php:106 includes/archive-download.php:133
-#: includes/archive.php:424 includes/archive.php:534
+#: includes/archive.php:453 includes/archive.php:563
 msgid "The archive item could not be found."
 msgstr "Arkivobjektet kunde inte hittas."
 
@@ -611,7 +611,7 @@ msgstr "Exempel: Växjö"
 msgid "Example: Växjö City Archives"
 msgstr "Exempel: Växjö stadsarkiv"
 
-#: includes/archive.php:276 includes/photos.php:241 includes/photos.php:322
+#: includes/archive.php:276 includes/photos.php:241 includes/photos.php:351
 msgid "No person profiles exist yet."
 msgstr "Det finns inga personprofiler ännu."
 
@@ -619,53 +619,60 @@ msgstr "Det finns inga personprofiler ännu."
 msgid "Select people this material is connected to."
 msgstr "Välj personer som materialet har anknytning till."
 
-#: includes/archive.php:434
+#: includes/archive.php:297 includes/contributions-admin.php:1133
+#: includes/persons.php:38 includes/photo-manager-admin.php:3458
+#: includes/photo-manager-admin.php:3586 includes/photos.php:262
+#: includes/photos.php:372 templates/person-overview.php:92
+msgid "Search people"
+msgstr "Sök personer"
+
+#: includes/archive.php:463
 msgid "The archive information is invalid."
 msgstr "Arkivinformationen är ogiltig."
 
-#: includes/archive.php:604
+#: includes/archive.php:633
 msgid "One of the document files could not be found."
 msgstr "En av dokumentfilerna kunde inte hittas."
 
-#: includes/archive.php:624
+#: includes/archive.php:653
 msgid "One of the document files belongs to another archive object."
 msgstr "En av dokumentfilerna tillhör ett annat arkivobjekt."
 
-#: includes/archive.php:641
+#: includes/archive.php:670
 msgid "One of the document files is not stored in protected storage."
 msgstr "En av dokumentfilerna är inte lagrad i den skyddade lagringen."
 
-#: includes/archive.php:734
+#: includes/archive.php:763
 msgid "A document file could not be moved to the archive item."
 msgstr "En dokumentfil kunde inte flyttas till arkivobjektet."
 
 #. translators: %d: attachment ID.
-#: includes/archive.php:784 includes/archive.php:1261
+#: includes/archive.php:813 includes/archive.php:1337
 #, php-format
 msgid "File #%d"
 msgstr "Fil #%d"
 
-#: includes/archive.php:796 includes/archive.php:1267
+#: includes/archive.php:825 includes/archive.php:1343
 msgid "Unknown file type"
 msgstr "Okänd filtyp"
 
-#: includes/archive.php:902 includes/archive.php:1279
+#: includes/archive.php:931 includes/archive.php:1355
 msgid "Part description"
 msgstr "Beskrivning av del"
 
-#: includes/archive.php:921 includes/archive.php:1285
+#: includes/archive.php:950 includes/archive.php:1361
 msgid "Example: Front page, decision, attachment, or page 3"
 msgstr "Exempel: Framsida, beslut, bilaga eller sida 3"
 
-#: includes/archive.php:937 includes/archive.php:1291
+#: includes/archive.php:966 includes/archive.php:1367
 msgid "Remove"
 msgstr "Ta bort"
 
-#: includes/archive.php:996
+#: includes/archive.php:1025
 msgid "Add files"
 msgstr "Lägg till filer"
 
-#: includes/archive.php:1006
+#: includes/archive.php:1035
 msgid ""
 "Each file is one part of the document sequence. A PDF can contain several "
 "pages but still counts as one part. Drag the rows to change their order and "
@@ -675,11 +682,11 @@ msgstr ""
 "räknas ändå som en del. Dra raderna för att ändra ordningen och beskriv "
 "varje del om du vill."
 
-#: includes/archive.php:1297
+#: includes/archive.php:1373
 msgid "Add files to document"
 msgstr "Lägg till filer i dokumentet"
 
-#: includes/archive.php:1303
+#: includes/archive.php:1379
 msgid "Add selected files"
 msgstr "Lägg till valda filer"
 
@@ -818,12 +825,6 @@ msgstr "Inskickat"
 #, php-format
 msgid "Remove %s"
 msgstr "Ta bort %s"
-
-#: includes/contributions-admin.php:1133 includes/persons.php:38
-#: includes/photo-manager-admin.php:3458 includes/photo-manager-admin.php:3586
-#: templates/person-overview.php:92
-msgid "Search people"
-msgstr "Sök personer"
 
 #: includes/contributions-admin.php:1146 includes/photo-manager-admin.php:3471
 msgid "Selected people"
@@ -2864,7 +2865,7 @@ msgid "Photo folder"
 msgstr "Fotomapp"
 
 #: includes/photo-folders.php:148 includes/photo-manager-admin.php:1044
-#: includes/photos.php:397
+#: includes/photos.php:455
 msgid "The photograph could not be found."
 msgstr "Fotografiet kunde inte hittas."
 
@@ -3519,7 +3520,7 @@ msgstr "Exempel: Anna-Karins fotoalbum"
 msgid "Select all people who have been reliably identified in the photo."
 msgstr "Välj alla personer som med säkerhet har identifierats på fotografiet."
 
-#: includes/photos.php:331
+#: includes/photos.php:360
 msgid ""
 "Select people connected to the photo without saying that they are pictured "
 "in it."

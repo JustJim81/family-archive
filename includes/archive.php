@@ -288,7 +288,26 @@ function jfa_archive_people_box( $post ) {
     );
     echo '</p>';
 
-    echo '<div style="max-height:350px; overflow:auto;">';
+    ?>
+    <input
+        type="search"
+        class="widefat"
+        style="margin-bottom:8px;"
+        placeholder="<?php
+            echo esc_attr__(
+                'Search people',
+                'family-archive'
+            );
+        ?>"
+        autocomplete="off"
+        data-jfa-core-person-search
+    >
+
+    <div
+        style="max-height:350px; overflow:auto;"
+        data-jfa-core-person-list
+    >
+    <?php
 
     foreach ( $people as $person ) {
 
@@ -300,7 +319,15 @@ function jfa_archive_people_box( $post ) {
 
         ?>
 
-        <label style="display:block; padding:4px 0;">
+        <label
+            style="display:block; padding:4px 0;"
+            data-jfa-core-person-option
+            data-person-name="<?php
+                echo esc_attr(
+                    $person->post_title
+                );
+            ?>"
+        >
 
             <input
                 type="checkbox"
@@ -316,7 +343,9 @@ function jfa_archive_people_box( $post ) {
         <?php
     }
 
-    echo '</div>';
+    ?>
+    </div>
+    <?php
 }
 
 
@@ -1131,6 +1160,55 @@ add_action(
     'save_post_jfa_archive',
     'jfa_save_archive_meta',
     10
+);
+
+
+/**
+ * Search helper for long person checkbox lists.
+ */
+function jfa_archive_core_person_search_admin_assets( $hook ) {
+
+    $screen =
+        get_current_screen();
+
+    if (
+        ! $screen
+        || $screen->post_type !== 'jfa_archive'
+        || ! in_array(
+            $hook,
+            array(
+                'post.php',
+                'post-new.php',
+            ),
+            true
+        )
+    ) {
+        return;
+    }
+
+    $script_path =
+        plugin_dir_path( __FILE__ )
+        . '../assets/js/core-person-search-admin.js';
+
+    wp_enqueue_script(
+        'jfa-core-person-search-admin',
+        plugins_url(
+            '../assets/js/core-person-search-admin.js',
+            __FILE__
+        ),
+        array(),
+        file_exists( $script_path )
+            ? (string) filemtime(
+                $script_path
+            )
+            : JFA_VERSION,
+        true
+    );
+}
+
+add_action(
+    'admin_enqueue_scripts',
+    'jfa_archive_core_person_search_admin_assets'
 );
 
 

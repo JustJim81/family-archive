@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-29T13:32:14+00:00\n"
+"POT-Creation-Date: 2026-08-29T15:16:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: family-archive\n"
@@ -394,8 +394,8 @@ msgstr ""
 
 #: includes/albums.php:438
 #: includes/albums.php:1105
-#: includes/archive.php:818
-#: includes/archive.php:1273
+#: includes/archive.php:847
+#: includes/archive.php:1349
 msgid "Drag to reorder"
 msgstr ""
 
@@ -534,8 +534,8 @@ msgstr ""
 
 #: includes/archive-download.php:106
 #: includes/archive-download.php:133
-#: includes/archive.php:424
-#: includes/archive.php:534
+#: includes/archive.php:453
+#: includes/archive.php:563
 msgid "The archive item could not be found."
 msgstr ""
 
@@ -684,7 +684,7 @@ msgstr ""
 
 #: includes/archive.php:276
 #: includes/photos.php:241
-#: includes/photos.php:322
+#: includes/photos.php:351
 msgid "No person profiles exist yet."
 msgstr ""
 
@@ -692,66 +692,77 @@ msgstr ""
 msgid "Select people this material is connected to."
 msgstr ""
 
-#: includes/archive.php:434
+#: includes/archive.php:297
+#: includes/contributions-admin.php:1133
+#: includes/persons.php:38
+#: includes/photo-manager-admin.php:3458
+#: includes/photo-manager-admin.php:3586
+#: includes/photos.php:262
+#: includes/photos.php:372
+#: templates/person-overview.php:92
+msgid "Search people"
+msgstr ""
+
+#: includes/archive.php:463
 msgid "The archive information is invalid."
 msgstr ""
 
-#: includes/archive.php:604
+#: includes/archive.php:633
 msgid "One of the document files could not be found."
 msgstr ""
 
-#: includes/archive.php:624
+#: includes/archive.php:653
 msgid "One of the document files belongs to another archive object."
 msgstr ""
 
-#: includes/archive.php:641
+#: includes/archive.php:670
 msgid "One of the document files is not stored in protected storage."
 msgstr ""
 
-#: includes/archive.php:734
+#: includes/archive.php:763
 msgid "A document file could not be moved to the archive item."
 msgstr ""
 
 #. translators: %d: attachment ID.
-#: includes/archive.php:784
-#: includes/archive.php:1261
+#: includes/archive.php:813
+#: includes/archive.php:1337
 #, php-format
 msgid "File #%d"
 msgstr ""
 
-#: includes/archive.php:796
-#: includes/archive.php:1267
+#: includes/archive.php:825
+#: includes/archive.php:1343
 msgid "Unknown file type"
 msgstr ""
 
-#: includes/archive.php:902
-#: includes/archive.php:1279
+#: includes/archive.php:931
+#: includes/archive.php:1355
 msgid "Part description"
 msgstr ""
 
-#: includes/archive.php:921
-#: includes/archive.php:1285
+#: includes/archive.php:950
+#: includes/archive.php:1361
 msgid "Example: Front page, decision, attachment, or page 3"
 msgstr ""
 
-#: includes/archive.php:937
-#: includes/archive.php:1291
+#: includes/archive.php:966
+#: includes/archive.php:1367
 msgid "Remove"
 msgstr ""
 
-#: includes/archive.php:996
+#: includes/archive.php:1025
 msgid "Add files"
 msgstr ""
 
-#: includes/archive.php:1006
+#: includes/archive.php:1035
 msgid "Each file is one part of the document sequence. A PDF can contain several pages but still counts as one part. Drag the rows to change their order and optionally describe each part."
 msgstr ""
 
-#: includes/archive.php:1297
+#: includes/archive.php:1373
 msgid "Add files to document"
 msgstr ""
 
-#: includes/archive.php:1303
+#: includes/archive.php:1379
 msgid "Add selected files"
 msgstr ""
 
@@ -912,14 +923,6 @@ msgstr ""
 #: includes/photo-manager-admin.php:3575
 #, php-format
 msgid "Remove %s"
-msgstr ""
-
-#: includes/contributions-admin.php:1133
-#: includes/persons.php:38
-#: includes/photo-manager-admin.php:3458
-#: includes/photo-manager-admin.php:3586
-#: templates/person-overview.php:92
-msgid "Search people"
 msgstr ""
 
 #: includes/contributions-admin.php:1146
@@ -2900,7 +2903,7 @@ msgstr ""
 
 #: includes/photo-folders.php:148
 #: includes/photo-manager-admin.php:1044
-#: includes/photos.php:397
+#: includes/photos.php:455
 msgid "The photograph could not be found."
 msgstr ""
 
@@ -3544,7 +3547,7 @@ msgstr ""
 msgid "Select all people who have been reliably identified in the photo."
 msgstr ""
 
-#: includes/photos.php:331
+#: includes/photos.php:360
 msgid "Select people connected to the photo without saying that they are pictured in it."
 msgstr ""
 
