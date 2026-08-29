@@ -226,6 +226,7 @@ function jfa_person_removal_meta_box(
 
         printf(
             esc_html(
+                /* translators: %d: Number of archive items connected to the person. */
                 _n(
                     'This person is connected to %d archive item.',
                     'This person is connected to %d archive items.',

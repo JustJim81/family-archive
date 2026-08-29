@@ -519,6 +519,7 @@ function jfa_gedcom_event_preflight(
             return new WP_Error(
                 'jfa_gedcom_event_person_missing',
                 sprintf(
+                    /* translators: %s: GEDCOM event owner reference from the source file. */
                     __(
                         'Could not resolve the GEDCOM event owner %s.',
                         'family-archive'
@@ -540,6 +541,7 @@ function jfa_gedcom_event_preflight(
             return new WP_Error(
                 'jfa_gedcom_event_person_identity_missing',
                 sprintf(
+                    /* translators: %s: GEDCOM event owner reference from the source file. */
                     __(
                         'The GEDCOM event owner %s has no native JFA identity.',
                         'family-archive'
@@ -610,6 +612,7 @@ function jfa_gedcom_event_preflight(
             return new WP_Error(
                 'jfa_gedcom_event_family_missing',
                 sprintf(
+                    /* translators: %s: GEDCOM family reference from the source file. */
                     __(
                         'Could not resolve the GEDCOM event family %s.',
                         'family-archive'
@@ -648,6 +651,7 @@ function jfa_gedcom_event_preflight(
             return new WP_Error(
                 'jfa_gedcom_event_family_identity_missing',
                 sprintf(
+                    /* translators: %s: GEDCOM family reference from the source file. */
                     __(
                         'The GEDCOM event family %s has no native JFA identity.',
                         'family-archive'
@@ -732,6 +736,7 @@ function jfa_gedcom_upsert_event(
         return new WP_Error(
             'jfa_gedcom_event_unsupported_type',
             sprintf(
+                /* translators: %s: GEDCOM event type or tag. */
                 __(
                     'Unsupported GEDCOM event type: %s.',
                     'family-archive'

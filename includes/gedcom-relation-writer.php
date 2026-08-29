@@ -296,6 +296,7 @@ function jfa_gedcom_relation_preflight(
         return new WP_Error(
             'jfa_gedcom_relation_missing_people',
             sprintf(
+                /* translators: %d: Number of GEDCOM person references without JFA source links. */
                 __(
                     '%d GEDCOM person references do not yet have JFA source links.',
                     'family-archive'

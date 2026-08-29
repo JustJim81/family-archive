@@ -163,6 +163,7 @@ function jfa_gedcom_new_person_title(
     if ( $xref !== '' ) {
 
         return sprintf(
+            /* translators: %s: GEDCOM person identifier. */
             __(
                 'Unnamed person %s',
                 'family-archive'

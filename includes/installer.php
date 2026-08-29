@@ -779,6 +779,7 @@ function jfa_upgrade_to_db_version_16() {
             return new WP_Error(
                 'jfa_db16_person_persistent_column_failed',
                 sprintf(
+                    /* translators: %s: Database installation error message. */
                     __(
                         'The persistent person identity column could not be installed: %s',
                         'family-archive'
@@ -813,6 +814,7 @@ function jfa_upgrade_to_db_version_16() {
             return new WP_Error(
                 'jfa_db16_person_persistent_index_failed',
                 sprintf(
+                    /* translators: %s: Database installation error message. */
                     __(
                         'The persistent person identity index could not be installed: %s',
                         'family-archive'
@@ -854,6 +856,7 @@ function jfa_upgrade_to_db_version_16() {
             return new WP_Error(
                 'jfa_db16_family_persistent_column_failed',
                 sprintf(
+                    /* translators: %s: Database installation error message. */
                     __(
                         'The persistent family identity column could not be installed: %s',
                         'family-archive'
@@ -888,6 +891,7 @@ function jfa_upgrade_to_db_version_16() {
             return new WP_Error(
                 'jfa_db16_family_persistent_index_failed',
                 sprintf(
+                    /* translators: %s: Database installation error message. */
                     __(
                         'The persistent family identity index could not be installed: %s',
                         'family-archive'
@@ -960,6 +964,7 @@ function jfa_upgrade_to_db_version_16() {
             return new WP_Error(
                 'jfa_db16_person_persistent_backfill_failed',
                 sprintf(
+                    /* translators: %s: Database migration error message. */
                     __(
                         'Existing persistent person identities could not be migrated: %s',
                         'family-archive'
@@ -1032,6 +1037,7 @@ function jfa_upgrade_to_db_version_16() {
             return new WP_Error(
                 'jfa_db16_family_persistent_backfill_failed',
                 sprintf(
+                    /* translators: %s: Database migration error message. */
                     __(
                         'Existing persistent family identities could not be migrated: %s',
                         'family-archive'
@@ -1090,6 +1096,7 @@ function jfa_upgrade_to_db_version_17() {
             return new WP_Error(
                 'jfa_db17_exclusion_persistent_column_failed',
                 sprintf(
+                    /* translators: %s: Database installation error message. */
                     __(
                         'The persistent exclusion identity column could not be installed: %s',
                         'family-archive'
@@ -1124,6 +1131,7 @@ function jfa_upgrade_to_db_version_17() {
             return new WP_Error(
                 'jfa_db17_exclusion_persistent_index_failed',
                 sprintf(
+                    /* translators: %s: Database installation error message. */
                     __(
                         'The persistent exclusion identity index could not be installed: %s',
                         'family-archive'

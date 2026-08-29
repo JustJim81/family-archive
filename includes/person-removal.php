@@ -405,6 +405,7 @@ function jfa_person_removal_delete_rows(
         return new WP_Error(
             'jfa_person_removal_database_error',
             sprintf(
+                /* translators: %s: Database error message. */
                 __(
                     'The person could not be removed because a database operation failed: %s',
                     'family-archive'
@@ -482,6 +483,7 @@ function jfa_remove_person_from_archive(
         return new WP_Error(
             'jfa_person_removal_has_archive_material',
             sprintf(
+                /* translators: %d: Number of archive items still connected to the person. */
                 __(
                     'This person is still connected to %d archive items and cannot be removed yet.',
                     'family-archive'
@@ -856,6 +858,7 @@ function jfa_remove_person_from_archive(
             new WP_Error(
                 'jfa_person_removal_relation_delete_failed',
                 sprintf(
+                    /* translators: %s: Database error message. */
                     __(
                         'The person relationships could not be removed: %s',
                         'family-archive'

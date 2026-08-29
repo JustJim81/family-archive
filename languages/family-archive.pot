@@ -3,22 +3,22 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Family Archive 0.5.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/family-archive\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/family-archive-public\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-29T15:16:07+00:00\n"
+"POT-Creation-Date: 2026-08-29T18:25:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: family-archive\n"
 
 #. Plugin Name of the plugin
 #: family-archive.php
-#: family-archive.php:105
-#: family-archive.php:109
-#: family-archive.php:166
+#: family-archive.php:106
+#: family-archive.php:110
+#: family-archive.php:167
 #: includes/navigation.php:503
 msgid "Family Archive"
 msgstr ""
@@ -43,30 +43,30 @@ msgstr ""
 msgid "https://codeberg.org/Jimmi"
 msgstr ""
 
-#: family-archive.php:179
+#: family-archive.php:180
 msgid "Genealogy engine:"
 msgstr ""
 
-#: family-archive.php:192
+#: family-archive.php:193
 msgid "Available"
 msgstr ""
 
-#: family-archive.php:201
+#: family-archive.php:202
 #: includes/photo-identifications.php:340
 msgid "Not available"
 msgstr ""
 
-#: family-archive.php:214
+#: family-archive.php:215
 msgid "The native genealogy engine is not available."
 msgstr ""
 
 #. translators: 1: current image number, 2: total number of images.
-#: family-archive.php:529
+#: family-archive.php:530
 #, php-format
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: family-archive.php:535
+#: family-archive.php:536
 msgid "People:"
 msgstr ""
 
@@ -139,10 +139,10 @@ msgstr ""
 #: includes/admin-navigation.php:284
 #: includes/navigation.php:311
 #: includes/navigation.php:517
-#: includes/person-photos.php:123
+#: includes/person-photos.php:115
 #: includes/photo-manager-admin.php:28
 #: includes/photo-manager-admin.php:32
-#: includes/photo-manager-admin.php:4736
+#: includes/photo-manager-admin.php:4761
 #: includes/photo-overview.php:94
 #: includes/photos.php:14
 #: includes/photos.php:16
@@ -192,8 +192,8 @@ msgstr ""
 #: includes/navigation.php:298
 #: includes/navigation.php:510
 #: includes/persons.php:14
-#: includes/photo-manager-admin.php:2985
-#: includes/photo-manager-admin.php:3967
+#: includes/photo-manager-admin.php:3010
+#: includes/photo-manager-admin.php:3992
 #: includes/settings.php:2435
 #: templates/family-archive.php:710
 #: templates/person-overview.php:59
@@ -218,8 +218,8 @@ msgstr ""
 #: includes/admin-navigation.php:391
 #: includes/gedcom-import-admin.php:32
 #: includes/gedcom-import-admin.php:36
-#: includes/gedcom-import-admin.php:2275
-#: includes/gedcom-import-admin.php:3124
+#: includes/gedcom-import-admin.php:2278
+#: includes/gedcom-import-admin.php:3129
 msgid "Import GEDCOM"
 msgstr ""
 
@@ -291,7 +291,7 @@ msgstr ""
 
 #: includes/albums.php:30
 #: includes/albums.php:32
-#: templates/album.php:109
+#: templates/album.php:103
 msgid "Photo album"
 msgstr ""
 
@@ -349,16 +349,16 @@ msgstr ""
 #: includes/archive.php:197
 #: includes/contributions-admin.php:408
 #: includes/contributions-admin.php:986
-#: includes/document-ingest-admin.php:1580
+#: includes/document-ingest-admin.php:1722
 #: includes/document-manager-admin.php:984
 #: includes/document-manager-admin.php:1381
-#: includes/photo-manager-admin.php:2970
-#: includes/photo-manager-admin.php:3377
-#: includes/photo-manager-admin.php:3958
-#: includes/photo-manager-admin.php:4931
+#: includes/photo-manager-admin.php:2995
+#: includes/photo-manager-admin.php:3402
+#: includes/photo-manager-admin.php:3983
+#: includes/photo-manager-admin.php:4956
 #: includes/photos.php:162
 #: templates/archive-overview.php:233
-#: templates/archive.php:220
+#: templates/archive.php:200
 #: templates/contribution.php:248
 #: templates/photo-overview.php:147
 msgid "Place"
@@ -371,8 +371,8 @@ msgstr ""
 #: includes/albums.php:204
 #: includes/archive.php:220
 #: includes/contributions-admin.php:1010
-#: includes/document-ingest-admin.php:1660
-#: includes/photo-ingest-admin.php:1129
+#: includes/document-ingest-admin.php:1802
+#: includes/photo-ingest-admin.php:1217
 #: includes/photos.php:185
 msgid "Source / provenance"
 msgstr ""
@@ -381,118 +381,118 @@ msgstr ""
 msgid "Example: Slide box from Anna-Karin Borg"
 msgstr ""
 
-#: includes/albums.php:334
+#: includes/albums.php:364
 msgid "Album contents"
 msgstr ""
 
 #. translators: %d: attachment ID.
-#: includes/albums.php:391
-#: includes/albums.php:1099
+#: includes/albums.php:421
+#: includes/albums.php:1129
 #, php-format
 msgid "Image #%d"
 msgstr ""
 
-#: includes/albums.php:438
-#: includes/albums.php:1105
-#: includes/archive.php:847
-#: includes/archive.php:1349
+#: includes/albums.php:468
+#: includes/albums.php:1135
+#: includes/archive.php:973
+#: includes/archive.php:1495
 msgid "Drag to reorder"
 msgstr ""
 
-#: includes/albums.php:500
-#: includes/albums.php:1031
+#: includes/albums.php:530
+#: includes/albums.php:1061
 msgid "People in photo"
 msgstr ""
 
-#: includes/albums.php:582
-#: includes/albums.php:1111
+#: includes/albums.php:612
+#: includes/albums.php:1141
 msgid "Remove from album"
 msgstr ""
 
-#: includes/albums.php:639
+#: includes/albums.php:669
 msgid "Add images"
 msgstr ""
 
-#: includes/albums.php:651
+#: includes/albums.php:681
 msgid "You can select multiple images at once. Drag the images to change their order. Removing an image here only removes it from the album; the original file is not deleted."
 msgstr ""
 
-#: includes/albums.php:708
+#: includes/albums.php:738
 #: includes/photo-ingest-admin.php:260
 #: includes/photo-ingest-admin.php:539
-#: includes/photo-manager-admin.php:577
+#: includes/photo-manager-admin.php:602
 msgid "The album could not be found."
 msgstr ""
 
-#: includes/albums.php:900
+#: includes/albums.php:930
 msgid "The album could not be saved"
 msgstr ""
 
-#: includes/albums.php:1037
+#: includes/albums.php:1067
 msgid "· 0 selected"
 msgstr ""
 
-#: includes/albums.php:1043
+#: includes/albums.php:1073
 msgid "· 1 selected"
 msgstr ""
 
 #. translators: %d: number of selected people.
-#: includes/albums.php:1050
+#: includes/albums.php:1080
 #, php-format
 msgid "· %d selected"
 msgstr ""
 
-#: includes/albums.php:1056
+#: includes/albums.php:1086
 msgid "Search person"
 msgstr ""
 
-#: includes/albums.php:1062
+#: includes/albums.php:1092
 msgid "Enter a name…"
 msgstr ""
 
-#: includes/albums.php:1068
+#: includes/albums.php:1098
 msgid "1 image selected"
 msgstr ""
 
 #. translators: %d: number of selected images.
-#: includes/albums.php:1075
+#: includes/albums.php:1105
 #, php-format
 msgid "%d images selected"
 msgstr ""
 
-#: includes/albums.php:1081
+#: includes/albums.php:1111
 msgid "No people in photo"
 msgstr ""
 
-#: includes/albums.php:1087
-#: includes/photo-manager-admin.php:3931
+#: includes/albums.php:1117
+#: includes/photo-manager-admin.php:3956
 msgid "Select"
 msgstr ""
 
-#: includes/albums.php:1093
+#: includes/albums.php:1123
 msgid "Image"
 msgstr ""
 
-#: includes/albums.php:1117
+#: includes/albums.php:1147
 msgid "Bulk actions"
 msgstr ""
 
-#: includes/albums.php:1123
+#: includes/albums.php:1153
 msgid "Select all"
 msgstr ""
 
-#: includes/albums.php:1129
+#: includes/albums.php:1159
 msgid "Deselect all"
 msgstr ""
 
-#: includes/albums.php:1135
+#: includes/albums.php:1165
 msgid "Example: Karin"
 msgstr ""
 
-#: includes/albums.php:1141
+#: includes/albums.php:1171
 #: includes/document-manager-admin.php:930
 #: includes/persons.php:18
-#: includes/photo-manager-admin.php:4871
+#: includes/photo-manager-admin.php:4896
 #: includes/settings.php:2474
 #: includes/stories-admin.php:613
 #: templates/archive-overview.php:171
@@ -500,62 +500,63 @@ msgstr ""
 msgid "Person"
 msgstr ""
 
-#: includes/albums.php:1147
+#: includes/albums.php:1177
 msgid "Select person…"
 msgstr ""
 
-#: includes/albums.php:1153
+#: includes/albums.php:1183
 msgid "No person matches"
 msgstr ""
 
-#: includes/albums.php:1159
+#: includes/albums.php:1189
 msgid "Add to selected"
 msgstr ""
 
-#: includes/albums.php:1165
+#: includes/albums.php:1195
 msgid "Remove from selected"
 msgstr ""
 
-#: includes/albums.php:1171
+#: includes/albums.php:1201
 msgid "Changes are saved when you click Update for the album."
 msgstr ""
 
-#: includes/albums.php:1177
+#: includes/albums.php:1207
 msgid "Add images to album"
 msgstr ""
 
-#: includes/albums.php:1183
+#: includes/albums.php:1213
 msgid "Add selected images"
 msgstr ""
 
-#: includes/archive-download.php:91
+#: includes/archive-download.php:108
 msgid "You do not have permission to download this document."
 msgstr ""
 
-#: includes/archive-download.php:106
-#: includes/archive-download.php:133
-#: includes/archive.php:453
-#: includes/archive.php:563
+#: includes/archive-download.php:123
+#: includes/archive-download.php:150
+#: includes/archive-download.php:204
+#: includes/archive.php:579
+#: includes/archive.php:689
 msgid "The archive item could not be found."
 msgstr ""
 
-#: includes/archive-download.php:154
+#: includes/archive-download.php:167
 msgid "The archive item does not contain any files."
 msgstr ""
 
-#: includes/archive-download.php:166
+#: includes/archive-download.php:219
 msgid "ZIP support is not available on the server."
 msgstr ""
 
-#: includes/archive-download.php:185
+#: includes/archive-download.php:238
 msgid "Could not create a temporary ZIP file."
 msgstr ""
 
-#: includes/archive-download.php:207
+#: includes/archive-download.php:260
 msgid "Could not create the ZIP file."
 msgstr ""
 
-#: includes/archive-download.php:303
+#: includes/archive-download.php:356
 msgid "No available files could be added to the ZIP archive."
 msgstr ""
 
@@ -565,7 +566,7 @@ msgstr ""
 
 #: includes/archive.php:15
 #: includes/archive.php:17
-#: templates/archive.php:143
+#: templates/archive.php:123
 msgid "Archive item"
 msgstr ""
 
@@ -618,7 +619,7 @@ msgid "Document types"
 msgstr ""
 
 #: includes/archive.php:68
-#: includes/document-ingest-admin.php:1602
+#: includes/document-ingest-admin.php:1744
 #: includes/document-manager-admin.php:1036
 #: includes/settings.php:2498
 #: templates/archive-overview.php:114
@@ -656,14 +657,15 @@ msgid "Archive information"
 msgstr ""
 
 #: includes/archive.php:118
-#: includes/photo-manager-admin.php:3552
+#: includes/photo-manager-admin.php:3577
 #: includes/photos.php:92
-#: templates/archive.php:986
-#: templates/photo.php:339
+#: templates/archive.php:835
+#: templates/photo.php:328
 msgid "Related people"
 msgstr ""
 
 #: includes/archive.php:127
+#: includes/document-manager-admin.php:1363
 msgid "Document files / parts"
 msgstr ""
 
@@ -672,7 +674,7 @@ msgid "Example: January 1996 or 1947–1952"
 msgstr ""
 
 #: includes/archive.php:209
-#: includes/photo-manager-admin.php:4949
+#: includes/photo-manager-admin.php:4974
 #: includes/photos.php:174
 #: templates/contribution.php:260
 msgid "Example: Växjö"
@@ -682,87 +684,87 @@ msgstr ""
 msgid "Example: Växjö City Archives"
 msgstr ""
 
-#: includes/archive.php:276
-#: includes/photos.php:241
-#: includes/photos.php:351
+#: includes/archive.php:288
+#: includes/photos.php:253
+#: includes/photos.php:363
 msgid "No person profiles exist yet."
 msgstr ""
 
-#: includes/archive.php:285
+#: includes/archive.php:297
 msgid "Select people this material is connected to."
 msgstr ""
 
-#: includes/archive.php:297
+#: includes/archive.php:309
 #: includes/contributions-admin.php:1133
 #: includes/persons.php:38
-#: includes/photo-manager-admin.php:3458
-#: includes/photo-manager-admin.php:3586
-#: includes/photos.php:262
-#: includes/photos.php:372
+#: includes/photo-manager-admin.php:3483
+#: includes/photo-manager-admin.php:3611
+#: includes/photos.php:274
+#: includes/photos.php:384
 #: templates/person-overview.php:92
 msgid "Search people"
 msgstr ""
 
-#: includes/archive.php:463
+#: includes/archive.php:589
 msgid "The archive information is invalid."
 msgstr ""
 
-#: includes/archive.php:633
+#: includes/archive.php:759
 msgid "One of the document files could not be found."
 msgstr ""
 
-#: includes/archive.php:653
+#: includes/archive.php:779
 msgid "One of the document files belongs to another archive object."
 msgstr ""
 
-#: includes/archive.php:670
+#: includes/archive.php:796
 msgid "One of the document files is not stored in protected storage."
 msgstr ""
 
-#: includes/archive.php:763
+#: includes/archive.php:889
 msgid "A document file could not be moved to the archive item."
 msgstr ""
 
 #. translators: %d: attachment ID.
-#: includes/archive.php:813
-#: includes/archive.php:1337
+#: includes/archive.php:939
+#: includes/archive.php:1483
 #, php-format
 msgid "File #%d"
 msgstr ""
 
-#: includes/archive.php:825
-#: includes/archive.php:1343
+#: includes/archive.php:951
+#: includes/archive.php:1489
 msgid "Unknown file type"
 msgstr ""
 
-#: includes/archive.php:931
-#: includes/archive.php:1355
+#: includes/archive.php:1057
+#: includes/archive.php:1501
 msgid "Part description"
 msgstr ""
 
-#: includes/archive.php:950
-#: includes/archive.php:1361
+#: includes/archive.php:1076
+#: includes/archive.php:1507
 msgid "Example: Front page, decision, attachment, or page 3"
 msgstr ""
 
-#: includes/archive.php:966
-#: includes/archive.php:1367
+#: includes/archive.php:1092
+#: includes/archive.php:1513
 msgid "Remove"
 msgstr ""
 
-#: includes/archive.php:1025
+#: includes/archive.php:1151
 msgid "Add files"
 msgstr ""
 
-#: includes/archive.php:1035
+#: includes/archive.php:1161
 msgid "Each file is one part of the document sequence. A PDF can contain several pages but still counts as one part. Drag the rows to change their order and optionally describe each part."
 msgstr ""
 
-#: includes/archive.php:1373
+#: includes/archive.php:1519
 msgid "Add files to document"
 msgstr ""
 
-#: includes/archive.php:1379
+#: includes/archive.php:1525
 msgid "Add selected files"
 msgstr ""
 
@@ -787,7 +789,7 @@ msgstr ""
 
 #: includes/contributions-admin.php:376
 #: includes/contributions-admin.php:939
-#: includes/document-ingest-admin.php:1684
+#: includes/document-ingest-admin.php:1835
 #: templates/contribution.php:196
 msgid "Description"
 msgstr ""
@@ -798,11 +800,9 @@ msgid "Approximate date"
 msgstr ""
 
 #: includes/contributions-admin.php:423
+#: includes/material-provenance.php:946
 #: includes/person-names.php:1321
 #: includes/stories-admin.php:694
-#: templates/archive.php:1054
-#: templates/archive.php:1063
-#: templates/photo.php:401
 msgid "Source"
 msgstr ""
 
@@ -834,8 +834,8 @@ msgstr ""
 #: includes/document-manager-admin.php:1417
 #: includes/person-names.php:1345
 #: includes/photo-identifications-admin.php:214
-#: includes/photo-manager-admin.php:3994
-#: includes/photo-manager-admin.php:5098
+#: includes/photo-manager-admin.php:4019
+#: includes/photo-manager-admin.php:5123
 #: includes/stories-admin.php:778
 #: includes/users-admin.php:971
 msgid "Status"
@@ -874,8 +874,8 @@ msgid "Review the details before publishing the material in the archive."
 msgstr ""
 
 #: includes/contributions-admin.php:853
-#: includes/document-ingest-admin.php:1543
-#: includes/photo-manager-admin.php:3336
+#: includes/document-ingest-admin.php:1685
+#: includes/photo-manager-admin.php:3361
 #: includes/stories.php:674
 #: templates/contribution.php:169
 msgid "Title"
@@ -892,7 +892,7 @@ msgstr ""
 
 #: includes/contributions-admin.php:913
 #: includes/person-archive.php:67
-#: includes/person-removal-admin.php:755
+#: includes/person-removal-admin.php:756
 #: includes/person-timeline.php:278
 #: includes/review-admin.php:424
 msgid "Archive material"
@@ -903,12 +903,12 @@ msgid "Photographs create one photograph for each submitted image. Archive mater
 msgstr ""
 
 #: includes/contributions-admin.php:962
-#: includes/document-ingest-admin.php:1562
+#: includes/document-ingest-admin.php:1704
 #: includes/document-manager-admin.php:1008
 #: includes/document-manager-admin.php:1372
-#: includes/photo-manager-admin.php:3357
-#: includes/photo-manager-admin.php:4961
-#: templates/archive.php:194
+#: includes/photo-manager-admin.php:3382
+#: includes/photo-manager-admin.php:4986
+#: templates/archive.php:174
 #: templates/photo-overview.php:168
 msgid "Date / period"
 msgstr ""
@@ -919,20 +919,20 @@ msgstr ""
 
 #. translators: %s: person name.
 #: includes/contributions-admin.php:1122
-#: includes/photo-manager-admin.php:3447
-#: includes/photo-manager-admin.php:3575
+#: includes/photo-manager-admin.php:3472
+#: includes/photo-manager-admin.php:3600
 #, php-format
 msgid "Remove %s"
 msgstr ""
 
 #: includes/contributions-admin.php:1146
-#: includes/photo-manager-admin.php:3471
+#: includes/photo-manager-admin.php:3496
 msgid "Selected people"
 msgstr ""
 
 #: includes/contributions-admin.php:1239
-#: includes/photo-manager-admin.php:3536
-#: includes/photo-manager-admin.php:3664
+#: includes/photo-manager-admin.php:3561
+#: includes/photo-manager-admin.php:3689
 #: templates/person-overview.php:457
 msgid "No people match your search."
 msgstr ""
@@ -999,10 +999,10 @@ msgid "One of the submitted images is already linked to a photograph."
 msgstr ""
 
 #: includes/contributions-admin.php:2242
-#: includes/gedcom-import-admin.php:2029
+#: includes/gedcom-import-admin.php:2032
 #: includes/parent-relations.php:375
-#: includes/person-removal-admin.php:606
-#: includes/person-removal-admin.php:933
+#: includes/person-removal-admin.php:607
+#: includes/person-removal-admin.php:934
 #: includes/photo-identifications-admin.php:881
 #: includes/review-admin.php:92
 #: includes/stories-admin.php:137
@@ -1058,19 +1058,19 @@ msgstr ""
 #: includes/person-timeline.php:272
 #: includes/photo-identifications-admin.php:209
 #: includes/photo-identifications.php:165
-#: includes/photo-manager-admin.php:3940
+#: includes/photo-manager-admin.php:3965
 #: includes/photos.php:15
 #: includes/photos.php:17
 #: includes/review-admin.php:416
 #: includes/settings.php:2480
-#: templates/photo.php:80
+#: templates/photo.php:69
 msgid "Photo"
 msgstr ""
 
 #: includes/contributions.php:103
 #: includes/document-manager-admin.php:1354
 #: includes/settings.php:2492
-#: templates/archive.php:407
+#: templates/archive.php:287
 msgid "Document"
 msgstr ""
 
@@ -1089,16 +1089,16 @@ msgid "Not sure"
 msgstr ""
 
 #: includes/contributions.php:139
-#: includes/gedcom-import-admin.php:2769
-#: includes/gedcom-import-admin.php:2786
+#: includes/gedcom-import-admin.php:2773
+#: includes/gedcom-import-admin.php:2790
 #: includes/person-names.php:719
 msgid "Unknown"
 msgstr ""
 
 #: includes/contributions.php:156
 #: includes/document-manager-admin.php:1126
-#: includes/photo-manager-admin.php:2761
-#: includes/photo-manager-admin.php:5112
+#: includes/photo-manager-admin.php:2786
+#: includes/photo-manager-admin.php:5137
 msgid "Published"
 msgstr ""
 
@@ -1110,8 +1110,8 @@ msgstr ""
 
 #: includes/contributions.php:169
 #: includes/photo-identifications-admin.php:117
-#: includes/photo-manager-admin.php:2773
-#: includes/photo-manager-admin.php:5124
+#: includes/photo-manager-admin.php:2798
+#: includes/photo-manager-admin.php:5149
 #: includes/stories-admin.php:114
 msgid "Pending"
 msgstr ""
@@ -1201,8 +1201,8 @@ msgstr ""
 
 #: includes/document-ingest-admin.php:15
 #: includes/document-ingest-admin.php:19
-#: includes/document-ingest-admin.php:1514
-#: includes/document-ingest-admin.php:1740
+#: includes/document-ingest-admin.php:1656
+#: includes/document-ingest-admin.php:1891
 #: includes/document-manager-admin.php:855
 msgid "Import document"
 msgstr ""
@@ -1224,15 +1224,15 @@ msgid "This document import belongs to another session."
 msgstr ""
 
 #: includes/document-ingest-admin.php:137
-#: includes/document-ingest-admin.php:686
-#: includes/document-ingest-admin.php:811
-#: includes/document-ingest-admin.php:1153
-#: includes/document-ingest-admin.php:1241
+#: includes/document-ingest-admin.php:763
+#: includes/document-ingest-admin.php:953
+#: includes/document-ingest-admin.php:1295
+#: includes/document-ingest-admin.php:1383
 msgid "You do not have permission to import documents."
 msgstr ""
 
 #: includes/document-ingest-admin.php:162
-#: includes/document-ingest-admin.php:1364
+#: includes/document-ingest-admin.php:1506
 msgid "Enter a title for the document."
 msgstr ""
 
@@ -1240,119 +1240,119 @@ msgstr ""
 msgid "The document could not be created."
 msgstr ""
 
-#: includes/document-ingest-admin.php:302
+#: includes/document-ingest-admin.php:379
 msgid "The selected document type could not be found."
 msgstr ""
 
-#: includes/document-ingest-admin.php:377
+#: includes/document-ingest-admin.php:454
 msgid "The uploaded document file could not be found."
 msgstr ""
 
-#: includes/document-ingest-admin.php:392
+#: includes/document-ingest-admin.php:469
 msgid "The uploaded file does not belong to this document."
 msgstr ""
 
-#: includes/document-ingest-admin.php:409
-#: includes/document-ingest-admin.php:1034
+#: includes/document-ingest-admin.php:486
+#: includes/document-ingest-admin.php:1176
 msgid "The uploaded document file was not stored in protected storage."
 msgstr ""
 
-#: includes/document-ingest-admin.php:528
+#: includes/document-ingest-admin.php:605
 msgid "At least one file is required before the document can be published."
 msgstr ""
 
-#: includes/document-ingest-admin.php:583
+#: includes/document-ingest-admin.php:660
 msgid "The document could not be published."
 msgstr ""
 
-#: includes/document-ingest-admin.php:662
+#: includes/document-ingest-admin.php:739
 msgid "The incomplete document could not be removed."
 msgstr ""
 
-#: includes/document-ingest-admin.php:867
+#: includes/document-ingest-admin.php:1009
 msgid "No document file was received."
 msgstr ""
 
-#: includes/document-ingest-admin.php:890
+#: includes/document-ingest-admin.php:1032
 msgid "The document file upload failed."
 msgstr ""
 
 #. translators: %s: maximum upload size.
-#: includes/document-ingest-admin.php:923
+#: includes/document-ingest-admin.php:1065
 #, php-format
 msgid "The file exceeds the current upload limit of %s."
 msgstr ""
 
-#: includes/document-ingest-admin.php:957
+#: includes/document-ingest-admin.php:1099
 msgid "This file type is not allowed as archive material."
 msgstr ""
 
-#: includes/document-ingest-admin.php:1358
+#: includes/document-ingest-admin.php:1500
 msgid "Choose at least one file."
 msgstr ""
 
-#: includes/document-ingest-admin.php:1370
+#: includes/document-ingest-admin.php:1512
 msgid "Creating document…"
 msgstr ""
 
 #. translators: 1: current file number, 2: total number of files.
-#: includes/document-ingest-admin.php:1376
+#: includes/document-ingest-admin.php:1518
 #, php-format
 msgid "Uploading file %1$s of %2$s…"
 msgstr ""
 
-#: includes/document-ingest-admin.php:1383
+#: includes/document-ingest-admin.php:1525
 msgid "Publishing document…"
 msgstr ""
 
-#: includes/document-ingest-admin.php:1389
+#: includes/document-ingest-admin.php:1531
 msgid "Document import complete."
 msgstr ""
 
-#: includes/document-ingest-admin.php:1395
+#: includes/document-ingest-admin.php:1537
 msgid "The document import failed."
 msgstr ""
 
-#: includes/document-ingest-admin.php:1401
+#: includes/document-ingest-admin.php:1543
 msgid "The incomplete document was removed."
 msgstr ""
 
-#: includes/document-ingest-admin.php:1407
+#: includes/document-ingest-admin.php:1549
 msgid "The import failed and the incomplete draft could not be removed automatically."
 msgstr ""
 
-#: includes/document-ingest-admin.php:1413
+#: includes/document-ingest-admin.php:1555
 msgid "Edit document"
 msgstr ""
 
-#: includes/document-ingest-admin.php:1455
+#: includes/document-ingest-admin.php:1597
 #: includes/document-manager-admin.php:710
-#: includes/photo-ingest-admin.php:893
-#: includes/photo-manager-admin.php:4673
+#: includes/photo-ingest-admin.php:981
+#: includes/photo-manager-admin.php:4698
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: includes/document-ingest-admin.php:1504
+#: includes/document-ingest-admin.php:1646
 msgid "Back to documents"
 msgstr ""
 
-#: includes/document-ingest-admin.php:1523
+#: includes/document-ingest-admin.php:1665
 msgid "Import one or many files as a single document. Files are stored in natural filename order and become the ordered parts of the document."
 msgstr ""
 
-#: includes/document-ingest-admin.php:1615
+#: includes/document-ingest-admin.php:1757
 msgid "No document type"
 msgstr ""
 
-#: includes/document-ingest-admin.php:1671
+#: includes/document-ingest-admin.php:1813
 msgid "Example: Family papers after Karin Jonsson"
 msgstr ""
 
-#: includes/document-ingest-admin.php:1704
+#: includes/document-ingest-admin.php:1855
 msgid "Document files"
 msgstr ""
 
-#: includes/document-ingest-admin.php:1721
+#: includes/document-ingest-admin.php:1872
 msgid "Files are uploaded one at a time in natural filename order. A scan batch such as page1.jpg, page2.jpg … page30.jpg therefore becomes one document with 30 ordered parts."
 msgstr ""
 
@@ -1395,7 +1395,7 @@ msgid "Add document"
 msgstr ""
 
 #: includes/document-manager-admin.php:900
-#: includes/photo-manager-admin.php:4841
+#: includes/photo-manager-admin.php:4866
 #: templates/archive-overview.php:93
 #: templates/person-overview.php:126
 #: templates/photo-overview.php:79
@@ -1407,7 +1407,7 @@ msgid "Title, description, source…"
 msgstr ""
 
 #: includes/document-manager-admin.php:941
-#: includes/photo-manager-admin.php:4882
+#: includes/photo-manager-admin.php:4907
 #: templates/archive-overview.php:180
 #: templates/person.php:829
 #: templates/photo-overview.php:109
@@ -1419,8 +1419,8 @@ msgid "All statuses"
 msgstr ""
 
 #: includes/document-manager-admin.php:1132
-#: includes/photo-manager-admin.php:2767
-#: includes/photo-manager-admin.php:5118
+#: includes/photo-manager-admin.php:2792
+#: includes/photo-manager-admin.php:5143
 msgid "Draft"
 msgstr ""
 
@@ -1429,14 +1429,14 @@ msgid "Pending review"
 msgstr ""
 
 #: includes/document-manager-admin.php:1144
-#: includes/photo-manager-admin.php:2779
-#: includes/photo-manager-admin.php:5130
+#: includes/photo-manager-admin.php:2804
+#: includes/photo-manager-admin.php:5155
 msgid "Private"
 msgstr ""
 
 #: includes/document-manager-admin.php:1150
-#: includes/photo-manager-admin.php:2785
-#: includes/photo-manager-admin.php:5136
+#: includes/photo-manager-admin.php:2810
+#: includes/photo-manager-admin.php:5161
 msgid "Trash"
 msgstr ""
 
@@ -1450,24 +1450,24 @@ msgid "All"
 msgstr ""
 
 #: includes/document-manager-admin.php:1233
-#: includes/document-manager-admin.php:1723
+#: includes/document-manager-admin.php:1738
 msgid "OK"
 msgstr ""
 
 #: includes/document-manager-admin.php:1250
-#: includes/document-manager-admin.php:1739
+#: includes/document-manager-admin.php:1754
 msgid "Needs review"
 msgstr ""
 
 #: includes/document-manager-admin.php:1269
-#: includes/photo-manager-admin.php:5188
+#: includes/photo-manager-admin.php:5213
 #: templates/archive-overview.php:257
 #: templates/photo-overview.php:192
 msgid "Filter"
 msgstr ""
 
 #: includes/document-manager-admin.php:1287
-#: includes/photo-manager-admin.php:5205
+#: includes/photo-manager-admin.php:5230
 msgid "Reset"
 msgstr ""
 
@@ -1483,31 +1483,27 @@ msgstr[1] ""
 msgid "No documents match the current filters."
 msgstr ""
 
-#: includes/document-manager-admin.php:1363
-msgid "Parts"
-msgstr ""
-
 #. translators: %d: archive item ID.
-#: includes/document-manager-admin.php:1532
+#: includes/document-manager-admin.php:1537
 #, php-format
 msgid "Archive item #%d"
 msgstr ""
 
-#: includes/document-manager-admin.php:1559
-#: includes/photo-manager-admin.php:3857
-#: includes/photo-manager-admin.php:4132
+#: includes/document-manager-admin.php:1564
+#: includes/photo-manager-admin.php:3882
+#: includes/photo-manager-admin.php:4157
 msgid "Edit"
 msgstr ""
 
-#: includes/document-manager-admin.php:1585
-#: includes/photo-manager-admin.php:3890
-#: includes/photo-manager-admin.php:4163
+#: includes/document-manager-admin.php:1590
+#: includes/photo-manager-admin.php:3915
+#: includes/photo-manager-admin.php:4188
 #: templates/tree.php:155
 msgid "View"
 msgstr ""
 
 #. translators: %s: document source or provenance.
-#: includes/document-manager-admin.php:1609
+#: includes/document-manager-admin.php:1614
 #, php-format
 msgid "Source: %s"
 msgstr ""
@@ -1557,68 +1553,73 @@ msgstr ""
 msgid "Could not create the imported genealogy event."
 msgstr ""
 
-#: includes/gedcom-event-writer.php:522
+#. translators: %s: GEDCOM event owner reference from the source file.
+#: includes/gedcom-event-writer.php:523
 #, php-format
 msgid "Could not resolve the GEDCOM event owner %s."
 msgstr ""
 
-#: includes/gedcom-event-writer.php:543
+#. translators: %s: GEDCOM event owner reference from the source file.
+#: includes/gedcom-event-writer.php:545
 #, php-format
 msgid "The GEDCOM event owner %s has no native JFA identity."
 msgstr ""
 
-#: includes/gedcom-event-writer.php:613
+#. translators: %s: GEDCOM family reference from the source file.
+#: includes/gedcom-event-writer.php:616
 #, php-format
 msgid "Could not resolve the GEDCOM event family %s."
 msgstr ""
 
-#: includes/gedcom-event-writer.php:651
+#. translators: %s: GEDCOM family reference from the source file.
+#: includes/gedcom-event-writer.php:655
 #, php-format
 msgid "The GEDCOM event family %s has no native JFA identity."
 msgstr ""
 
-#: includes/gedcom-event-writer.php:702
+#: includes/gedcom-event-writer.php:706
 msgid "The normalized GEDCOM event is invalid."
 msgstr ""
 
-#: includes/gedcom-event-writer.php:735
+#. translators: %s: GEDCOM event type or tag.
+#: includes/gedcom-event-writer.php:740
 #, php-format
 msgid "Unsupported GEDCOM event type: %s."
 msgstr ""
 
-#: includes/gedcom-event-writer.php:771
+#: includes/gedcom-event-writer.php:776
 msgid "Could not create the GEDCOM event identity."
 msgstr ""
 
-#: includes/gedcom-event-writer.php:848
+#: includes/gedcom-event-writer.php:853
 msgid "The GEDCOM event owner type is invalid."
 msgstr ""
 
-#: includes/gedcom-event-writer.php:890
+#: includes/gedcom-event-writer.php:895
 #: includes/gedcom-import-planner.php:172
-#: includes/gedcom-relation-writer.php:426
+#: includes/gedcom-relation-writer.php:427
 msgid "The normalized GEDCOM document is invalid."
 msgstr ""
 
-#: includes/gedcom-event-writer.php:908
+#: includes/gedcom-event-writer.php:913
 #: includes/gedcom-importer.php:283
-#: includes/gedcom-importer.php:960
+#: includes/gedcom-importer.php:962
 #: includes/gedcom-name-writer.php:98
-#: includes/gedcom-person-writer.php:224
-#: includes/gedcom-relation-writer.php:444
+#: includes/gedcom-person-writer.php:225
+#: includes/gedcom-relation-writer.php:445
 #: includes/genealogy-imports.php:630
-#: includes/genealogy-imports.php:1071
-#: includes/genealogy-imports.php:2006
-#: includes/genealogy-imports.php:2570
-#: includes/genealogy-imports.php:2838
+#: includes/genealogy-imports.php:1072
+#: includes/genealogy-imports.php:2011
+#: includes/genealogy-imports.php:2576
+#: includes/genealogy-imports.php:2847
 msgid "The import source does not exist."
 msgstr ""
 
-#: includes/gedcom-event-writer.php:1016
+#: includes/gedcom-event-writer.php:1021
 msgid "A preflighted GEDCOM event owner could not be found."
 msgstr ""
 
-#: includes/gedcom-event-writer.php:1119
+#: includes/gedcom-event-writer.php:1124
 msgid "A preflighted GEDCOM event family could not be found."
 msgstr ""
 
@@ -1638,237 +1639,242 @@ msgstr ""
 msgid "The GEDCOM file is empty."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:353
+#. translators: %s: Formatted maximum upload size.
+#: includes/gedcom-import-admin.php:354
 #, php-format
 msgid "The GEDCOM file is larger than the current upload limit of %s."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:382
+#: includes/gedcom-import-admin.php:383
 msgid "The temporary directory is not writable."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:406
+#: includes/gedcom-import-admin.php:407
 msgid "The GEDCOM file could not be moved to temporary storage."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:674
+#. translators: %d: Number of GEDCOM parsing or normalization errors.
+#: includes/gedcom-import-admin.php:676
 #, php-format
 msgid "The GEDCOM file contains %d parsing or normalization errors."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:719
+#: includes/gedcom-import-admin.php:721
 msgid "The selected GEDCOM import source does not exist."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:751
+#: includes/gedcom-import-admin.php:753
 msgid "GEDCOM import"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:862
-#: includes/genealogy-imports.php:1380
+#: includes/gedcom-import-admin.php:864
+#: includes/genealogy-imports.php:1384
 msgid "The import source has no stable identity."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:1463
-#: includes/gedcom-import-admin.php:1700
+#: includes/gedcom-import-admin.php:1465
+#: includes/gedcom-import-admin.php:1702
 msgid "You do not have permission to import genealogy data."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:1732
+#: includes/gedcom-import-admin.php:1734
 msgid "The GEDCOM preview has expired. Please select the file again."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:1779
+#: includes/gedcom-import-admin.php:1781
 msgid "The temporary GEDCOM file is no longer available. Please select the file again."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:1810
+#: includes/gedcom-import-admin.php:1812
 msgid "Please confirm that you want to perform a full reimport of the selected source."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:1833
+#: includes/gedcom-import-admin.php:1835
 msgid "This preview contains conflicts or errors and cannot be imported."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:1870
+#. translators: %s: GEDCOM import error message.
+#: includes/gedcom-import-admin.php:1873
 #, php-format
 msgid "The GEDCOM import failed: %s"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2073
+#: includes/gedcom-import-admin.php:2076
 msgid "The GEDCOM preview was discarded."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2285
+#: includes/gedcom-import-admin.php:2288
 msgid "Import people and basic family relationships from a GEDCOM file into Family Archive."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2294
+#: includes/gedcom-import-admin.php:2297
 msgid "Family Archive uses GEDCOM as an import bridge. Continue editing the full family tree in your genealogy program and reimport it here when needed."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2343
+#: includes/gedcom-import-admin.php:2346
 msgid "GEDCOM import completed."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2360
-#: includes/gedcom-import-admin.php:2525
-#: includes/gedcom-import-admin.php:2749
-#: includes/person-removal-admin.php:535
+#: includes/gedcom-import-admin.php:2363
+#: includes/gedcom-import-admin.php:2529
+#: includes/gedcom-import-admin.php:2753
+#: includes/person-removal-admin.php:536
 msgid "Import source"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2370
+#: includes/gedcom-import-admin.php:2373
 msgid "People created"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2380
+#: includes/gedcom-import-admin.php:2383
 msgid "People updated"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2390
+#: includes/gedcom-import-admin.php:2393
 msgid "Names created"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2400
+#: includes/gedcom-import-admin.php:2403
 msgid "Names updated"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2410
-#: includes/gedcom-import-admin.php:2899
+#: includes/gedcom-import-admin.php:2413
+#: includes/gedcom-import-admin.php:2903
 msgid "Families"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2420
-#: includes/gedcom-import-admin.php:2925
+#: includes/gedcom-import-admin.php:2423
+#: includes/gedcom-import-admin.php:2929
 msgid "Parent-child relationships"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2440
+#: includes/gedcom-import-admin.php:2443
 msgid "1. Select GEDCOM file"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2483
+#: includes/gedcom-import-admin.php:2486
 msgid "GEDCOM file"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2503
+#. translators: %s: Formatted maximum upload size.
+#: includes/gedcom-import-admin.php:2507
 #, php-format
 msgid "The file is kept only temporarily. Current upload limit: %s."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2549
+#: includes/gedcom-import-admin.php:2553
 msgid "New import source"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2631
+#: includes/gedcom-import-admin.php:2635
 msgid "Choose the same source when reimporting an updated export. Choose New import source only for a separate genealogy source."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2646
+#: includes/gedcom-import-admin.php:2650
 msgid "Preview import"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2710
+#: includes/gedcom-import-admin.php:2714
 msgid "2. Preview"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2725
+#: includes/gedcom-import-admin.php:2729
 msgid "File"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2735
+#: includes/gedcom-import-admin.php:2739
 msgid "File size"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2759
+#: includes/gedcom-import-admin.php:2763
 msgid "Source program"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2776
+#: includes/gedcom-import-admin.php:2780
 msgid "Source program version"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2793
+#: includes/gedcom-import-admin.php:2797
 msgid "GEDCOM version"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2803
+#: includes/gedcom-import-admin.php:2807
 msgid "Detected dialect"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2819
+#: includes/gedcom-import-admin.php:2823
 msgid "Planned changes"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2834
+#: includes/gedcom-import-admin.php:2838
 msgid "People in file"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2847
+#: includes/gedcom-import-admin.php:2851
 msgid "People to create"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2860
+#: includes/gedcom-import-admin.php:2864
 msgid "People to update"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2873
+#: includes/gedcom-import-admin.php:2877
 msgid "Identity conflicts"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2886
+#: includes/gedcom-import-admin.php:2890
 #: includes/person-names.php:1075
 msgid "Names"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2912
+#: includes/gedcom-import-admin.php:2916
 msgid "Family memberships"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2938
+#: includes/gedcom-import-admin.php:2942
 msgid "Warnings"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2951
+#: includes/gedcom-import-admin.php:2955
 msgid "Errors"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2982
+#: includes/gedcom-import-admin.php:2986
 msgid "This is a full reimport of an existing source."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:2992
+#: includes/gedcom-import-admin.php:2996
 msgid "Imported records that no longer exist in the selected GEDCOM file are preserved in Family Archive but marked inactive for this source."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:3002
+#. translators: %1$d: Number of missing people; %2$d: number of missing names; %3$d: number of missing families.
+#: includes/gedcom-import-admin.php:3007
 #, php-format
 msgid "Missing from the new file: %1$d people, %2$d names, %3$d families."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:3045
+#: includes/gedcom-import-admin.php:3050
 msgid "This file cannot be imported until the reported conflicts or errors have been resolved."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:3058
+#: includes/gedcom-import-admin.php:3063
 msgid "3. Import"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:3111
+#: includes/gedcom-import-admin.php:3116
 msgid "I understand that this is a full reimport of the selected source."
 msgstr ""
 
-#: includes/gedcom-import-admin.php:3174
+#: includes/gedcom-import-admin.php:3179
 msgid "Discard preview"
 msgstr ""
 
-#: includes/gedcom-import-admin.php:3191
+#: includes/gedcom-import-admin.php:3196
 msgid "The temporary GEDCOM file is automatically removed after two hours if you do not continue."
 msgstr ""
 
 #: includes/gedcom-import-planner.php:195
-#: includes/genealogy-imports.php:1832
+#: includes/genealogy-imports.php:1836
 msgid "The import source ID is invalid."
 msgstr ""
 
@@ -1888,17 +1894,19 @@ msgstr ""
 msgid "The GEDCOM import transaction could not be started."
 msgstr ""
 
-#: includes/gedcom-importer.php:630
+#. translators: %d: Number of genealogy relationship errors.
+#: includes/gedcom-importer.php:631
 #, php-format
 msgid "%d genealogy relationship errors occurred during import."
 msgstr ""
 
-#: includes/gedcom-importer.php:695
+#. translators: %d: Number of genealogy event errors.
+#: includes/gedcom-importer.php:697
 #, php-format
 msgid "%d genealogy event errors occurred during import."
 msgstr ""
 
-#: includes/gedcom-importer.php:841
+#: includes/gedcom-importer.php:843
 msgid "The GEDCOM import could not be committed."
 msgstr ""
 
@@ -1907,7 +1915,7 @@ msgid "The GEDCOM person could not be used for name import."
 msgstr ""
 
 #: includes/gedcom-name-writer.php:120
-#: includes/gedcom-person-writer.php:246
+#: includes/gedcom-person-writer.php:247
 msgid "The GEDCOM person has no stable xref."
 msgstr ""
 
@@ -1915,7 +1923,8 @@ msgstr ""
 msgid "The JFA person is not linked to this GEDCOM source identity."
 msgstr ""
 
-#: includes/gedcom-name-writer.php:366
+#. translators: %s: GEDCOM name identifier or source reference.
+#: includes/gedcom-name-writer.php:367
 #, php-format
 msgid "GEDCOM name %s could not be saved."
 msgstr ""
@@ -1924,48 +1933,49 @@ msgstr ""
 msgid "The GEDCOM document could not be normalized."
 msgstr ""
 
-#: includes/gedcom-person-writer.php:166
+#. translators: %s: GEDCOM person identifier.
+#: includes/gedcom-person-writer.php:167
 #, php-format
 msgid "Unnamed person %s"
 msgstr ""
 
-#: includes/gedcom-person-writer.php:175
+#: includes/gedcom-person-writer.php:176
 msgid "Unnamed person"
 msgstr ""
 
-#: includes/gedcom-person-writer.php:206
+#: includes/gedcom-person-writer.php:207
 msgid "The normalized GEDCOM person is invalid."
 msgstr ""
 
-#: includes/gedcom-person-writer.php:277
+#: includes/gedcom-person-writer.php:278
 msgid "The GEDCOM person source identity could not be created."
 msgstr ""
 
-#: includes/gedcom-person-writer.php:324
+#: includes/gedcom-person-writer.php:325
 msgid "The GEDCOM xref matches an existing person, but its persistent identity has changed."
 msgstr ""
 
-#: includes/gedcom-person-writer.php:353
+#: includes/gedcom-person-writer.php:354
 msgid "The persistent GEDCOM identity matches more than one existing source link."
 msgstr ""
 
-#: includes/gedcom-person-writer.php:415
+#: includes/gedcom-person-writer.php:416
 msgid "The source identity points to a JFA person that no longer exists."
 msgstr ""
 
-#: includes/gedcom-person-writer.php:438
+#: includes/gedcom-person-writer.php:439
 msgid "This JFA person has multiple active import sources and requires an explicit merge policy before source data can be updated."
 msgstr ""
 
-#: includes/gedcom-person-writer.php:494
+#: includes/gedcom-person-writer.php:495
 msgid "The JFA person could not be created."
 msgstr ""
 
-#: includes/gedcom-person-writer.php:586
+#: includes/gedcom-person-writer.php:587
 msgid "The persistent GEDCOM person identity could not be saved."
 msgstr ""
 
-#: includes/gedcom-person-writer.php:640
+#: includes/gedcom-person-writer.php:641
 msgid "The native JFA person data could not be saved."
 msgstr ""
 
@@ -1981,7 +1991,8 @@ msgstr ""
 msgid "At least one GEDCOM family has no stable xref."
 msgstr ""
 
-#: includes/gedcom-relation-writer.php:299
+#. translators: %d: Number of GEDCOM person references without JFA source links.
+#: includes/gedcom-relation-writer.php:300
 #, php-format
 msgid "%d GEDCOM person references do not yet have JFA source links."
 msgstr ""
@@ -2002,97 +2013,107 @@ msgstr ""
 msgid "The new source identity already belongs to another source link."
 msgstr ""
 
-#: includes/genealogy-imports.php:759
+#. translators: %s: Database or migration error message.
+#: includes/genealogy-imports.php:760
 #, php-format
 msgid "The source identity could not be migrated: %s"
 msgstr ""
 
-#: includes/genealogy-imports.php:1083
-#: includes/genealogy-imports.php:2582
+#: includes/genealogy-imports.php:1084
+#: includes/genealogy-imports.php:2588
 msgid "The source person ID is missing."
 msgstr ""
 
-#: includes/genealogy-imports.php:1105
+#: includes/genealogy-imports.php:1106
 msgid "The exclusion source identity could not be created."
 msgstr ""
 
-#: includes/genealogy-imports.php:1126
+#: includes/genealogy-imports.php:1127
 msgid "The source identity is still linked to a JFA person and cannot be excluded yet."
 msgstr ""
 
-#: includes/genealogy-imports.php:1198
+#. translators: %s: Database error message.
+#: includes/genealogy-imports.php:1200
 #, php-format
 msgid "The import exclusion could not be updated: %s"
 msgstr ""
 
-#: includes/genealogy-imports.php:1256
+#. translators: %s: Database error message.
+#: includes/genealogy-imports.php:1259
 #, php-format
 msgid "The import exclusion could not be saved: %s"
 msgstr ""
 
-#: includes/genealogy-imports.php:1318
+#. translators: %s: Database error message.
+#: includes/genealogy-imports.php:1322
 #, php-format
 msgid "The import exclusion could not be deleted: %s"
 msgstr ""
 
-#: includes/genealogy-imports.php:1356
+#: includes/genealogy-imports.php:1360
 msgid "The GEDCOM exclusion filter received invalid input."
 msgstr ""
 
-#: includes/genealogy-imports.php:1848
+#: includes/genealogy-imports.php:1852
 msgid "An import source with this ID already exists."
 msgstr ""
 
-#: includes/genealogy-imports.php:1867
+#: includes/genealogy-imports.php:1871
 msgid "The import source needs a name."
 msgstr ""
 
-#: includes/genealogy-imports.php:1952
+#. translators: %s: Database error message.
+#: includes/genealogy-imports.php:1957
 #, php-format
 msgid "The import source could not be saved: %s"
 msgstr ""
 
-#: includes/genealogy-imports.php:2018
+#: includes/genealogy-imports.php:2023
 msgid "The GEDCOM document is invalid."
 msgstr ""
 
-#: includes/genealogy-imports.php:2109
+#: includes/genealogy-imports.php:2114
 msgid "The GEDCOM file hash is invalid."
 msgstr ""
 
-#: includes/genealogy-imports.php:2139
+#: includes/genealogy-imports.php:2144
 msgid "The import report could not be encoded."
 msgstr ""
 
-#: includes/genealogy-imports.php:2360
+#. translators: %s: Database error message.
+#: includes/genealogy-imports.php:2366
 #, php-format
 msgid "The import run could not be saved: %s"
 msgstr ""
 
-#: includes/genealogy-imports.php:2552
+#: includes/genealogy-imports.php:2558
 msgid "The JFA person does not exist."
 msgstr ""
 
-#: includes/genealogy-imports.php:2603
+#: includes/genealogy-imports.php:2609
 msgid "The source identity could not be created."
 msgstr ""
 
-#: includes/genealogy-imports.php:2633
+#. translators: %d: WordPress post ID of the JFA person.
+#: includes/genealogy-imports.php:2640
 #, php-format
 msgid "The source identity is already linked to JFA person %d."
 msgstr ""
 
-#: includes/genealogy-imports.php:2722
+#. translators: %s: Database error message.
+#: includes/genealogy-imports.php:2730
 #, php-format
 msgid "The source link could not be updated: %s"
 msgstr ""
 
-#: includes/genealogy-imports.php:2791
+#. translators: %s: Database error message.
+#: includes/genealogy-imports.php:2800
 #, php-format
 msgid "The source link could not be saved: %s"
 msgstr ""
 
-#: includes/genealogy-imports.php:2882
+#. translators: %s: Database error message.
+#: includes/genealogy-imports.php:2892
 #, php-format
 msgid "The source links could not be updated: %s"
 msgstr ""
@@ -2105,78 +2126,149 @@ msgstr ""
 msgid "The private storage strategy could not be initialized."
 msgstr ""
 
-#: includes/installer.php:782
+#. translators: %s: Database installation error message.
+#: includes/installer.php:783
 #, php-format
 msgid "The persistent person identity column could not be installed: %s"
 msgstr ""
 
-#: includes/installer.php:816
+#. translators: %s: Database installation error message.
+#: includes/installer.php:818
 #, php-format
 msgid "The persistent person identity index could not be installed: %s"
 msgstr ""
 
-#: includes/installer.php:857
+#. translators: %s: Database installation error message.
+#: includes/installer.php:860
 #, php-format
 msgid "The persistent family identity column could not be installed: %s"
 msgstr ""
 
-#: includes/installer.php:891
+#. translators: %s: Database installation error message.
+#: includes/installer.php:895
 #, php-format
 msgid "The persistent family identity index could not be installed: %s"
 msgstr ""
 
-#: includes/installer.php:963
+#. translators: %s: Database migration error message.
+#: includes/installer.php:968
 #, php-format
 msgid "Existing persistent person identities could not be migrated: %s"
 msgstr ""
 
-#: includes/installer.php:1035
+#. translators: %s: Database migration error message.
+#: includes/installer.php:1041
 #, php-format
 msgid "Existing persistent family identities could not be migrated: %s"
 msgstr ""
 
-#: includes/installer.php:1093
+#. translators: %s: Database installation error message.
+#: includes/installer.php:1100
 #, php-format
 msgid "The persistent exclusion identity column could not be installed: %s"
 msgstr ""
 
-#: includes/installer.php:1127
+#. translators: %s: Database installation error message.
+#: includes/installer.php:1135
 #, php-format
 msgid "The persistent exclusion identity index could not be installed: %s"
 msgstr ""
 
-#: includes/installer.php:1181
+#: includes/installer.php:1189
 msgid "The photo model is unavailable during the database upgrade."
 msgstr ""
 
 #. translators: 1: album ID, 2: attachment ID.
-#: includes/installer.php:1231
+#: includes/installer.php:1239
 #, php-format
 msgid "Album %1$d contains an invalid image attachment (%2$d)."
 msgstr ""
 
 #. translators: 1: attachment ID, 2: error message.
-#: includes/installer.php:1265
+#: includes/installer.php:1273
 #, php-format
 msgid "Attachment %1$d could not be normalized as a photograph: %2$s"
 msgstr ""
 
 #. translators: %d: attachment ID.
-#: includes/installer.php:1283
+#: includes/installer.php:1291
 #, php-format
 msgid "The normalized photograph for attachment %d could not be verified."
 msgstr ""
 
 #. translators: %d: attachment ID.
-#: includes/installer.php:1302
+#: includes/installer.php:1310
 #, php-format
 msgid "The owner of attachment %d could not be updated to its photograph."
 msgstr ""
 
 #. translators: 1: attachment ID, 2: person ID.
-#: includes/installer.php:1341
+#: includes/installer.php:1349
 #, php-format
 msgid "Attachment %1$d lost its link to person %2$d during photo normalization."
+msgstr ""
+
+#: includes/material-provenance.php:222
+msgid "The material could not be found."
+msgstr ""
+
+#: includes/material-provenance.php:234
+msgid "The provenance information is invalid."
+msgstr ""
+
+#: includes/material-provenance.php:400
+msgid "Creator / author"
+msgstr ""
+
+#: includes/material-provenance.php:407
+msgid "Photographer / creator"
+msgstr ""
+
+#: includes/material-provenance.php:457
+#: includes/material-provenance.php:663
+#: includes/material-provenance.php:971
+msgid "Original link"
+msgstr ""
+
+#: includes/material-provenance.php:486
+#: includes/material-provenance.php:698
+#: includes/material-provenance.php:1023
+msgid "Institution / archive"
+msgstr ""
+
+#: includes/material-provenance.php:501
+#: includes/material-provenance.php:716
+#: includes/material-provenance.php:1048
+msgid "Rights / license"
+msgstr ""
+
+#: includes/material-provenance.php:510
+#: includes/material-provenance.php:725
+msgid "Example: Public domain, CC BY 4.0, or family collection"
+msgstr ""
+
+#: includes/material-provenance.php:519
+#: includes/material-provenance.php:737
+#: includes/material-provenance.php:1073
+msgid "Digitized by"
+msgstr ""
+
+#: includes/material-provenance.php:528
+#: includes/material-provenance.php:746
+msgid "Name or organisation"
+msgstr ""
+
+#: includes/material-provenance.php:542
+#: includes/material-provenance.php:760
+msgid "All source and provenance information is optional. Leave fields blank when they are not relevant."
+msgstr ""
+
+#: includes/material-provenance.php:977
+msgid "Open original"
+msgstr ""
+
+#: includes/material-provenance.php:1100
+msgid "Source and provenance"
 msgstr ""
 
 #: includes/navigation.php:350
@@ -2664,45 +2756,47 @@ msgstr ""
 msgid "The imported-name source is invalid."
 msgstr ""
 
-#: includes/person-names.php:2387
+#. translators: %s: Database error message.
+#: includes/person-names.php:2388
 #, php-format
 msgid "The imported names could not be updated: %s"
 msgstr ""
 
-#: includes/person-names.php:2523
+#: includes/person-names.php:2524
 msgid "The imported name identity could not be migrated."
 msgstr ""
 
-#: includes/person-names.php:2551
+#: includes/person-names.php:2552
 msgid "The new imported name identity already exists."
 msgstr ""
 
-#: includes/person-names.php:2595
+#. translators: %s: Database migration error message.
+#: includes/person-names.php:2597
 #, php-format
 msgid "The imported name identity could not be migrated: %s"
 msgstr ""
 
 #. translators: %s: photo date or time period.
-#: includes/person-photos.php:179
-#: templates/photo.php:100
+#: includes/person-photos.php:172
+#: templates/photo.php:89
 #, php-format
 msgid "Date: %s"
 msgstr ""
 
 #. translators: %s: photo place.
-#: includes/person-photos.php:191
-#: templates/photo.php:113
+#: includes/person-photos.php:184
+#: templates/photo.php:102
 #, php-format
 msgid "Place: %s"
 msgstr ""
 
-#: includes/person-photos.php:317
+#: includes/person-photos.php:310
 msgid "View all photos"
 msgstr ""
 
 #: includes/person-removal-admin.php:85
 #: includes/person-removal-admin.php:89
-#: includes/person-removal-admin.php:713
+#: includes/person-removal-admin.php:714
 msgid "Remove person from archive"
 msgstr ""
 
@@ -2730,46 +2824,47 @@ msgstr ""
 msgid "Save the person before managing archive membership."
 msgstr ""
 
-#: includes/person-removal-admin.php:229
+#. translators: %d: Number of archive items connected to the person.
+#: includes/person-removal-admin.php:230
 #, php-format
 msgid "This person is connected to %d archive item."
 msgid_plural "This person is connected to %d archive items."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/person-removal-admin.php:246
+#: includes/person-removal-admin.php:247
 msgid "Archive material must be reviewed before the person can be removed."
 msgstr ""
 
-#: includes/person-removal-admin.php:257
+#: includes/person-removal-admin.php:258
 msgid "This person can be removed from the family archive."
 msgstr ""
 
-#: includes/person-removal-admin.php:280
+#: includes/person-removal-admin.php:281
 msgid "Review removal"
 msgstr ""
 
-#: includes/person-removal-admin.php:337
-#: includes/person-removal-admin.php:904
+#: includes/person-removal-admin.php:338
+#: includes/person-removal-admin.php:905
 msgid "Remove from archive"
 msgstr ""
 
-#: includes/person-removal-admin.php:488
+#: includes/person-removal-admin.php:489
 msgid "This person has no linked import identity. No import exclusion is required."
 msgstr ""
 
-#: includes/person-removal-admin.php:585
+#: includes/person-removal-admin.php:586
 msgid "Family Archive will remember these source identities as excluded so that the person is not recreated automatically by a later import from the same source."
 msgstr ""
 
-#: includes/person-removal-admin.php:652
-#: includes/person-removal-admin.php:991
+#: includes/person-removal-admin.php:653
+#: includes/person-removal-admin.php:992
 #: includes/review-admin.php:132
 #: includes/review.php:333
 msgid "The request could not be verified."
 msgstr ""
 
-#: includes/person-removal-admin.php:673
+#: includes/person-removal-admin.php:674
 #: includes/photo-manager-admin.php:443
 #: includes/photo-manager-admin.php:461
 #: includes/stories.php:152
@@ -2777,79 +2872,82 @@ msgstr ""
 msgid "The person could not be found."
 msgstr ""
 
-#: includes/person-removal-admin.php:742
+#: includes/person-removal-admin.php:743
 msgid "Archive material was added or changed after the confirmation page was opened. Review the references again before removing this person."
 msgstr ""
 
-#: includes/person-removal-admin.php:772
+#: includes/person-removal-admin.php:773
 msgid "Import identities"
 msgstr ""
 
-#: includes/person-removal-admin.php:797
+#: includes/person-removal-admin.php:798
 msgid "This person cannot be removed yet."
 msgstr ""
 
-#: includes/person-removal-admin.php:807
+#: includes/person-removal-admin.php:808
 msgid "The person is still connected to archive material. Move or remove those person associations first; Family Archive will not detach or delete material automatically."
 msgstr ""
 
-#: includes/person-removal-admin.php:823
+#: includes/person-removal-admin.php:824
 msgid "This action permanently removes the person profile and its genealogical links from Family Archive."
 msgstr ""
 
-#: includes/person-removal-admin.php:833
+#: includes/person-removal-admin.php:834
 msgid "If the person came from an import source, that source identity will be remembered as excluded so that a later reimport does not recreate the person automatically."
 msgstr ""
 
-#: includes/person-removal-admin.php:891
-#: includes/photo-manager-admin.php:3686
+#: includes/person-removal-admin.php:892
+#: includes/photo-manager-admin.php:3711
 msgid "Cancel"
 msgstr ""
 
-#: includes/person-removal-admin.php:958
+#: includes/person-removal-admin.php:959
 msgid "Invalid person."
 msgstr ""
 
-#: includes/person-removal-admin.php:1113
+#: includes/person-removal-admin.php:1114
 msgid "The person has been removed from Family Archive."
 msgstr ""
 
-#: includes/person-removal.php:408
+#. translators: %s: Database error message.
+#: includes/person-removal.php:409
 #, php-format
 msgid "The person could not be removed because a database operation failed: %s"
 msgstr ""
 
-#: includes/person-removal.php:452
+#: includes/person-removal.php:453
 msgid "The person does not exist."
 msgstr ""
 
-#: includes/person-removal.php:485
+#. translators: %d: Number of archive items still connected to the person.
+#: includes/person-removal.php:487
 #, php-format
 msgid "This person is still connected to %d archive items and cannot be removed yet."
 msgstr ""
 
-#: includes/person-removal.php:593
+#: includes/person-removal.php:595
 msgid "The person removal transaction could not be started."
 msgstr ""
 
-#: includes/person-removal.php:653
+#: includes/person-removal.php:655
 msgid "The person could not be removed."
 msgstr ""
 
-#: includes/person-removal.php:741
+#: includes/person-removal.php:743
 msgid "The person has an invalid import source link."
 msgstr ""
 
-#: includes/person-removal.php:859
+#. translators: %s: Database error message.
+#: includes/person-removal.php:862
 #, php-format
 msgid "The person relationships could not be removed: %s"
 msgstr ""
 
-#: includes/person-removal.php:1048
+#: includes/person-removal.php:1051
 msgid "The person profile could not be deleted."
 msgstr ""
 
-#: includes/person-removal.php:1068
+#: includes/person-removal.php:1071
 msgid "The person removal transaction could not be committed."
 msgstr ""
 
@@ -2893,7 +2991,7 @@ msgid "View person profile"
 msgstr ""
 
 #: includes/photo-folders.php:34
-#: includes/photo-manager-admin.php:2534
+#: includes/photo-manager-admin.php:2559
 msgid "Photo folders"
 msgstr ""
 
@@ -2902,8 +3000,9 @@ msgid "Photo folder"
 msgstr ""
 
 #: includes/photo-folders.php:148
-#: includes/photo-manager-admin.php:1044
-#: includes/photos.php:455
+#: includes/photo-manager-admin.php:1069
+#: includes/photo-model.php:215
+#: includes/photos.php:467
 msgid "The photograph could not be found."
 msgstr ""
 
@@ -2912,7 +3011,7 @@ msgid "The photo folder could not be found."
 msgstr ""
 
 #: includes/photo-folders.php:239
-#: includes/photo-ingest-admin.php:1047
+#: includes/photo-ingest-admin.php:1135
 msgid "Archive folder"
 msgstr ""
 
@@ -2921,12 +3020,12 @@ msgid "Folders organize the archive for administrators. They do not change album
 msgstr ""
 
 #: includes/photo-folders.php:306
-#: includes/photo-ingest-admin.php:1058
-#: includes/photo-manager-admin.php:2614
-#: includes/photo-manager-admin.php:3014
-#: includes/photo-manager-admin.php:3411
-#: includes/photo-manager-admin.php:4237
-#: includes/photo-manager-admin.php:5371
+#: includes/photo-ingest-admin.php:1146
+#: includes/photo-manager-admin.php:2639
+#: includes/photo-manager-admin.php:3039
+#: includes/photo-manager-admin.php:3436
+#: includes/photo-manager-admin.php:4262
+#: includes/photo-manager-admin.php:5396
 msgid "Unsorted"
 msgstr ""
 
@@ -3086,8 +3185,8 @@ msgstr ""
 
 #: includes/photo-ingest-admin.php:15
 #: includes/photo-ingest-admin.php:19
-#: includes/photo-ingest-admin.php:985
-#: includes/photo-manager-admin.php:4772
+#: includes/photo-ingest-admin.php:1073
+#: includes/photo-manager-admin.php:4797
 msgid "Add photographs"
 msgstr ""
 
@@ -3135,54 +3234,54 @@ msgstr ""
 
 #: includes/photo-ingest-admin.php:499
 #: includes/photo-manager-admin.php:373
-#: includes/photo-manager-admin.php:4414
+#: includes/photo-manager-admin.php:4439
 msgid "The destination folder could not be found."
 msgstr ""
 
-#: includes/photo-ingest-admin.php:698
+#: includes/photo-ingest-admin.php:767
 msgid "The photograph was not stored in protected storage."
 msgstr ""
 
-#: includes/photo-ingest-admin.php:726
+#: includes/photo-ingest-admin.php:795
 msgid "The photograph could not be linked to its image file."
 msgstr ""
 
-#: includes/photo-ingest-admin.php:974
+#: includes/photo-ingest-admin.php:1062
 msgid "Back to photographs"
 msgstr ""
 
-#: includes/photo-ingest-admin.php:995
+#: includes/photo-ingest-admin.php:1083
 msgid "Import one or many image files. Every file becomes its own photograph in the archive."
 msgstr ""
 
-#: includes/photo-ingest-admin.php:1014
+#: includes/photo-ingest-admin.php:1102
 msgid "Image files"
 msgstr ""
 
-#: includes/photo-ingest-admin.php:1031
+#: includes/photo-ingest-admin.php:1119
 msgid "Files are uploaded one at a time in filename order, so large slide or scan batches are not limited by PHP max_file_uploads."
 msgstr ""
 
-#: includes/photo-ingest-admin.php:1080
-#: includes/photo-manager-admin.php:4991
+#: includes/photo-ingest-admin.php:1168
+#: includes/photo-manager-admin.php:5016
 #: includes/settings.php:2486
 msgid "Album"
 msgstr ""
 
-#: includes/photo-ingest-admin.php:1091
+#: includes/photo-ingest-admin.php:1179
 msgid "Do not add to an album"
 msgstr ""
 
-#: includes/photo-ingest-admin.php:1140
+#: includes/photo-ingest-admin.php:1228
 msgid "Example: Slide box after Karin Jonsson, box 4"
 msgstr ""
 
-#: includes/photo-ingest-admin.php:1162
+#: includes/photo-ingest-admin.php:1259
 msgid "Import photographs"
 msgstr ""
 
 #: includes/photo-manager-admin.php:110
-#: includes/photo-manager-admin.php:5290
+#: includes/photo-manager-admin.php:5315
 msgid "Select page"
 msgstr ""
 
@@ -3201,223 +3300,223 @@ msgstr ""
 msgid "You do not have permission to create photo folders."
 msgstr ""
 
-#: includes/photo-manager-admin.php:723
+#: includes/photo-manager-admin.php:748
 msgid "You do not have permission to organize photographs."
 msgstr ""
 
-#: includes/photo-manager-admin.php:1011
+#: includes/photo-manager-admin.php:1036
 msgid "You do not have permission to edit photographs."
 msgstr ""
 
-#: includes/photo-manager-admin.php:2512
+#: includes/photo-manager-admin.php:2537
 msgid "Folders"
 msgstr ""
 
-#: includes/photo-manager-admin.php:2521
+#: includes/photo-manager-admin.php:2546
 msgid "Folders are only for organizing your archive work."
 msgstr ""
 
-#: includes/photo-manager-admin.php:2573
-#: includes/photo-manager-admin.php:5012
+#: includes/photo-manager-admin.php:2598
+#: includes/photo-manager-admin.php:5037
 #: includes/photos.php:23
 msgid "All photos"
 msgstr ""
 
-#: includes/photo-manager-admin.php:2637
+#: includes/photo-manager-admin.php:2662
 msgid "New folder"
 msgstr ""
 
-#: includes/photo-manager-admin.php:2672
+#: includes/photo-manager-admin.php:2697
 #: includes/users-admin.php:968
 #: templates/person-overview.php:109
 msgid "Name"
 msgstr ""
 
-#: includes/photo-manager-admin.php:2690
+#: includes/photo-manager-admin.php:2715
 msgid "Parent folder"
 msgstr ""
 
-#: includes/photo-manager-admin.php:2716
+#: includes/photo-manager-admin.php:2741
 msgid "No parent"
 msgstr ""
 
-#: includes/photo-manager-admin.php:2735
+#: includes/photo-manager-admin.php:2760
 msgid "Create folder"
 msgstr ""
 
 #. translators: %s: number of albums containing the photograph.
-#: includes/photo-manager-admin.php:2862
+#: includes/photo-manager-admin.php:2887
 #, php-format
 msgid "%s album"
 msgid_plural "%s albums"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/photo-manager-admin.php:2955
-#: includes/photo-manager-admin.php:3949
+#: includes/photo-manager-admin.php:2980
+#: includes/photo-manager-admin.php:3974
 msgid "Date"
 msgstr ""
 
-#: includes/photo-manager-admin.php:2962
-#: includes/photo-manager-admin.php:2977
+#: includes/photo-manager-admin.php:2987
+#: includes/photo-manager-admin.php:3002
 msgid "Missing"
 msgstr ""
 
-#: includes/photo-manager-admin.php:2999
+#: includes/photo-manager-admin.php:3024
 msgid "None linked"
 msgstr ""
 
-#: includes/photo-manager-admin.php:3007
-#: includes/photo-manager-admin.php:3397
-#: includes/photo-manager-admin.php:3976
+#: includes/photo-manager-admin.php:3032
+#: includes/photo-manager-admin.php:3422
+#: includes/photo-manager-admin.php:4001
 msgid "Folder"
 msgstr ""
 
-#: includes/photo-manager-admin.php:3026
-#: includes/photo-manager-admin.php:3985
+#: includes/photo-manager-admin.php:3051
+#: includes/photo-manager-admin.php:4010
 #: includes/settings.php:2447
 msgid "Albums"
 msgstr ""
 
-#: includes/photo-manager-admin.php:3106
-#: includes/photo-manager-admin.php:5050
+#: includes/photo-manager-admin.php:3131
+#: includes/photo-manager-admin.php:5075
 msgid "Not in an album"
 msgstr ""
 
-#: includes/photo-manager-admin.php:3212
+#: includes/photo-manager-admin.php:3237
 msgid "Quick edit"
 msgstr ""
 
-#: includes/photo-manager-admin.php:3289
+#: includes/photo-manager-admin.php:3314
 msgid "Quick edit photograph"
 msgstr ""
 
-#: includes/photo-manager-admin.php:3312
+#: includes/photo-manager-admin.php:3337
 msgid "Close"
 msgstr ""
 
-#: includes/photo-manager-admin.php:3433
+#: includes/photo-manager-admin.php:3458
 #: includes/photos.php:83
 msgid "People in the photo"
 msgstr ""
 
-#: includes/photo-manager-admin.php:3561
+#: includes/photo-manager-admin.php:3586
 msgid "Use for people connected to the photograph who are not pictured in it."
 msgstr ""
 
-#: includes/photo-manager-admin.php:3599
+#: includes/photo-manager-admin.php:3624
 msgid "Selected related people"
 msgstr ""
 
-#: includes/photo-manager-admin.php:3699
+#: includes/photo-manager-admin.php:3724
 msgid "Save changes"
 msgstr ""
 
-#: includes/photo-manager-admin.php:3728
+#: includes/photo-manager-admin.php:3753
 msgid "Select photograph"
 msgstr ""
 
 #. translators: %s: photograph title.
-#: includes/photo-manager-admin.php:3752
-#: includes/photo-manager-admin.php:4051
+#: includes/photo-manager-admin.php:3777
+#: includes/photo-manager-admin.php:4076
 #, php-format
 msgid "Select %s"
 msgstr ""
 
-#: includes/photo-manager-admin.php:4320
+#: includes/photo-manager-admin.php:4345
 msgid "The photo folder was created."
 msgstr ""
 
-#: includes/photo-manager-admin.php:4330
+#: includes/photo-manager-admin.php:4355
 msgid "Enter a name for the folder."
 msgstr ""
 
-#: includes/photo-manager-admin.php:4343
+#: includes/photo-manager-admin.php:4368
 msgid "The photo folder could not be created."
 msgstr ""
 
 #. translators: %s: number of photographs moved.
-#: includes/photo-manager-admin.php:4372
+#: includes/photo-manager-admin.php:4397
 #, php-format
 msgid "%s photograph was moved."
 msgid_plural "%s photographs were moved."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/photo-manager-admin.php:4388
+#: includes/photo-manager-admin.php:4413
 msgid "Select at least one photograph."
 msgstr ""
 
-#: includes/photo-manager-admin.php:4401
+#: includes/photo-manager-admin.php:4426
 msgid "Choose a destination folder."
 msgstr ""
 
-#: includes/photo-manager-admin.php:4444
+#: includes/photo-manager-admin.php:4469
 msgid "The person was already marked as pictured in all selected photographs."
 msgstr ""
 
 #. translators: %s: number of photographs changed.
-#: includes/photo-manager-admin.php:4456
+#: includes/photo-manager-admin.php:4481
 #, php-format
 msgid "The person was marked as pictured in %s photograph."
 msgid_plural "The person was marked as pictured in %s photographs."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/photo-manager-admin.php:4489
+#: includes/photo-manager-admin.php:4514
 msgid "The selected photographs are already in the album."
 msgstr ""
 
 #. translators: %s: number of photographs added to the album.
-#: includes/photo-manager-admin.php:4501
+#: includes/photo-manager-admin.php:4526
 #, php-format
 msgid "%s photograph was added to the album."
 msgid_plural "%s photographs were added to the album."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/photo-manager-admin.php:4518
+#: includes/photo-manager-admin.php:4543
 msgid "Choose a bulk action."
 msgstr ""
 
-#: includes/photo-manager-admin.php:4531
+#: includes/photo-manager-admin.php:4556
 msgid "Choose a target for the bulk action."
 msgstr ""
 
-#: includes/photo-manager-admin.php:4544
+#: includes/photo-manager-admin.php:4569
 msgid "The bulk action could not be completed."
 msgstr ""
 
-#: includes/photo-manager-admin.php:4610
+#: includes/photo-manager-admin.php:4635
 msgid "The photograph was updated."
 msgstr ""
 
-#: includes/photo-manager-admin.php:4620
+#: includes/photo-manager-admin.php:4645
 msgid "Enter a title for the photograph."
 msgstr ""
 
-#: includes/photo-manager-admin.php:4633
+#: includes/photo-manager-admin.php:4658
 msgid "The photograph could not be updated."
 msgstr ""
 
-#: includes/photo-manager-admin.php:4746
+#: includes/photo-manager-admin.php:4771
 msgid "Manage photographs as archive items with folders, people, dates, places, and album context."
 msgstr ""
 
-#: includes/photo-manager-admin.php:4859
+#: includes/photo-manager-admin.php:4884
 msgid "Title or description"
 msgstr ""
 
-#: includes/photo-manager-admin.php:4979
+#: includes/photo-manager-admin.php:5004
 msgid "Example: 1940"
 msgstr ""
 
-#: includes/photo-manager-admin.php:5031
+#: includes/photo-manager-admin.php:5056
 msgid "In any album"
 msgstr ""
 
 #. translators: %s: number of photos.
-#: includes/photo-manager-admin.php:5225
+#: includes/photo-manager-admin.php:5250
 #: templates/photo-overview.php:225
 #, php-format
 msgid "%s photo"
@@ -3425,51 +3524,51 @@ msgid_plural "%s photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/photo-manager-admin.php:5304
+#: includes/photo-manager-admin.php:5329
 msgid "0 selected"
 msgstr ""
 
-#: includes/photo-manager-admin.php:5318
+#: includes/photo-manager-admin.php:5343
 msgid "Bulk action…"
 msgstr ""
 
-#: includes/photo-manager-admin.php:5327
+#: includes/photo-manager-admin.php:5352
 msgid "Move to folder"
 msgstr ""
 
-#: includes/photo-manager-admin.php:5336
+#: includes/photo-manager-admin.php:5361
 msgid "Add person in photo"
 msgstr ""
 
-#: includes/photo-manager-admin.php:5345
+#: includes/photo-manager-admin.php:5370
 msgid "Add to album"
 msgstr ""
 
-#: includes/photo-manager-admin.php:5362
+#: includes/photo-manager-admin.php:5387
 msgid "Choose folder…"
 msgstr ""
 
-#: includes/photo-manager-admin.php:5395
+#: includes/photo-manager-admin.php:5420
 msgid "Choose person…"
 msgstr ""
 
-#: includes/photo-manager-admin.php:5438
+#: includes/photo-manager-admin.php:5463
 msgid "Choose album…"
 msgstr ""
 
-#: includes/photo-manager-admin.php:5479
+#: includes/photo-manager-admin.php:5504
 msgid "Apply"
 msgstr ""
 
-#: includes/photo-manager-admin.php:5519
+#: includes/photo-manager-admin.php:5544
 msgid "Grid"
 msgstr ""
 
-#: includes/photo-manager-admin.php:5551
+#: includes/photo-manager-admin.php:5576
 msgid "List"
 msgstr ""
 
-#: includes/photo-manager-admin.php:5663
+#: includes/photo-manager-admin.php:5688
 msgid "No photographs match the selected filters."
 msgstr ""
 
@@ -3479,29 +3578,29 @@ msgstr ""
 msgid "Attachment %d is linked to more than one photograph."
 msgstr ""
 
-#: includes/photo-model.php:115
+#: includes/photo-model.php:310
 msgid "The image attachment could not be found."
 msgstr ""
 
-#: includes/photo-model.php:132
+#: includes/photo-model.php:327
 msgid "The attachment is not an image."
 msgstr ""
 
-#: includes/photo-model.php:145
+#: includes/photo-model.php:340
 msgid "The image is not stored in the private family archive."
 msgstr ""
 
 #. translators: %d: attachment ID.
-#: includes/photo-model.php:258
+#: includes/photo-model.php:458
 #, php-format
 msgid "Photo #%d"
 msgstr ""
 
-#: includes/photo-model.php:280
+#: includes/photo-model.php:480
 msgid "The photograph could not be created."
 msgstr ""
 
-#: includes/photo-model.php:323
+#: includes/photo-model.php:541
 msgid "The image could not be linked to the photograph."
 msgstr ""
 
@@ -3543,11 +3642,11 @@ msgstr ""
 msgid "Example: Anna-Karin’s photo album"
 msgstr ""
 
-#: includes/photos.php:250
+#: includes/photos.php:262
 msgid "Select all people who have been reliably identified in the photo."
 msgstr ""
 
-#: includes/photos.php:360
+#: includes/photos.php:372
 msgid "Select people connected to the photo without saying that they are pictured in it."
 msgstr ""
 
@@ -4304,7 +4403,7 @@ msgstr ""
 #. translators: %s: number of images.
 #: templates/album-overview.php:145
 #: templates/album-overview.php:263
-#: templates/album.php:202
+#: templates/album.php:175
 #, php-format
 msgid "%s image"
 msgid_plural "%s images"
@@ -4315,48 +4414,42 @@ msgstr[1] ""
 msgid "There are no photo albums yet."
 msgstr ""
 
-#: templates/album.php:96
+#: templates/album.php:90
 msgid "← All photo albums"
 msgstr ""
 
-#: templates/album.php:178
-#: templates/archive-overview.php:654
-#: templates/photo-overview.php:573
-msgid "Source:"
-msgstr ""
-
-#: templates/album.php:301
-#: templates/archive.php:762
+#: templates/album.php:282
+#: templates/archive.php:611
 msgid "← Previous"
 msgstr ""
 
 #. translators: %s: total number of images in the album.
-#: templates/album.php:318
+#: templates/album.php:299
 #, php-format
 msgid "1 of %s"
 msgstr ""
 
-#: templates/album.php:337
-#: templates/archive.php:804
+#: templates/album.php:318
+#: templates/archive.php:653
 msgid "Next →"
 msgstr ""
 
-#: templates/album.php:364
-#: templates/photo.php:214
+#: templates/album.php:345
+#: templates/photo.php:203
 msgid "Download original"
 msgstr ""
 
-#: templates/album.php:376
+#: templates/album.php:357
 msgid "Images in this album"
 msgstr ""
 
 #. translators: %s: image number.
-#: templates/album.php:518
+#: templates/album.php:499
 #, php-format
 msgid "View image %s"
 msgstr ""
 
-#: templates/album.php:561
+#: templates/album.php:542
 msgid "This album does not contain any images yet."
 msgstr ""
 
@@ -4394,7 +4487,7 @@ msgstr[1] ""
 
 #. translators: %s: number of document parts.
 #: templates/archive-overview.php:474
-#: templates/archive.php:454
+#: templates/archive.php:334
 #, php-format
 msgid "%s part"
 msgid_plural "%s parts"
@@ -4405,76 +4498,81 @@ msgstr[1] ""
 msgid "RELATED PEOPLE"
 msgstr ""
 
+#: templates/archive-overview.php:654
+#: templates/photo-overview.php:573
+msgid "Source:"
+msgstr ""
+
 #: templates/archive-overview.php:690
 msgid "No archive items match the current filters."
 msgstr ""
 
-#: templates/archive.php:129
+#: templates/archive.php:109
 msgid "← All archive items"
 msgstr ""
 
-#: templates/archive.php:257
+#: templates/archive.php:237
 msgid "About this archive item"
 msgstr ""
 
-#: templates/archive.php:296
-#: templates/archive.php:356
-msgid "Download PDF"
-msgstr ""
-
-#: templates/archive.php:305
-#: templates/archive.php:365
-msgid "Download the complete document"
-msgstr ""
-
-#: templates/archive.php:320
-msgid "Download the original PDF file directly."
-msgstr ""
-
-#: templates/archive.php:329
-msgid "Download all parts as a ZIP file in document order."
-msgstr ""
-
-#: templates/archive.php:398
+#: templates/archive.php:278
 msgid "PDF document"
 msgstr ""
 
-#: templates/archive.php:422
+#: templates/archive.php:302
 msgid "Read the document"
 msgstr ""
 
-#: templates/archive.php:431
+#: templates/archive.php:311
 msgid "Browse the parts"
 msgstr ""
 
 #. translators: %s: document part number.
-#: templates/archive.php:535
-#: templates/archive.php:838
+#: templates/archive.php:409
+#: templates/archive.php:687
 #, php-format
 msgid "Part %s"
 msgstr ""
 
-#: templates/archive.php:687
+#: templates/archive.php:561
 msgid "Open file"
 msgstr ""
 
-#: templates/archive.php:780
+#: templates/archive.php:629
 msgid "of"
 msgstr ""
 
 #. translators: %s: document part number.
-#: templates/archive.php:864
+#: templates/archive.php:713
 #, php-format
 msgid "View part %s"
 msgstr ""
 
-#: templates/archive.php:1105
+#: templates/archive.php:921
 msgid "Contribution"
 msgstr ""
 
-#: templates/archive.php:1114
-#: templates/photo.php:434
+#: templates/archive.php:930
+#: templates/photo.php:408
 msgid "Contributed by"
+msgstr ""
+
+#: templates/archive.php:968
+#: templates/archive.php:1028
+msgid "Download PDF"
+msgstr ""
+
+#: templates/archive.php:977
+#: templates/archive.php:1037
+msgid "Download the complete document"
+msgstr ""
+
+#: templates/archive.php:992
+msgid "Download the original PDF file directly."
+msgstr ""
+
+#: templates/archive.php:1001
+msgid "Download all parts as a ZIP file in document order."
 msgstr ""
 
 #: templates/contribution.php:30
@@ -4760,15 +4858,15 @@ msgstr ""
 msgid "No photos match the current filters."
 msgstr ""
 
-#: templates/photo.php:67
+#: templates/photo.php:56
 msgid "← All photos"
 msgstr ""
 
-#: templates/photo.php:234
+#: templates/photo.php:223
 msgid "About this photo"
 msgstr ""
 
-#: templates/photo.php:277
+#: templates/photo.php:266
 msgid "People in this photo"
 msgstr ""
 
@@ -4841,43 +4939,4 @@ msgstr ""
 #: templates/tree.php:836
 #, php-format
 msgid "Click a person card to open their profile with stories, photos, and archive material. Click %s to center the family tree on that person."
-msgstr ""
-
-msgid "Original link"
-msgstr ""
-
-msgid "Photographer / creator"
-msgstr ""
-
-msgid "Creator / author"
-msgstr ""
-
-msgid "Institution / archive"
-msgstr ""
-
-msgid "Rights / license"
-msgstr ""
-
-msgid "Digitized by"
-msgstr ""
-
-msgid "Name or organisation"
-msgstr ""
-
-msgid "Example: Public domain, CC BY 4.0, or family collection"
-msgstr ""
-
-msgid "All source and provenance information is optional. Leave fields blank when they are not relevant."
-msgstr ""
-
-msgid "The material could not be found."
-msgstr ""
-
-msgid "The provenance information is invalid."
-msgstr ""
-
-msgid "Source and provenance"
-msgstr ""
-
-msgid "Open original"
 msgstr ""

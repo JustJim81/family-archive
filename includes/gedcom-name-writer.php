@@ -363,6 +363,7 @@ function jfa_gedcom_sync_person_names(
             return new WP_Error(
                 'jfa_gedcom_name_upsert_failed',
                 sprintf(
+                    /* translators: %s: GEDCOM name identifier or source reference. */
                     __(
                         'GEDCOM name %s could not be saved.',
                         'family-archive'

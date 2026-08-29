@@ -756,6 +756,7 @@ function jfa_rekey_person_source_link(
         return new WP_Error(
             'jfa_person_source_link_rekey_failed',
             sprintf(
+                /* translators: %s: Database or migration error message. */
                 __(
                     'The source identity could not be migrated: %s',
                     'family-archive'
@@ -1195,6 +1196,7 @@ function jfa_upsert_import_exclusion(
             return new WP_Error(
                 'jfa_import_exclusion_update_failed',
                 sprintf(
+                    /* translators: %s: Database error message. */
                     __(
                         'The import exclusion could not be updated: %s',
                         'family-archive'
@@ -1253,6 +1255,7 @@ function jfa_upsert_import_exclusion(
         return new WP_Error(
             'jfa_import_exclusion_insert_failed',
             sprintf(
+                /* translators: %s: Database error message. */
                 __(
                     'The import exclusion could not be saved: %s',
                     'family-archive'
@@ -1315,6 +1318,7 @@ function jfa_delete_import_exclusion(
         return new WP_Error(
             'jfa_import_exclusion_delete_failed',
             sprintf(
+                /* translators: %s: Database error message. */
                 __(
                     'The import exclusion could not be deleted: %s',
                     'family-archive'
@@ -1949,6 +1953,7 @@ function jfa_create_import_source(
         return new WP_Error(
             'jfa_import_source_insert_failed',
             sprintf(
+                /* translators: %s: Database error message. */
                 __(
                     'The import source could not be saved: %s',
                     'family-archive'
@@ -2357,6 +2362,7 @@ function jfa_record_import_run(
         return new WP_Error(
             'jfa_import_run_insert_failed',
             sprintf(
+                /* translators: %s: Database error message. */
                 __(
                     'The import run could not be saved: %s',
                     'family-archive'
@@ -2630,6 +2636,7 @@ function jfa_upsert_person_source_link(
         return new WP_Error(
             'jfa_person_source_link_conflict',
             sprintf(
+                /* translators: %d: WordPress post ID of the JFA person. */
                 __(
                     'The source identity is already linked to JFA person %d.',
                     'family-archive'
@@ -2719,6 +2726,7 @@ function jfa_upsert_person_source_link(
             return new WP_Error(
                 'jfa_person_source_link_update_failed',
                 sprintf(
+                    /* translators: %s: Database error message. */
                     __(
                         'The source link could not be updated: %s',
                         'family-archive'
@@ -2788,6 +2796,7 @@ function jfa_upsert_person_source_link(
         return new WP_Error(
             'jfa_person_source_link_insert_failed',
             sprintf(
+                /* translators: %s: Database error message. */
                 __(
                     'The source link could not be saved: %s',
                     'family-archive'
@@ -2879,6 +2888,7 @@ function jfa_mark_person_source_links_inactive_for_source(
         return new WP_Error(
             'jfa_import_source_links_deactivate_failed',
             sprintf(
+                /* translators: %s: Database error message. */
                 __(
                     'The source links could not be updated: %s',
                     'family-archive'

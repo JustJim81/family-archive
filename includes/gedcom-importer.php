@@ -627,6 +627,7 @@ function jfa_gedcom_execute_import(
             new WP_Error(
                 'jfa_gedcom_import_relation_errors',
                 sprintf(
+                    /* translators: %d: Number of genealogy relationship errors. */
                     __(
                         '%d genealogy relationship errors occurred during import.',
                         'family-archive'
@@ -692,6 +693,7 @@ function jfa_gedcom_execute_import(
             new WP_Error(
                 'jfa_gedcom_import_event_errors',
                 sprintf(
+                    /* translators: %d: Number of genealogy event errors. */
                     __(
                         '%d genealogy event errors occurred during import.',
                         'family-archive'

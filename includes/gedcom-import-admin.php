@@ -350,6 +350,7 @@ function jfa_gedcom_admin_stage_upload(
         return new WP_Error(
             'jfa_gedcom_file_too_large',
             sprintf(
+                /* translators: %s: Formatted maximum upload size. */
                 __(
                     'The GEDCOM file is larger than the current upload limit of %s.',
                     'family-archive'
@@ -671,6 +672,7 @@ function jfa_gedcom_admin_prepare_preview(
         return new WP_Error(
             'jfa_gedcom_preview_document_errors',
             sprintf(
+                /* translators: %d: Number of GEDCOM parsing or normalization errors. */
                 __(
                     'The GEDCOM file contains %d parsing or normalization errors.',
                     'family-archive'
@@ -1867,6 +1869,7 @@ function jfa_handle_gedcom_import() {
         jfa_gedcom_admin_set_notice(
             'error',
             sprintf(
+                /* translators: %s: GEDCOM import error message. */
                 __(
                     'The GEDCOM import failed: %s',
                     'family-archive'
@@ -2500,6 +2503,7 @@ function jfa_gedcom_import_admin_page() {
                                 <p class="description">
                                     <?php
                                     printf(
+                                        /* translators: %s: Formatted maximum upload size. */
                                         esc_html__(
                                             'The file is kept only temporarily. Current upload limit: %s.',
                                             'family-archive'
@@ -2999,6 +3003,7 @@ function jfa_gedcom_import_admin_page() {
                         <p>
                             <?php
                             printf(
+                                /* translators: %1$d: Number of missing people; %2$d: number of missing names; %3$d: number of missing families. */
                                 esc_html__(
                                     'Missing from the new file: %1$d people, %2$d names, %3$d families.',
                                     'family-archive'

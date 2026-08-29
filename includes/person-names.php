@@ -2384,6 +2384,7 @@ function jfa_mark_imported_person_names_inactive_for_source(
         return new WP_Error(
             'jfa_import_names_deactivate_failed',
             sprintf(
+                /* translators: %s: Database error message. */
                 __(
                     'The imported names could not be updated: %s',
                     'family-archive'
@@ -2592,6 +2593,7 @@ function jfa_rekey_imported_person_names_source_identity(
             return new WP_Error(
                 'jfa_person_name_rekey_failed',
                 sprintf(
+                    /* translators: %s: Database migration error message. */
                     __(
                         'The imported name identity could not be migrated: %s',
                         'family-archive'
