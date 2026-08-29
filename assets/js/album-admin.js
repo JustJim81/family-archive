@@ -95,7 +95,7 @@ jQuery(function ($) {
                     ${escapeHtml(
                         getString(
                             'managePeople',
-                            'Manage people'
+                            'People in photo'
                         )
                     )}
                     <span class="jfa-album-people-count">${escapeHtml(
@@ -282,7 +282,7 @@ jQuery(function ($) {
                     .text(
                         getString(
                             'noPeopleTagged',
-                            'No people tagged'
+                            'No people in photo'
                         )
                     )
             );

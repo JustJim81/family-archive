@@ -294,12 +294,25 @@ function jfa_photo_overview_query(
     ) {
 
         $meta_query[] = array(
-            'key'     => '_jfa_photo_people',
-            'value'   =>
-                'i:'
-                . $filters['person']
-                . ';',
-            'compare' => 'LIKE',
+            'relation' => 'OR',
+
+            array(
+                'key'     => '_jfa_photo_people',
+                'value'   =>
+                    'i:'
+                    . $filters['person']
+                    . ';',
+                'compare' => 'LIKE',
+            ),
+
+            array(
+                'key'     => '_jfa_photo_related_people',
+                'value'   =>
+                    'i:'
+                    . $filters['person']
+                    . ';',
+                'compare' => 'LIKE',
+            ),
         );
     }
 

@@ -34,8 +34,18 @@ $people = get_post_meta(
     true
 );
 
+$related_people = get_post_meta(
+    $post_id,
+    '_jfa_photo_related_people',
+    true
+);
+
 if ( ! is_array( $people ) ) {
     $people = array();
+}
+
+if ( ! is_array( $related_people ) ) {
+    $related_people = array();
 }
 
 $description = trim(
@@ -251,6 +261,11 @@ $description = trim(
                 $people
             );
 
+        $related_people =
+            jfa_filter_published_person_post_ids(
+                $related_people
+            );
+
         ?>
 
         <?php if ( $people ) : ?>
@@ -281,6 +296,69 @@ $description = trim(
                             continue;
                         }
 
+                        ?>
+
+                        <li>
+
+                            <a
+                                href="<?php
+                                    echo esc_url(
+                                        get_permalink(
+                                            $person_post_id
+                                        )
+                                    );
+                                ?>"
+                            >
+                                <?php
+                                echo esc_html(
+                                    get_the_title(
+                                        $person_post_id
+                                    )
+                                );
+                                ?>
+                            </a>
+
+                        </li>
+
+                    <?php endforeach; ?>
+
+                </ul>
+
+            </section>
+
+        <?php endif; ?>
+
+
+
+        <?php if ( $related_people ) : ?>
+
+            <section class="jfa-card">
+
+                <h2>
+                    <?php
+                    esc_html_e(
+                        'Related people',
+                        'family-archive'
+                    );
+                    ?>
+                </h2>
+
+                <ul>
+
+                    <?php foreach (
+                        $related_people
+                        as $person_post_id
+                    ) : ?>
+
+                        <?php
+                        $person_post_id =
+                            absint(
+                                $person_post_id
+                            );
+
+                        if ( ! $person_post_id ) {
+                            continue;
+                        }
                         ?>
 
                         <li>

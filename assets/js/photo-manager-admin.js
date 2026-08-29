@@ -252,6 +252,40 @@ document.addEventListener("DOMContentLoaded", function () {
             "[data-jfa-person-empty]"
         );
 
+    var relatedPersonPicker =
+        dialog.querySelector(
+            "[data-jfa-related-person-picker]"
+        );
+
+    var relatedPersonSearch =
+        dialog.querySelector(
+            "[data-jfa-related-person-search]"
+        );
+
+    var relatedPersonOptions =
+        Array.prototype.slice.call(
+            dialog.querySelectorAll(
+                "[data-jfa-related-person-option]"
+            )
+        );
+
+    var relatedPersonCheckboxes =
+        Array.prototype.slice.call(
+            dialog.querySelectorAll(
+                "[data-jfa-related-person-checkbox]"
+            )
+        );
+
+    var selectedRelatedPeople =
+        dialog.querySelector(
+            "[data-jfa-related-selected-people]"
+        );
+
+    var relatedPersonEmpty =
+        dialog.querySelector(
+            "[data-jfa-related-person-empty]"
+        );
+
     var heading =
         dialog.querySelector(
             "[data-jfa-quick-heading]"
@@ -267,14 +301,18 @@ document.addEventListener("DOMContentLoaded", function () {
             "[data-jfa-quick-close], [data-jfa-quick-cancel]"
         );
 
-    function updateSelectedPeople() {
-        if (!selectedPeople) {
+    function updateSelectedPeopleFor(
+        picker,
+        checkboxes,
+        selectedContainer
+    ) {
+        if (!selectedContainer) {
             return;
         }
 
-        selectedPeople.innerHTML = "";
+        selectedContainer.innerHTML = "";
 
-        personCheckboxes.forEach(
+        checkboxes.forEach(
             function (checkbox) {
                 if (!checkbox.checked) {
                     return;
@@ -282,7 +320,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 var option =
                     checkbox.closest(
-                        "[data-jfa-person-option]"
+                        ".jfa-photo-manager-person-option"
                     );
 
                 if (!option) {
@@ -315,7 +353,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 remove.setAttribute(
                     "aria-label",
                     (
-                        personPicker.dataset.removeLabel
+                        picker
+                        && picker.dataset.removeLabel
                         || "Remove %s"
                     ).replace(
                         "%s",
@@ -327,28 +366,56 @@ document.addEventListener("DOMContentLoaded", function () {
                     "click",
                     function () {
                         checkbox.checked = false;
-                        updateSelectedPeople();
+
+                        updateSelectedPeopleFor(
+                            picker,
+                            checkboxes,
+                            selectedContainer
+                        );
                     }
                 );
 
                 chip.appendChild(label);
                 chip.appendChild(remove);
-                selectedPeople.appendChild(chip);
+
+                selectedContainer.appendChild(
+                    chip
+                );
             }
         );
     }
 
-    function filterPeople() {
+    function updateSelectedPeople() {
+        updateSelectedPeopleFor(
+            personPicker,
+            personCheckboxes,
+            selectedPeople
+        );
+    }
+
+    function updateSelectedRelatedPeople() {
+        updateSelectedPeopleFor(
+            relatedPersonPicker,
+            relatedPersonCheckboxes,
+            selectedRelatedPeople
+        );
+    }
+
+    function filterPeopleFor(
+        search,
+        options,
+        emptyMessage
+    ) {
         var query =
-            personSearch
-                ? personSearch.value
+            search
+                ? search.value
                     .trim()
                     .toLocaleLowerCase()
                 : "";
 
         var visible = 0;
 
-        personOptions.forEach(
+        options.forEach(
             function (option) {
                 var name = (
                     option.dataset.personName || ""
@@ -366,14 +433,37 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         );
 
-        if (personEmpty) {
-            personEmpty.hidden = visible !== 0;
+        if (emptyMessage) {
+            emptyMessage.hidden =
+                visible !== 0;
         }
+    }
+
+    function filterPeople() {
+        filterPeopleFor(
+            personSearch,
+            personOptions,
+            personEmpty
+        );
+    }
+
+    function filterRelatedPeople() {
+        filterPeopleFor(
+            relatedPersonSearch,
+            relatedPersonOptions,
+            relatedPersonEmpty
+        );
     }
 
     function openDialog(button) {
         var peopleIds = (
             button.dataset.photoPeople || ""
+        )
+            .split(",")
+            .filter(Boolean);
+
+        var relatedPeopleIds = (
+            button.dataset.photoRelatedPeople || ""
         )
             .split(",")
             .filter(Boolean);
@@ -408,12 +498,28 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         );
 
+        relatedPersonCheckboxes.forEach(
+            function (checkbox) {
+                checkbox.checked =
+                    relatedPeopleIds.indexOf(
+                        checkbox.value
+                    ) !== -1;
+            }
+        );
+
         if (personSearch) {
             personSearch.value = "";
         }
 
+        if (relatedPersonSearch) {
+            relatedPersonSearch.value = "";
+        }
+
         filterPeople();
+        filterRelatedPeople();
+
         updateSelectedPeople();
+        updateSelectedRelatedPeople();
 
         if (
             typeof dialog.showModal
@@ -453,10 +559,26 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     );
 
+    relatedPersonCheckboxes.forEach(
+        function (checkbox) {
+            checkbox.addEventListener(
+                "change",
+                updateSelectedRelatedPeople
+            );
+        }
+    );
+
     if (personSearch) {
         personSearch.addEventListener(
             "input",
             filterPeople
+        );
+    }
+
+    if (relatedPersonSearch) {
+        relatedPersonSearch.addEventListener(
+            "input",
+            filterRelatedPeople
         );
     }
 

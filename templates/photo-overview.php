@@ -295,6 +295,22 @@ $people = get_posts(
                         array();
                 }
 
+                $photo_related_people =
+                    get_post_meta(
+                        $photo_id,
+                        '_jfa_photo_related_people',
+                        true
+                    );
+
+                if (
+                    ! is_array(
+                        $photo_related_people
+                    )
+                ) {
+                    $photo_related_people =
+                        array();
+                }
+
                 ?>
 
                 <article class="jfa-photo-overview-card">
@@ -414,6 +430,11 @@ $people = get_posts(
                                 $photo_people
                             );
 
+                        $photo_related_people =
+                            jfa_filter_published_person_post_ids(
+                                $photo_related_people
+                            );
+
                         ?>
 
                         <?php if (
@@ -423,7 +444,7 @@ $people = get_posts(
                             <div class="jfa-photo-overview-people">
 
                                 <strong>
-                                    <?php esc_html_e( 'People:', 'family-archive' ); ?>
+                                    <?php esc_html_e( 'People in photo:', 'family-archive' ); ?>
                                 </strong>
 
                                 <ul>
@@ -446,6 +467,71 @@ $people = get_posts(
                                             continue;
                                         }
 
+                                        ?>
+
+                                        <li>
+
+                                            <a
+                                                href="<?php
+                                                    echo esc_url(
+                                                        get_permalink(
+                                                            $person_id
+                                                        )
+                                                    );
+                                                ?>"
+                                            >
+                                                <?php
+                                                echo esc_html(
+                                                    get_the_title(
+                                                        $person_id
+                                                    )
+                                                );
+                                                ?>
+                                            </a>
+
+                                        </li>
+
+                                    <?php endforeach; ?>
+
+                                </ul>
+
+                            </div>
+
+                        <?php endif; ?>
+
+
+
+                        <?php if (
+                            $photo_related_people
+                        ) : ?>
+
+                            <div class="jfa-photo-overview-people">
+
+                                <strong>
+                                    <?php
+                                    esc_html_e(
+                                        'Related people:',
+                                        'family-archive'
+                                    );
+                                    ?>
+                                </strong>
+
+                                <ul>
+
+                                    <?php foreach (
+                                        $photo_related_people
+                                        as $person_id
+                                    ) : ?>
+
+                                        <?php
+                                        $person_id =
+                                            absint(
+                                                $person_id
+                                            );
+
+                                        if ( ! $person_id ) {
+                                            continue;
+                                        }
                                         ?>
 
                                         <li>

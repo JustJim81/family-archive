@@ -86,6 +86,15 @@ function jfa_photo_add_meta_boxes() {
         'normal',
         'default'
     );
+
+    add_meta_box(
+        'jfa_photo_related_people',
+        __( 'Related people', 'family-archive' ),
+        'jfa_photo_related_people_box',
+        'jfa_photo',
+        'normal',
+        'default'
+    );
 }
 
 add_action(
@@ -276,6 +285,87 @@ function jfa_photo_people_box( $post ) {
 }
 
 
+
+/**
+ * Personer som materialet är relaterat till utan att
+ * personerna behöver vara avbildade.
+ */
+function jfa_photo_related_people_box( $post ) {
+
+    $selected = get_post_meta(
+        $post->ID,
+        '_jfa_photo_related_people',
+        true
+    );
+
+    if ( ! is_array( $selected ) ) {
+        $selected = array();
+    }
+
+    $selected = array_map(
+        'absint',
+        $selected
+    );
+
+    $people = get_posts(
+        array(
+            'post_type'      => 'jfa_person',
+            'post_status'    => 'publish',
+            'posts_per_page' => -1,
+            'orderby'        => 'title',
+            'order'          => 'ASC',
+        )
+    );
+
+    if ( ! $people ) {
+        echo '<p>';
+        esc_html_e(
+            'No person profiles exist yet.',
+            'family-archive'
+        );
+        echo '</p>';
+        return;
+    }
+
+    echo '<p class="description">';
+    esc_html_e(
+        'Select people connected to the photo without saying that they are pictured in it.',
+        'family-archive'
+    );
+    echo '</p>';
+
+    echo '<div style="max-height:350px; overflow:auto;">';
+
+    foreach ( $people as $person ) {
+
+        $checked = in_array(
+            (int) $person->ID,
+            $selected,
+            true
+        );
+
+        ?>
+
+        <label style="display:block; padding:4px 0;">
+
+            <input
+                type="checkbox"
+                name="jfa_photo_related_people[]"
+                value="<?php echo esc_attr( $person->ID ); ?>"
+                <?php checked( $checked ); ?>
+            >
+
+            <?php echo esc_html( $person->post_title ); ?>
+
+        </label>
+
+        <?php
+    }
+
+    echo '</div>';
+}
+
+
 /**
  * Uppdatera fotografiets arkivmetadata.
  *
@@ -404,6 +494,44 @@ function jfa_update_photo_archive_meta(
     }
 
 
+    if (
+        array_key_exists(
+            'related_people',
+            $data
+        )
+    ) {
+
+        $related_people =
+            function_exists(
+                'jfa_normalize_photo_people'
+            )
+                ? jfa_normalize_photo_people(
+                    (array) $data[
+                        'related_people'
+                    ]
+                )
+                : array_values(
+                    array_unique(
+                        array_filter(
+                            array_map(
+                                'absint',
+                                (array) $data[
+                                    'related_people'
+                                ]
+                            )
+                        )
+                    )
+                );
+
+
+        update_post_meta(
+            $post_id,
+            '_jfa_photo_related_people',
+            $related_people
+        );
+    }
+
+
     return true;
 }
 
@@ -454,6 +582,17 @@ function jfa_save_photo_meta( $post_id ) {
                 )
                     ? (array) $_POST[
                         'jfa_photo_people'
+                    ]
+                    : array(),
+
+            'related_people' =>
+                isset(
+                    $_POST[
+                        'jfa_photo_related_people'
+                    ]
+                )
+                    ? (array) $_POST[
+                        'jfa_photo_related_people'
                     ]
                     : array(),
         );

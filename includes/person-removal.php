@@ -162,6 +162,15 @@ function jfa_get_person_archive_references(
                         'jfa_photo',
                 ),
 
+            '_jfa_photo_related_people' =>
+                array(
+                    'bucket' =>
+                        'photos',
+
+                    'post_type' =>
+                        'jfa_photo',
+                ),
+
             '_jfa_archive_people' =>
                 array(
                     'bucket' =>

@@ -23,8 +23,16 @@ function jfa_get_person_photos( $person_post_id ) {
             'posts_per_page' => -1,
 
             'meta_query' => array(
+                'relation' => 'OR',
+
                 array(
                     'key'     => '_jfa_photo_people',
+                    'value'   => 'i:' . $person_post_id . ';',
+                    'compare' => 'LIKE',
+                ),
+
+                array(
+                    'key'     => '_jfa_photo_related_people',
                     'value'   => 'i:' . $person_post_id . ';',
                     'compare' => 'LIKE',
                 ),

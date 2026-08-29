@@ -576,7 +576,7 @@ $people = get_posts(
                                 <span class="jfa-archive-card-label">
                                     <?php
                                     esc_html_e(
-                                        'PEOPLE',
+                                        'RELATED PEOPLE',
                                         'family-archive'
                                     );
                                     ?>

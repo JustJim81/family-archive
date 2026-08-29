@@ -115,7 +115,7 @@ function jfa_archive_add_meta_boxes() {
 
     add_meta_box(
         'jfa_archive_people',
-        __( 'Linked people', 'family-archive' ),
+        __( 'Related people', 'family-archive' ),
         'jfa_archive_people_box',
         'jfa_archive',
         'normal',
@@ -280,6 +280,13 @@ function jfa_archive_people_box( $post ) {
         echo '</p>';
         return;
     }
+
+    echo '<p class="description">';
+    esc_html_e(
+        'Select people this material is connected to.',
+        'family-archive'
+    );
+    echo '</p>';
 
     echo '<div style="max-height:350px; overflow:auto;">';
 

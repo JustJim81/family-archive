@@ -1182,6 +1182,17 @@ function jfa_photo_manager_save_quick_edit() {
                             'jfa_quick_people'
                         ]
                         : array(),
+
+                'related_people' =>
+                    isset(
+                        $_POST[
+                            'jfa_quick_related_people'
+                        ]
+                    )
+                        ? (array) $_POST[
+                            'jfa_quick_related_people'
+                        ]
+                        : array(),
             )
         );
 
@@ -2068,6 +2079,30 @@ function jfa_photo_manager_item_data(
         );
 
 
+    $related_people_ids =
+        get_post_meta(
+            $photo_id,
+            '_jfa_photo_related_people',
+            true
+        );
+
+
+    if (
+        ! is_array(
+            $related_people_ids
+        )
+    ) {
+        $related_people_ids =
+            array();
+    }
+
+
+    $related_people_ids =
+        jfa_normalize_photo_people(
+            $related_people_ids
+        );
+
+
     $people_names =
         array();
 
@@ -2204,6 +2239,9 @@ function jfa_photo_manager_item_data(
 
         'people_ids' =>
             $people_ids,
+
+        'related_people_ids' =>
+            $related_people_ids,
 
         'albums' =>
             $albums,
@@ -3146,6 +3184,19 @@ function jfa_photo_manager_quick_edit_button(
                 )
             );
         ?>"
+        data-photo-related-people="<?php
+            echo esc_attr(
+                implode(
+                    ',',
+                    array_map(
+                        'absint',
+                        $item[
+                            'related_people_ids'
+                        ]
+                    )
+                )
+            );
+        ?>"
         data-photo-nonce="<?php
             echo esc_attr(
                 wp_create_nonce(
@@ -3380,7 +3431,7 @@ function jfa_photo_manager_quick_edit_dialog(
                     <span class="jfa-photo-manager-field-label">
                         <?php
                         esc_html_e(
-                            'People',
+                            'People in the photo',
                             'family-archive'
                         );
                         ?>
@@ -3479,6 +3530,134 @@ function jfa_photo_manager_quick_edit_dialog(
                         <p
                             class="jfa-photo-manager-person-empty"
                             data-jfa-person-empty
+                            hidden
+                        >
+                            <?php
+                            esc_html_e(
+                                'No people match your search.',
+                                'family-archive'
+                            );
+                            ?>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="is-wide jfa-photo-manager-person-field">
+
+                    <span class="jfa-photo-manager-field-label">
+                        <?php
+                        esc_html_e(
+                            'Related people',
+                            'family-archive'
+                        );
+                        ?>
+                    </span>
+
+                    <p class="description">
+                        <?php
+                        esc_html_e(
+                            'Use for people connected to the photograph who are not pictured in it.',
+                            'family-archive'
+                        );
+                        ?>
+                    </p>
+
+                    <div
+                        class="jfa-photo-manager-person-picker"
+                        data-jfa-related-person-picker
+                        data-remove-label="<?php
+                            /*
+                             * translators: %s: person name.
+                             */
+                            echo esc_attr__(
+                                'Remove %s',
+                                'family-archive'
+                            );
+                        ?>"
+                    >
+
+                        <input
+                            type="search"
+                            class="jfa-photo-manager-person-search"
+                            placeholder="<?php
+                                echo esc_attr__(
+                                    'Search people',
+                                    'family-archive'
+                                );
+                            ?>"
+                            autocomplete="off"
+                            data-jfa-related-person-search
+                        >
+
+                        <div
+                            class="jfa-photo-manager-selected-people"
+                            data-jfa-related-selected-people
+                            aria-label="<?php
+                                echo esc_attr__(
+                                    'Selected related people',
+                                    'family-archive'
+                                );
+                            ?>"
+                            aria-live="polite"
+                        ></div>
+
+                        <div
+                            class="jfa-photo-manager-person-options"
+                            data-jfa-related-person-options
+                        >
+
+                            <?php foreach (
+                                $people
+                                as $person
+                            ) : ?>
+
+                                <label
+                                    class="jfa-photo-manager-person-option"
+                                    data-jfa-related-person-option
+                                    data-person-name="<?php
+                                        echo esc_attr(
+                                            $person[
+                                                'name'
+                                            ]
+                                        );
+                                    ?>"
+                                >
+
+                                    <input
+                                        type="checkbox"
+                                        name="jfa_quick_related_people[]"
+                                        value="<?php
+                                            echo esc_attr(
+                                                $person[
+                                                    'id'
+                                                ]
+                                            );
+                                        ?>"
+                                        data-jfa-related-person-checkbox
+                                    >
+
+                                    <span>
+                                        <?php
+                                        echo esc_html(
+                                            $person[
+                                                'name'
+                                            ]
+                                        );
+                                        ?>
+                                    </span>
+
+                                </label>
+
+                            <?php endforeach; ?>
+
+                        </div>
+
+                        <p
+                            class="jfa-photo-manager-person-empty"
+                            data-jfa-related-person-empty
                             hidden
                         >
                             <?php
@@ -4263,7 +4442,7 @@ function jfa_photo_manager_folder_notice() {
 
             $message =
                 __(
-                    'The person was already linked to all selected photographs.',
+                    'The person was already marked as pictured in all selected photographs.',
                     'family-archive'
                 );
 
@@ -4275,8 +4454,8 @@ function jfa_photo_manager_folder_notice() {
                      * translators: %s: number of photographs changed.
                      */
                     _n(
-                        'The person was added to %s photograph.',
-                        'The person was added to %s photographs.',
+                        'The person was marked as pictured in %s photograph.',
+                        'The person was marked as pictured in %s photographs.',
                         $count,
                         'family-archive'
                     ),
@@ -5155,7 +5334,7 @@ function jfa_photo_manager_admin_page() {
                                     <option value="add-person">
                                         <?php
                                         esc_html_e(
-                                            'Add person',
+                                            'Add person in photo',
                                             'family-archive'
                                         );
                                         ?>

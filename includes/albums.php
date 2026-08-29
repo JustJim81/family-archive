@@ -498,7 +498,7 @@ function jfa_album_render_image_item(
                 <summary>
                     <?php
                     esc_html_e(
-                        'Manage people',
+                        'People in photo',
                         'family-archive'
                     );
                     ?>
@@ -1029,7 +1029,7 @@ function jfa_album_admin_assets( $hook ) {
             'strings' => array(
                 'managePeople' =>
                     __(
-                        'Manage people',
+                        'People in photo',
                         'family-archive'
                     ),
 
@@ -1079,7 +1079,7 @@ function jfa_album_admin_assets( $hook ) {
 
                 'noPeopleTagged' =>
                     __(
-                        'No people tagged',
+                        'No people in photo',
                         'family-archive'
                     ),
 
