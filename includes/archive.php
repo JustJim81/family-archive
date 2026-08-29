@@ -237,6 +237,18 @@ function jfa_archive_details_box( $post ) {
         >
     </p>
 
+
+
+    <?php
+
+    jfa_render_material_provenance_admin_fields(
+        $post->ID,
+        'jfa_archive'
+    );
+
+    ?>
+
+
     <?php
 }
 
@@ -1154,6 +1166,24 @@ function jfa_save_archive_meta( $post_id ) {
         $post_id,
         $data
     );
+
+    $provenance_result =
+        jfa_update_material_provenance(
+            $post_id,
+            jfa_material_provenance_request_data(
+                'jfa_archive'
+            )
+        );
+
+
+    if (
+        is_wp_error(
+            $provenance_result
+        )
+    ) {
+        return;
+    }
+
 }
 
 add_action(

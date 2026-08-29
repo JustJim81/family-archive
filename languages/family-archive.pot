@@ -4846,3 +4846,42 @@ msgstr ""
 #, php-format
 msgid "Click a person card to open their profile with stories, photos, and archive material. Click %s to center the family tree on that person."
 msgstr ""
+
+msgid "Original link"
+msgstr ""
+
+msgid "Photographer / creator"
+msgstr ""
+
+msgid "Creator / author"
+msgstr ""
+
+msgid "Institution / archive"
+msgstr ""
+
+msgid "Rights / license"
+msgstr ""
+
+msgid "Digitized by"
+msgstr ""
+
+msgid "Name or organisation"
+msgstr ""
+
+msgid "Example: Public domain, CC BY 4.0, or family collection"
+msgstr ""
+
+msgid "All source and provenance information is optional. Leave fields blank when they are not relevant."
+msgstr ""
+
+msgid "The material could not be found."
+msgstr ""
+
+msgid "The provenance information is invalid."
+msgstr ""
+
+msgid "Source and provenance"
+msgstr ""
+
+msgid "Open original"
+msgstr ""

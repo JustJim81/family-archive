@@ -562,6 +562,75 @@ function jfa_photo_ingest_ajax_upload() {
             : '';
 
 
+    $provenance_data =
+        array(
+            'original_url' =>
+                isset(
+                    $_POST[
+                        'original_url'
+                    ]
+                )
+                    ? wp_unslash(
+                        $_POST[
+                            'original_url'
+                        ]
+                    )
+                    : '',
+
+            'creator' =>
+                isset(
+                    $_POST[
+                        'creator'
+                    ]
+                )
+                    ? wp_unslash(
+                        $_POST[
+                            'creator'
+                        ]
+                    )
+                    : '',
+
+            'institution' =>
+                isset(
+                    $_POST[
+                        'institution'
+                    ]
+                )
+                    ? wp_unslash(
+                        $_POST[
+                            'institution'
+                        ]
+                    )
+                    : '',
+
+            'rights' =>
+                isset(
+                    $_POST[
+                        'rights'
+                    ]
+                )
+                    ? wp_unslash(
+                        $_POST[
+                            'rights'
+                        ]
+                    )
+                    : '',
+
+            'digitized_by' =>
+                isset(
+                    $_POST[
+                        'digitized_by'
+                    ]
+                )
+                    ? wp_unslash(
+                        $_POST[
+                            'digitized_by'
+                        ]
+                    )
+                    : '',
+        );
+
+
     $photo_id =
         wp_insert_post(
             array(
@@ -749,6 +818,25 @@ function jfa_photo_ingest_ajax_upload() {
         ) {
             throw new Exception(
                 $meta_result->
+                    get_error_message()
+            );
+        }
+
+
+        $provenance_result =
+            jfa_update_material_provenance(
+                $photo_id,
+                $provenance_data
+            );
+
+
+        if (
+            is_wp_error(
+                $provenance_result
+            )
+        ) {
+            throw new Exception(
+                $provenance_result->
                     get_error_message()
             );
         }
@@ -1145,6 +1233,15 @@ function jfa_photo_ingest_admin_page() {
                         >
 
                     </label>
+
+
+                    <?php
+                    jfa_render_material_provenance_ingest_fields(
+                        'photo-ingest',
+                        'jfa_photo'
+                    );
+                    ?>
+
 
                 </div>
 

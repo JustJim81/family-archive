@@ -22,12 +22,6 @@ $place = get_post_meta(
     true
 );
 
-$source = get_post_meta(
-    $post_id,
-    '_jfa_archive_source',
-    true
-);
-
 $people = get_post_meta(
     $post_id,
     '_jfa_archive_people',
@@ -1040,44 +1034,11 @@ $people =
 
         <div class="jfa-archive-info-grid">
 
-            <?php if ( $source ) : ?>
-
-                <section
-                    class="
-                        jfa-card
-                        jfa-archive-info-card
-                    "
-                >
-
-                    <p class="jfa-archive-info-label">
-                        <?php
-                        esc_html_e(
-                            'Source',
-                            'family-archive'
-                        );
-                        ?>
-                    </p>
-
-                    <h2>
-                        <?php
-                        esc_html_e(
-                            'Source',
-                            'family-archive'
-                        );
-                        ?>
-                    </h2>
-
-                    <p>
-                        <?php
-                        echo esc_html(
-                            $source
-                        );
-                        ?>
-                    </p>
-
-                </section>
-
-            <?php endif; ?>
+            <?php
+            jfa_render_material_provenance_frontend(
+                $post_id
+            );
+            ?>
 
 
             <?php

@@ -30,6 +30,31 @@ document.addEventListener("DOMContentLoaded", function () {
             "[data-jfa-photo-ingest-source]"
         );
 
+    var originalUrl =
+        form.querySelector(
+            "[data-jfa-photo-ingest-original-url]"
+        );
+
+    var creator =
+        form.querySelector(
+            "[data-jfa-photo-ingest-creator]"
+        );
+
+    var institution =
+        form.querySelector(
+            "[data-jfa-photo-ingest-institution]"
+        );
+
+    var rights =
+        form.querySelector(
+            "[data-jfa-photo-ingest-rights]"
+        );
+
+    var digitizedBy =
+        form.querySelector(
+            "[data-jfa-photo-ingest-digitized-by]"
+        );
+
     var submit =
         form.querySelector(
             "[data-jfa-photo-ingest-submit]"
@@ -114,6 +139,31 @@ document.addEventListener("DOMContentLoaded", function () {
             source.value || ""
         );
 
+        data.append(
+            "original_url",
+            originalUrl.value || ""
+        );
+
+        data.append(
+            "creator",
+            creator.value || ""
+        );
+
+        data.append(
+            "institution",
+            institution.value || ""
+        );
+
+        data.append(
+            "rights",
+            rights.value || ""
+        );
+
+        data.append(
+            "digitized_by",
+            digitizedBy.value || ""
+        );
+
         var response =
             await fetch(
                 jfaPhotoIngest.ajaxUrl,
@@ -169,6 +219,11 @@ document.addEventListener("DOMContentLoaded", function () {
             folder.disabled = true;
             album.disabled = true;
             source.disabled = true;
+            originalUrl.disabled = true;
+            creator.disabled = true;
+            institution.disabled = true;
+            rights.disabled = true;
+            digitizedBy.disabled = true;
 
             progress.hidden = false;
             results.innerHTML = "";
@@ -230,6 +285,11 @@ document.addEventListener("DOMContentLoaded", function () {
             folder.disabled = false;
             album.disabled = false;
             source.disabled = false;
+            originalUrl.disabled = false;
+            creator.disabled = false;
+            institution.disabled = false;
+            rights.disabled = false;
+            digitizedBy.disabled = false;
         }
     );
 });

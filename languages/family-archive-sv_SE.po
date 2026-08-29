@@ -5005,3 +5005,42 @@ msgstr ""
 
 #~ msgid "The photo could not be created."
 #~ msgstr "Fotografiet kunde inte skapas."
+
+msgid "Original link"
+msgstr "Originallänk"
+
+msgid "Photographer / creator"
+msgstr "Fotograf / upphovsperson"
+
+msgid "Creator / author"
+msgstr "Upphovsperson / författare"
+
+msgid "Institution / archive"
+msgstr "Institution / arkiv"
+
+msgid "Rights / license"
+msgstr "Rättighet / licens"
+
+msgid "Digitized by"
+msgstr "Digitaliserad av"
+
+msgid "Name or organisation"
+msgstr "Namn eller organisation"
+
+msgid "Example: Public domain, CC BY 4.0, or family collection"
+msgstr "Exempel: Public domain, CC BY 4.0 eller familjens samling"
+
+msgid "All source and provenance information is optional. Leave fields blank when they are not relevant."
+msgstr "All käll- och proveniensinformation är frivillig. Lämna fält tomma när de inte är relevanta."
+
+msgid "The material could not be found."
+msgstr "Materialet kunde inte hittas."
+
+msgid "The provenance information is invalid."
+msgstr "Proveniensinformationen är ogiltig."
+
+msgid "Source and provenance"
+msgstr "Källa och proveniens"
+
+msgid "Open original"
+msgstr "Öppna original"

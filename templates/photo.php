@@ -22,12 +22,6 @@ $place = get_post_meta(
     true
 );
 
-$source = get_post_meta(
-    $post_id,
-    '_jfa_photo_source',
-    true
-);
-
 $person_relations =
     jfa_get_photo_person_relations(
         $post_id
@@ -387,26 +381,11 @@ $description = trim(
         <?php endif; ?>
 
 
-        <?php if ( $source ) : ?>
-
-            <section class="jfa-card">
-
-                <h2>
-                    <?php
-                    esc_html_e(
-                        'Source',
-                        'family-archive'
-                    );
-                    ?>
-                </h2>
-
-                <p>
-                    <?php echo esc_html( $source ); ?>
-                </p>
-
-            </section>
-
-        <?php endif; ?>
+        <?php
+        jfa_render_material_provenance_frontend(
+            $post_id
+        );
+        ?>
 
 
         <?php

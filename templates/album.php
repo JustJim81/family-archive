@@ -22,12 +22,6 @@ $place = get_post_meta(
     true
 );
 
-$source = get_post_meta(
-    $post_id,
-    '_jfa_album_source',
-    true
-);
-
 $images = get_post_meta(
     $post_id,
     '_jfa_album_images',
@@ -169,28 +163,7 @@ $image_count =
 
             <?php endif; ?>
 
-            <?php if ( $source ) : ?>
 
-                <p class="jfa-album-source">
-
-                    <strong>
-                        <?php
-                        esc_html_e(
-                            'Source:',
-                            'family-archive'
-                        );
-                        ?>
-                    </strong>
-
-                    <?php
-                    echo esc_html(
-                        $source
-                    );
-                    ?>
-
-                </p>
-
-            <?php endif; ?>
 
             <p class="jfa-album-count">
 
@@ -218,6 +191,14 @@ $image_count =
             </p>
 
         </header>
+
+
+        <?php
+        jfa_render_material_provenance_frontend(
+            $post_id
+        );
+        ?>
+
 
         <?php if ( $valid_images ) : ?>
 

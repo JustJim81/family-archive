@@ -267,6 +267,83 @@ function jfa_document_ingest_create_archive(
         return $meta_result;
     }
 
+    $provenance_result =
+        jfa_update_material_provenance(
+            $archive_id,
+            array(
+                'original_url' =>
+                    isset(
+                        $data[
+                            'original_url'
+                        ]
+                    )
+                        ? $data[
+                            'original_url'
+                        ]
+                        : '',
+
+                'creator' =>
+                    isset(
+                        $data[
+                            'creator'
+                        ]
+                    )
+                        ? $data[
+                            'creator'
+                        ]
+                        : '',
+
+                'institution' =>
+                    isset(
+                        $data[
+                            'institution'
+                        ]
+                    )
+                        ? $data[
+                            'institution'
+                        ]
+                        : '',
+
+                'rights' =>
+                    isset(
+                        $data[
+                            'rights'
+                        ]
+                    )
+                        ? $data[
+                            'rights'
+                        ]
+                        : '',
+
+                'digitized_by' =>
+                    isset(
+                        $data[
+                            'digitized_by'
+                        ]
+                    )
+                        ? $data[
+                            'digitized_by'
+                        ]
+                        : '',
+            )
+        );
+
+
+    if (
+        is_wp_error(
+            $provenance_result
+        )
+    ) {
+
+        wp_delete_post(
+            $archive_id,
+            true
+        );
+
+        return $provenance_result;
+    }
+
+
     $document_type =
         isset(
             $data['document_type']
@@ -746,6 +823,71 @@ function jfa_document_ingest_ajax_start() {
                     )
                         ? wp_unslash(
                             $_POST['source']
+                        )
+                        : '',
+
+                'original_url' =>
+                    isset(
+                        $_POST[
+                            'original_url'
+                        ]
+                    )
+                        ? wp_unslash(
+                            $_POST[
+                                'original_url'
+                            ]
+                        )
+                        : '',
+
+                'creator' =>
+                    isset(
+                        $_POST[
+                            'creator'
+                        ]
+                    )
+                        ? wp_unslash(
+                            $_POST[
+                                'creator'
+                            ]
+                        )
+                        : '',
+
+                'institution' =>
+                    isset(
+                        $_POST[
+                            'institution'
+                        ]
+                    )
+                        ? wp_unslash(
+                            $_POST[
+                                'institution'
+                            ]
+                        )
+                        : '',
+
+                'rights' =>
+                    isset(
+                        $_POST[
+                            'rights'
+                        ]
+                    )
+                        ? wp_unslash(
+                            $_POST[
+                                'rights'
+                            ]
+                        )
+                        : '',
+
+                'digitized_by' =>
+                    isset(
+                        $_POST[
+                            'digitized_by'
+                        ]
+                    )
+                        ? wp_unslash(
+                            $_POST[
+                                'digitized_by'
+                            ]
                         )
                         : '',
 
@@ -1676,6 +1818,15 @@ function jfa_document_ingest_admin_page() {
                         >
 
                     </label>
+
+
+                    <?php
+                    jfa_render_material_provenance_ingest_fields(
+                        'document-ingest',
+                        'jfa_archive'
+                    );
+                    ?>
+
 
                     <label class="is-wide">
 

@@ -30,6 +30,31 @@ document.addEventListener("DOMContentLoaded", function () {
             "[data-jfa-document-ingest-source]"
         );
 
+    var originalUrl =
+        form.querySelector(
+            "[data-jfa-document-ingest-original-url]"
+        );
+
+    var creator =
+        form.querySelector(
+            "[data-jfa-document-ingest-creator]"
+        );
+
+    var institution =
+        form.querySelector(
+            "[data-jfa-document-ingest-institution]"
+        );
+
+    var rights =
+        form.querySelector(
+            "[data-jfa-document-ingest-rights]"
+        );
+
+    var digitizedBy =
+        form.querySelector(
+            "[data-jfa-document-ingest-digitized-by]"
+        );
+
     var description =
         form.querySelector(
             "[data-jfa-document-ingest-description]"
@@ -95,6 +120,11 @@ document.addEventListener("DOMContentLoaded", function () {
             date,
             place,
             source,
+            originalUrl,
+            creator,
+            institution,
+            rights,
+            digitizedBy,
             description,
             documentType,
             filesInput
@@ -213,6 +243,31 @@ document.addEventListener("DOMContentLoaded", function () {
         data.append(
             "source",
             source.value || ""
+        );
+
+        data.append(
+            "original_url",
+            originalUrl.value || ""
+        );
+
+        data.append(
+            "creator",
+            creator.value || ""
+        );
+
+        data.append(
+            "institution",
+            institution.value || ""
+        );
+
+        data.append(
+            "rights",
+            rights.value || ""
+        );
+
+        data.append(
+            "digitized_by",
+            digitizedBy.value || ""
         );
 
         data.append(

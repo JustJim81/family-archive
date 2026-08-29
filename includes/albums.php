@@ -231,6 +231,18 @@ function jfa_album_details_box( $post ) {
 
     </p>
 
+
+
+    <?php
+
+    jfa_render_material_provenance_admin_fields(
+        $post->ID,
+        'jfa_album'
+    );
+
+    ?>
+
+
     <?php
 }
 
@@ -309,6 +321,24 @@ function jfa_save_album_meta( $post_id ) {
             $value
         );
     }
+
+    $provenance_result =
+        jfa_update_material_provenance(
+            $post_id,
+            jfa_material_provenance_request_data(
+                'jfa_album'
+            )
+        );
+
+
+    if (
+        is_wp_error(
+            $provenance_result
+        )
+    ) {
+        return;
+    }
+
 }
 
 add_action(
